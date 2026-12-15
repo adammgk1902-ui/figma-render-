@@ -1,0 +1,19 @@
+name: publish
+permissions: {contents: write, actions: read}
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: {description: "render run id to join", required: true}
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: chunks, merge-multiple: true, pattern: "chunk_*", run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}"}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          ls chunks | sort -t_ -k2 -n | sed "s#^#file 'chunks/#; s#\$#'#" > list.txt
+          cat list.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy video_silent.mp4
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release create "render-${{ inputs.run_id }}" video_silent.mp4 -R "${{ github.repository }}" -t "render ${{ inputs.run_id }}" -n "silent video"
