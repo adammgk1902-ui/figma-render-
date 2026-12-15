@@ -1,0 +1,1647 @@
+[
+{
+"start": 0.0,
+"end": 2.84,
+"words": [
+{
+"t": "Following",
+"s": 0.17,
+"e": 0.48,
+"hl": false,
+"emoji": null
+},
+{
+"t": "the",
+"s": 0.48,
+"e": 0.72,
+"hl": false,
+"emoji": null
+},
+{
+"t": "Prophet",
+"s": 0.72,
+"e": 1.08,
+"hl": false,
+"emoji": null
+},
+{
+"t": "ﷺ",
+"s": 1.58,
+"e": 2.6,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 2.84,
+"end": 4.38,
+"words": [
+{
+"t": "isn't",
+"s": 2.84,
+"e": 3.14,
+"hl": false,
+"emoji": null
+},
+{
+"t": "one",
+"s": 3.14,
+"e": 3.36,
+"hl": false,
+"emoji": null
+},
+{
+"t": "big",
+"s": 3.36,
+"e": 3.64,
+"hl": false,
+"emoji": null
+},
+{
+"t": "act",
+"s": 3.64,
+"e": 4.02,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 4.38,
+"end": 4.92,
+"words": [
+{
+"t": "It's",
+"s": 4.38,
+"e": 4.64,
+"hl": false,
+"emoji": null
+},
+{
+"t": "dozens",
+"s": 4.64,
+"e": 4.92,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 4.92,
+"end": 6.3,
+"words": [
+{
+"t": "of",
+"s": 4.92,
+"e": 5.24,
+"hl": false,
+"emoji": null
+},
+{
+"t": "tiny",
+"s": 5.24,
+"e": 5.64,
+"hl": true,
+"emoji": null
+},
+{
+"t": "ones",
+"s": 5.64,
+"e": 5.92,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 6.3,
+"end": 7.12,
+"words": [
+{
+"t": "And",
+"s": 6.3,
+"e": 6.46,
+"hl": false,
+"emoji": null
+},
+{
+"t": "the",
+"s": 6.46,
+"e": 6.58,
+"hl": false,
+"emoji": null
+},
+{
+"t": "biggest",
+"s": 6.58,
+"e": 6.84,
+"hl": true,
+"emoji": null
+},
+{
+"t": "one",
+"s": 6.84,
+"e": 7.12,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 7.12,
+"end": 8.28,
+"words": [
+{
+"t": "comes",
+"s": 7.12,
+"e": 7.44,
+"hl": false,
+"emoji": null
+},
+{
+"t": "last",
+"s": 7.44,
+"e": 7.86,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 8.28,
+"end": 8.96,
+"words": [
+{
+"t": "Allah",
+"s": 8.28,
+"e": 8.44,
+"hl": false,
+"emoji": null
+},
+{
+"t": "calls",
+"s": 8.44,
+"e": 8.76,
+"hl": false,
+"emoji": null
+},
+{
+"t": "him",
+"s": 8.76,
+"e": 8.96,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 8.96,
+"end": 10.6,
+"words": [
+{
+"t": "an",
+"s": 8.96,
+"e": 9.16,
+"hl": false,
+"emoji": null
+},
+{
+"t": "excellent",
+"s": 9.16,
+"e": 9.64,
+"hl": true,
+"emoji": null
+},
+{
+"t": "pattern",
+"s": 9.64,
+"e": 10.14,
+"hl": true,
+"emoji": null
+}
+]
+},
+{
+"start": 10.6,
+"end": 11.59,
+"words": [
+{
+"t": "A",
+"s": 10.6,
+"e": 10.74,
+"hl": false,
+"emoji": null
+},
+{
+"t": "pattern",
+"s": 10.74,
+"e": 11.14,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 11.59,
+"end": 12.88,
+"words": [
+{
+"t": "One",
+"s": 11.59,
+"e": 11.72,
+"hl": false,
+"emoji": null
+},
+{
+"t": "you",
+"s": 11.72,
+"e": 11.88,
+"hl": false,
+"emoji": null
+},
+{
+"t": "can",
+"s": 11.88,
+"e": 12.06,
+"hl": false,
+"emoji": null
+},
+{
+"t": "copy",
+"s": 12.06,
+"e": 12.48,
+"hl": true,
+"emoji": null
+}
+]
+},
+{
+"start": 12.88,
+"end": 13.3,
+"words": [
+{
+"t": "It",
+"s": 12.88,
+"e": 13.04,
+"hl": false,
+"emoji": null
+},
+{
+"t": "starts",
+"s": 13.04,
+"e": 13.3,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 13.3,
+"end": 14.34,
+"words": [
+{
+"t": "in",
+"s": 13.3,
+"e": 13.52,
+"hl": false,
+"emoji": null
+},
+{
+"t": "the",
+"s": 13.52,
+"e": 13.66,
+"hl": false,
+"emoji": null
+},
+{
+"t": "heart",
+"s": 13.66,
+"e": 13.9,
+"hl": true,
+"emoji": "🤍"
+}
+]
+},
+{
+"start": 14.34,
+"end": 14.96,
+"words": [
+{
+"t": "Deeds",
+"s": 14.34,
+"e": 14.56,
+"hl": false,
+"emoji": null
+},
+{
+"t": "depend",
+"s": 14.56,
+"e": 14.96,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 14.96,
+"end": 16.26,
+"words": [
+{
+"t": "on",
+"s": 14.96,
+"e": 15.18,
+"hl": false,
+"emoji": null
+},
+{
+"t": "intentions",
+"s": 15.18,
+"e": 15.72,
+"hl": true,
+"emoji": null
+}
+]
+},
+{
+"start": 16.26,
+"end": 17.3,
+"words": [
+{
+"t": "Then",
+"s": 16.26,
+"e": 16.42,
+"hl": false,
+"emoji": null
+},
+{
+"t": "knowledge",
+"s": 16.42,
+"e": 16.82,
+"hl": true,
+"emoji": null
+}
+]
+},
+{
+"start": 17.3,
+"end": 18.3,
+"words": [
+{
+"t": "Then",
+"s": 17.3,
+"e": 17.42,
+"hl": false,
+"emoji": null
+},
+{
+"t": "a",
+"s": 17.42,
+"e": 17.58,
+"hl": false,
+"emoji": null
+},
+{
+"t": "tiny",
+"s": 17.58,
+"e": 17.92,
+"hl": true,
+"emoji": null
+},
+{
+"t": "habit",
+"s": 17.92,
+"e": 18.3,
+"hl": true,
+"emoji": null
+}
+]
+},
+{
+"start": 18.3,
+"end": 19.26,
+"words": [
+{
+"t": "repeated",
+"s": 18.3,
+"e": 18.88,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 19.26,
+"end": 20.04,
+"words": [
+{
+"t": "Say",
+"s": 19.26,
+"e": 19.46,
+"hl": false,
+"emoji": null
+},
+{
+"t": "Bismillah",
+"s": 19.46,
+"e": 20.04,
+"hl": true,
+"emoji": "🍽️"
+}
+]
+},
+{
+"start": 20.04,
+"end": 20.66,
+"words": [
+{
+"t": "and",
+"s": 20.04,
+"e": 20.24,
+"hl": false,
+"emoji": null
+},
+{
+"t": "eat",
+"s": 20.24,
+"e": 20.46,
+"hl": false,
+"emoji": null
+},
+{
+"t": "with",
+"s": 20.46,
+"e": 20.66,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 20.66,
+"end": 21.82,
+"words": [
+{
+"t": "your",
+"s": 20.66,
+"e": 20.78,
+"hl": false,
+"emoji": null
+},
+{
+"t": "right",
+"s": 20.78,
+"e": 20.98,
+"hl": true,
+"emoji": null
+},
+{
+"t": "hand",
+"s": 20.98,
+"e": 21.42,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 21.82,
+"end": 23.14,
+"words": [
+{
+"t": "Smile",
+"s": 21.82,
+"e": 22.12,
+"hl": true,
+"emoji": null
+},
+{
+"t": "at",
+"s": 22.12,
+"e": 22.36,
+"hl": false,
+"emoji": null
+},
+{
+"t": "your",
+"s": 22.36,
+"e": 22.54,
+"hl": false,
+"emoji": null
+},
+{
+"t": "brother",
+"s": 22.54,
+"e": 22.82,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 23.14,
+"end": 24.16,
+"words": [
+{
+"t": "That's",
+"s": 23.14,
+"e": 23.42,
+"hl": false,
+"emoji": null
+},
+{
+"t": "charity",
+"s": 23.42,
+"e": 23.72,
+"hl": true,
+"emoji": "🤲"
+}
+]
+},
+{
+"start": 24.16,
+"end": 24.84,
+"words": [
+{
+"t": "Move",
+"s": 24.16,
+"e": 24.34,
+"hl": false,
+"emoji": null
+},
+{
+"t": "a",
+"s": 24.34,
+"e": 24.5,
+"hl": false,
+"emoji": null
+},
+{
+"t": "stone",
+"s": 24.5,
+"e": 24.84,
+"hl": true,
+"emoji": null
+}
+]
+},
+{
+"start": 24.84,
+"end": 26.12,
+"words": [
+{
+"t": "off",
+"s": 24.84,
+"e": 25.1,
+"hl": false,
+"emoji": null
+},
+{
+"t": "the",
+"s": 25.1,
+"e": 25.3,
+"hl": false,
+"emoji": null
+},
+{
+"t": "road",
+"s": 25.3,
+"e": 25.62,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 26.12,
+"end": 27.08,
+"words": [
+{
+"t": "Charity",
+"s": 26.12,
+"e": 26.32,
+"hl": true,
+"emoji": null
+},
+{
+"t": "too",
+"s": 26.32,
+"e": 26.74,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 27.08,
+"end": 27.56,
+"words": [
+{
+"t": "At",
+"s": 27.08,
+"e": 27.22,
+"hl": false,
+"emoji": null
+},
+{
+"t": "home",
+"s": 27.22,
+"e": 27.56,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 27.56,
+"end": 28.72,
+"words": [
+{
+"t": "he",
+"s": 27.56,
+"e": 27.84,
+"hl": false,
+"emoji": null
+},
+{
+"t": "served",
+"s": 27.84,
+"e": 28.14,
+"hl": true,
+"emoji": null
+},
+{
+"t": "his",
+"s": 28.14,
+"e": 28.34,
+"hl": false,
+"emoji": null
+},
+{
+"t": "family",
+"s": 28.34,
+"e": 28.72,
+"hl": false,
+"emoji": "🏠"
+}
+]
+},
+{
+"start": 28.72,
+"end": 30.3,
+"words": [
+{
+"t": "And",
+"s": 28.72,
+"e": 29.22,
+"hl": false,
+"emoji": null
+},
+{
+"t": "Aisha",
+"s": 29.22,
+"e": 29.58,
+"hl": false,
+"emoji": null
+},
+{
+"t": "said:",
+"s": 29.58,
+"e": 29.96,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 30.3,
+"end": 32.04,
+"words": [
+{
+"t": "his",
+"s": 30.3,
+"e": 30.4,
+"hl": false,
+"emoji": null
+},
+{
+"t": "act",
+"s": 30.4,
+"e": 30.72,
+"hl": false,
+"emoji": null
+},
+{
+"t": "was",
+"s": 30.72,
+"e": 30.94,
+"hl": false,
+"emoji": null
+},
+{
+"t": "continuous",
+"s": 30.94,
+"e": 31.56,
+"hl": true,
+"emoji": null
+}
+]
+},
+{
+"start": 32.04,
+"end": 33.24,
+"words": [
+{
+"t": "Not",
+"s": 32.04,
+"e": 32.2,
+"hl": false,
+"emoji": null
+},
+{
+"t": "big",
+"s": 32.2,
+"e": 32.46,
+"hl": false,
+"emoji": null
+},
+{
+"t": "bursts",
+"s": 32.46,
+"e": 32.94,
+"hl": true,
+"emoji": null
+}
+]
+},
+{
+"start": 33.24,
+"end": 34.26,
+"words": [
+{
+"t": "Every",
+"s": 33.24,
+"e": 33.52,
+"hl": true,
+"emoji": null
+},
+{
+"t": "day",
+"s": 33.52,
+"e": 33.9,
+"hl": false,
+"emoji": "📿"
+}
+]
+},
+{
+"start": 34.26,
+"end": 35.42,
+"words": [
+{
+"t": "Learn",
+"s": 34.26,
+"e": 34.48,
+"hl": false,
+"emoji": null
+},
+{
+"t": "one",
+"s": 34.48,
+"e": 34.78,
+"hl": true,
+"emoji": null
+},
+{
+"t": "Sunnah",
+"s": 34.78,
+"e": 35.16,
+"hl": true,
+"emoji": null
+}
+]
+},
+{
+"start": 35.42,
+"end": 35.9,
+"words": [
+{
+"t": "Practice",
+"s": 35.42,
+"e": 35.58,
+"hl": false,
+"emoji": null
+},
+{
+"t": "it",
+"s": 35.58,
+"e": 35.9,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 35.9,
+"end": 36.86,
+"words": [
+{
+"t": "for",
+"s": 35.9,
+"e": 36.08,
+"hl": false,
+"emoji": null
+},
+{
+"t": "a",
+"s": 36.08,
+"e": 36.24,
+"hl": false,
+"emoji": null
+},
+{
+"t": "week",
+"s": 36.24,
+"e": 36.5,
+"hl": true,
+"emoji": "🗓️"
+}
+]
+},
+{
+"start": 36.86,
+"end": 38.16,
+"words": [
+{
+"t": "Then",
+"s": 36.86,
+"e": 37.02,
+"hl": false,
+"emoji": null
+},
+{
+"t": "add",
+"s": 37.02,
+"e": 37.32,
+"hl": false,
+"emoji": null
+},
+{
+"t": "the",
+"s": 37.32,
+"e": 37.46,
+"hl": false,
+"emoji": null
+},
+{
+"t": "next",
+"s": 37.46,
+"e": 37.82,
+"hl": true,
+"emoji": null
+}
+]
+},
+{
+"start": 38.16,
+"end": 39.48,
+"words": [
+{
+"t": "But",
+"s": 38.16,
+"e": 38.34,
+"hl": false,
+"emoji": null
+},
+{
+"t": "don't",
+"s": 38.34,
+"e": 38.54,
+"hl": false,
+"emoji": null
+},
+{
+"t": "overdo",
+"s": 38.54,
+"e": 38.94,
+"hl": true,
+"emoji": null
+},
+{
+"t": "it",
+"s": 38.94,
+"e": 39.18,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 39.48,
+"end": 40.2,
+"words": [
+{
+"t": "Three",
+"s": 39.48,
+"e": 39.66,
+"hl": false,
+"emoji": null
+},
+{
+"t": "men",
+"s": 39.66,
+"e": 39.92,
+"hl": false,
+"emoji": null
+},
+{
+"t": "vowed",
+"s": 39.92,
+"e": 40.2,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 40.2,
+"end": 41.34,
+"words": [
+{
+"t": "to",
+"s": 40.2,
+"e": 40.42,
+"hl": false,
+"emoji": null
+},
+{
+"t": "pray",
+"s": 40.42,
+"e": 40.64,
+"hl": false,
+"emoji": null
+},
+{
+"t": "all",
+"s": 40.64,
+"e": 40.86,
+"hl": false,
+"emoji": null
+},
+{
+"t": "night",
+"s": 40.86,
+"e": 41.14,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 41.34,
+"end": 42.18,
+"words": [
+{
+"t": "fast",
+"s": 41.34,
+"e": 41.56,
+"hl": false,
+"emoji": null
+},
+{
+"t": "forever",
+"s": 41.56,
+"e": 41.94,
+"hl": true,
+"emoji": null
+}
+]
+},
+{
+"start": 42.18,
+"end": 43.06,
+"words": [
+{
+"t": "never",
+"s": 42.18,
+"e": 42.3,
+"hl": false,
+"emoji": null
+},
+{
+"t": "marry",
+"s": 42.3,
+"e": 42.62,
+"hl": true,
+"emoji": null
+}
+]
+},
+{
+"start": 43.06,
+"end": 43.84,
+"words": [
+{
+"t": "He",
+"s": 43.06,
+"e": 43.22,
+"hl": false,
+"emoji": null
+},
+{
+"t": "said:",
+"s": 43.22,
+"e": 43.46,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 43.84,
+"end": 44.28,
+"words": [
+{
+"t": "I",
+"s": 43.84,
+"e": 43.94,
+"hl": false,
+"emoji": null
+},
+{
+"t": "fast",
+"s": 43.94,
+"e": 44.28,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 44.28,
+"end": 45.8,
+"words": [
+{
+"t": "and",
+"s": 44.28,
+"e": 44.56,
+"hl": false,
+"emoji": null
+},
+{
+"t": "break",
+"s": 44.56,
+"e": 44.74,
+"hl": false,
+"emoji": null
+},
+{
+"t": "my",
+"s": 44.74,
+"e": 44.98,
+"hl": false,
+"emoji": null
+},
+{
+"t": "fast",
+"s": 44.98,
+"e": 45.4,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 45.8,
+"end": 46.2,
+"words": [
+{
+"t": "I",
+"s": 45.8,
+"e": 45.9,
+"hl": false,
+"emoji": null
+},
+{
+"t": "pray",
+"s": 45.9,
+"e": 46.2,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 46.2,
+"end": 47.4,
+"words": [
+{
+"t": "and",
+"s": 46.2,
+"e": 46.5,
+"hl": false,
+"emoji": null
+},
+{
+"t": "I",
+"s": 46.5,
+"e": 46.7,
+"hl": false,
+"emoji": null
+},
+{
+"t": "sleep",
+"s": 46.7,
+"e": 47.02,
+"hl": true,
+"emoji": null
+}
+]
+},
+{
+"start": 47.4,
+"end": 48.2,
+"words": [
+{
+"t": "Whoever",
+"s": 47.4,
+"e": 47.54,
+"hl": false,
+"emoji": null
+},
+{
+"t": "turns",
+"s": 47.54,
+"e": 47.92,
+"hl": false,
+"emoji": null
+},
+{
+"t": "away",
+"s": 47.92,
+"e": 48.2,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 48.2,
+"end": 48.92,
+"words": [
+{
+"t": "from",
+"s": 48.2,
+"e": 48.4,
+"hl": false,
+"emoji": null
+},
+{
+"t": "my",
+"s": 48.4,
+"e": 48.6,
+"hl": false,
+"emoji": null
+},
+{
+"t": "Sunnah",
+"s": 48.6,
+"e": 48.92,
+"hl": true,
+"emoji": null
+}
+]
+},
+{
+"start": 48.92,
+"end": 50.09,
+"words": [
+{
+"t": "is",
+"s": 48.92,
+"e": 49.12,
+"hl": false,
+"emoji": null
+},
+{
+"t": "not",
+"s": 49.12,
+"e": 49.32,
+"hl": false,
+"emoji": null
+},
+{
+"t": "from",
+"s": 49.32,
+"e": 49.52,
+"hl": false,
+"emoji": null
+},
+{
+"t": "me",
+"s": 49.52,
+"e": 49.78,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 50.09,
+"end": 51.2,
+"words": [
+{
+"t": "The",
+"s": 50.09,
+"e": 50.16,
+"hl": false,
+"emoji": null
+},
+{
+"t": "biggest",
+"s": 50.16,
+"e": 50.46,
+"hl": true,
+"emoji": null
+},
+{
+"t": "one:",
+"s": 50.46,
+"e": 50.78,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 51.2,
+"end": 51.88,
+"words": [
+{
+"t": "character",
+"s": 51.2,
+"e": 51.38,
+"hl": true,
+"emoji": "✨"
+}
+]
+},
+{
+"start": 51.88,
+"end": 52.68,
+"words": [
+{
+"t": "The",
+"s": 51.88,
+"e": 51.98,
+"hl": false,
+"emoji": null
+},
+{
+"t": "best",
+"s": 51.98,
+"e": 52.2,
+"hl": false,
+"emoji": null
+},
+{
+"t": "among",
+"s": 52.2,
+"e": 52.4,
+"hl": false,
+"emoji": null
+},
+{
+"t": "you",
+"s": 52.4,
+"e": 52.68,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 52.68,
+"end": 53.14,
+"words": [
+{
+"t": "are",
+"s": 52.68,
+"e": 52.82,
+"hl": false,
+"emoji": null
+},
+{
+"t": "the",
+"s": 52.82,
+"e": 52.94,
+"hl": false,
+"emoji": null
+},
+{
+"t": "best",
+"s": 52.94,
+"e": 53.14,
+"hl": true,
+"emoji": null
+}
+]
+},
+{
+"start": 53.14,
+"end": 54.3,
+"words": [
+{
+"t": "in",
+"s": 53.14,
+"e": 53.36,
+"hl": false,
+"emoji": null
+},
+{
+"t": "character",
+"s": 53.36,
+"e": 53.8,
+"hl": true,
+"emoji": null
+}
+]
+},
+{
+"start": 54.3,
+"end": 55.44,
+"words": [
+{
+"t": "Because",
+"s": 54.3,
+"e": 54.56,
+"hl": false,
+"emoji": null
+},
+{
+"t": "Allah",
+"s": 54.56,
+"e": 54.78,
+"hl": false,
+"emoji": null
+},
+{
+"t": "is",
+"s": 54.78,
+"e": 55.06,
+"hl": false,
+"emoji": null
+},
+{
+"t": "kind",
+"s": 55.06,
+"e": 55.44,
+"hl": true,
+"emoji": null
+}
+]
+},
+{
+"start": 55.44,
+"end": 57.2,
+"words": [
+{
+"t": "and",
+"s": 55.44,
+"e": 55.86,
+"hl": false,
+"emoji": null
+},
+{
+"t": "loves",
+"s": 55.86,
+"e": 56.14,
+"hl": false,
+"emoji": null
+},
+{
+"t": "kindness",
+"s": 56.14,
+"e": 56.72,
+"hl": true,
+"emoji": null
+}
+]
+},
+{
+"start": 57.2,
+"end": 57.94,
+"words": [
+{
+"t": "Say:",
+"s": 57.2,
+"e": 57.44,
+"hl": false,
+"emoji": null
+},
+{
+"t": "if",
+"s": 57.44,
+"e": 57.64,
+"hl": false,
+"emoji": null
+},
+{
+"t": "you",
+"s": 57.64,
+"e": 57.76,
+"hl": false,
+"emoji": null
+},
+{
+"t": "should",
+"s": 57.76,
+"e": 57.94,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 57.94,
+"end": 58.78,
+"words": [
+{
+"t": "love",
+"s": 57.94,
+"e": 58.16,
+"hl": false,
+"emoji": null
+},
+{
+"t": "Allah",
+"s": 58.16,
+"e": 58.48,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 58.78,
+"end": 59.9,
+"words": [
+{
+"t": "then",
+"s": 58.78,
+"e": 58.86,
+"hl": false,
+"emoji": null
+},
+{
+"t": "follow",
+"s": 58.86,
+"e": 59.14,
+"hl": true,
+"emoji": null
+},
+{
+"t": "me",
+"s": 59.14,
+"e": 59.5,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 59.9,
+"end": 61.12,
+"words": [
+{
+"t": "Allah",
+"s": 59.9,
+"e": 59.98,
+"hl": false,
+"emoji": null
+},
+{
+"t": "will",
+"s": 59.98,
+"e": 60.22,
+"hl": false,
+"emoji": null
+},
+{
+"t": "love",
+"s": 60.22,
+"e": 60.42,
+"hl": false,
+"emoji": null
+},
+{
+"t": "you",
+"s": 60.42,
+"e": 60.74,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 61.12,
+"end": 61.44,
+"words": [
+{
+"t": "Send",
+"s": 61.12,
+"e": 61.2,
+"hl": false,
+"emoji": null
+},
+{
+"t": "this",
+"s": 61.2,
+"e": 61.44,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 61.44,
+"end": 62.48,
+"words": [
+{
+"t": "to",
+"s": 61.44,
+"e": 61.64,
+"hl": false,
+"emoji": null
+},
+{
+"t": "someone",
+"s": 61.64,
+"e": 61.96,
+"hl": false,
+"emoji": null
+},
+{
+"t": "you'd",
+"s": 61.96,
+"e": 62.28,
+"hl": false,
+"emoji": null
+},
+{
+"t": "love",
+"s": 62.28,
+"e": 62.48,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 62.48,
+"end": 63.76,
+"words": [
+{
+"t": "to",
+"s": 62.48,
+"e": 62.68,
+"hl": false,
+"emoji": null
+},
+{
+"t": "see",
+"s": 62.68,
+"e": 62.92,
+"hl": false,
+"emoji": null
+},
+{
+"t": "in",
+"s": 62.92,
+"e": 63.1,
+"hl": false,
+"emoji": null
+},
+{
+"t": "Jannah",
+"s": 63.1,
+"e": 63.54,
+"hl": true,
+"emoji": "🌙"
+}
+]
+},
+{
+"start": 63.76,
+"end": 99,
+"words": [
+{
+"t": "Because...",
+"s": 63.76,
+"e": 64.14,
+"hl": false,
+"emoji": null
+}
+]
+}
+]
