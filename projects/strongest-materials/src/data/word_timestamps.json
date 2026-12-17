@@ -1,0 +1,657 @@
+[
+ {
+  "text": "Steel",
+  "start": 0.12,
+  "end": 0.54
+ },
+ {
+  "text": "breaks",
+  "start": 0.54,
+  "end": 0.88
+ },
+ {
+  "text": "at",
+  "start": 0.88,
+  "end": 1.16
+ },
+ {
+  "text": "about",
+  "start": 1.16,
+  "end": 1.38
+ },
+ {
+  "text": "2",
+  "start": 1.38,
+  "end": 1.84
+ },
+ {
+  "text": "gigapascals.",
+  "start": 1.84,
+  "end": 2.78
+ },
+ {
+  "text": "These",
+  "start": 3.26,
+  "end": 3.48
+ },
+ {
+  "text": "five",
+  "start": 3.48,
+  "end": 3.82
+ },
+ {
+  "text": "materials",
+  "start": 3.82,
+  "end": 4.44
+ },
+ {
+  "text": "laugh",
+  "start": 4.44,
+  "end": 5.0
+ },
+ {
+  "text": "at",
+  "start": 5.0,
+  "end": 5.34
+ },
+ {
+  "text": "steel,",
+  "start": 5.34,
+  "end": 5.74
+ },
+ {
+  "text": "ranked",
+  "start": 6.16,
+  "end": 6.46
+ },
+ {
+  "text": "by",
+  "start": 6.46,
+  "end": 6.78
+ },
+ {
+  "text": "pulling",
+  "start": 6.78,
+  "end": 7.04
+ },
+ {
+  "text": "strength.",
+  "start": 7.04,
+  "end": 7.62
+ },
+ {
+  "text": "Number",
+  "start": 8.02,
+  "end": 8.4
+ },
+ {
+  "text": "5.",
+  "start": 8.46,
+  "end": 8.82
+ },
+ {
+  "text": "Dyneema,",
+  "start": 9.0,
+  "end": 9.46
+ },
+ {
+  "text": "a",
+  "start": 9.88,
+  "end": 9.96
+ },
+ {
+  "text": "plastic",
+  "start": 9.96,
+  "end": 10.36
+ },
+ {
+  "text": "fibre",
+  "start": 10.36,
+  "end": 10.76
+ },
+ {
+  "text": "stronger",
+  "start": 10.76,
+  "end": 11.16
+ },
+ {
+  "text": "than",
+  "start": 11.16,
+  "end": 11.54
+ },
+ {
+  "text": "steel",
+  "start": 11.54,
+  "end": 11.82
+ },
+ {
+  "text": "by",
+  "start": 11.82,
+  "end": 12.06
+ },
+ {
+  "text": "weight.",
+  "start": 12.06,
+  "end": 12.34
+ },
+ {
+  "text": "6",
+  "start": 12.98,
+  "end": 13.16
+ },
+ {
+  "text": "gigapascals.",
+  "start": 13.16,
+  "end": 14.16
+ },
+ {
+  "text": "It",
+  "start": 14.46,
+  "end": 14.6
+ },
+ {
+  "text": "stops",
+  "start": 14.6,
+  "end": 14.92
+ },
+ {
+  "text": "bullets",
+  "start": 14.92,
+  "end": 15.28
+ },
+ {
+  "text": "and",
+  "start": 15.28,
+  "end": 15.62
+ },
+ {
+  "text": "moors",
+  "start": 15.62,
+  "end": 15.96
+ },
+ {
+  "text": "ships.",
+  "start": 15.96,
+  "end": 16.4
+ },
+ {
+  "text": "Number",
+  "start": 16.86,
+  "end": 17.2
+ },
+ {
+  "text": "4.",
+  "start": 17.26,
+  "end": 17.72
+ },
+ {
+  "text": "Boron",
+  "start": 18.28,
+  "end": 18.52
+ },
+ {
+  "text": "nitride",
+  "start": 18.52,
+  "end": 19.06
+ },
+ {
+  "text": "nanotubes,",
+  "start": 19.06,
+  "end": 19.74
+ },
+ {
+  "text": "white",
+  "start": 20.16,
+  "end": 20.46
+ },
+ {
+  "text": "tubes",
+  "start": 20.46,
+  "end": 20.84
+ },
+ {
+  "text": "as",
+  "start": 20.84,
+  "end": 21.1
+ },
+ {
+  "text": "strong",
+  "start": 21.1,
+  "end": 21.46
+ },
+ {
+  "text": "as",
+  "start": 21.46,
+  "end": 21.7
+ },
+ {
+  "text": "carbon,",
+  "start": 21.7,
+  "end": 22.0
+ },
+ {
+  "text": "but",
+  "start": 22.26,
+  "end": 22.46
+ },
+ {
+  "text": "they",
+  "start": 22.46,
+  "end": 22.64
+ },
+ {
+  "text": "shrug",
+  "start": 22.64,
+  "end": 22.86
+ },
+ {
+  "text": "off",
+  "start": 22.86,
+  "end": 23.08
+ },
+ {
+  "text": "heat",
+  "start": 23.08,
+  "end": 23.34
+ },
+ {
+  "text": "that",
+  "start": 23.34,
+  "end": 23.58
+ },
+ {
+  "text": "would",
+  "start": 23.58,
+  "end": 23.72
+ },
+ {
+  "text": "burn",
+  "start": 23.72,
+  "end": 24.04
+ },
+ {
+  "text": "carbon",
+  "start": 24.04,
+  "end": 24.38
+ },
+ {
+  "text": "away.",
+  "start": 24.38,
+  "end": 24.74
+ },
+ {
+  "text": "Number",
+  "start": 24.98,
+  "end": 25.26
+ },
+ {
+  "text": "3.",
+  "start": 25.3,
+  "end": 25.84
+ },
+ {
+  "text": "Carbon",
+  "start": 26.3,
+  "end": 26.62
+ },
+ {
+  "text": "nanotubes,",
+  "start": 26.62,
+  "end": 27.28
+ },
+ {
+  "text": "a",
+  "start": 27.78,
+  "end": 27.82
+ },
+ {
+  "text": "rolled",
+  "start": 27.82,
+  "end": 28.08
+ },
+ {
+  "text": "sheet",
+  "start": 28.08,
+  "end": 28.38
+ },
+ {
+  "text": "of",
+  "start": 28.38,
+  "end": 28.58
+ },
+ {
+  "text": "carbon,",
+  "start": 28.58,
+  "end": 28.88
+ },
+ {
+  "text": "one",
+  "start": 29.24,
+  "end": 29.42
+ },
+ {
+  "text": "atom",
+  "start": 29.42,
+  "end": 29.76
+ },
+ {
+  "text": "thick",
+  "start": 29.76,
+  "end": 30.04
+ },
+ {
+  "text": "walls,",
+  "start": 30.04,
+  "end": 30.44
+ },
+ {
+  "text": "holding",
+  "start": 30.82,
+  "end": 31.12
+ },
+ {
+  "text": "about",
+  "start": 31.12,
+  "end": 31.38
+ },
+ {
+  "text": "120",
+  "start": 31.38,
+  "end": 32.18
+ },
+ {
+  "text": "gigapascals.",
+  "start": 32.18,
+  "end": 33.12
+ },
+ {
+  "text": "Number",
+  "start": 33.5,
+  "end": 33.84
+ },
+ {
+  "text": "2.",
+  "start": 33.88,
+  "end": 34.18
+ },
+ {
+  "text": "Graphene,",
+  "start": 34.76,
+  "end": 35.1
+ },
+ {
+  "text": "a",
+  "start": 35.54,
+  "end": 35.64
+ },
+ {
+  "text": "single",
+  "start": 35.64,
+  "end": 35.98
+ },
+ {
+  "text": "layer",
+  "start": 35.98,
+  "end": 36.26
+ },
+ {
+  "text": "of",
+  "start": 36.26,
+  "end": 36.5
+ },
+ {
+  "text": "carbon",
+  "start": 36.5,
+  "end": 36.78
+ },
+ {
+  "text": "atoms",
+  "start": 36.78,
+  "end": 37.1
+ },
+ {
+  "text": "in",
+  "start": 37.1,
+  "end": 37.34
+ },
+ {
+  "text": "a",
+  "start": 37.34,
+  "end": 37.46
+ },
+ {
+  "text": "honeycomb,",
+  "start": 37.46,
+  "end": 37.88
+ },
+ {
+  "text": "130",
+  "start": 38.46,
+  "end": 39.14
+ },
+ {
+  "text": "gigapascals,",
+  "start": 39.14,
+  "end": 40.1
+ },
+ {
+  "text": "the",
+  "start": 40.48,
+  "end": 40.62
+ },
+ {
+  "text": "strongest",
+  "start": 40.62,
+  "end": 40.98
+ },
+ {
+  "text": "material",
+  "start": 40.98,
+  "end": 41.54
+ },
+ {
+  "text": "ever",
+  "start": 41.54,
+  "end": 41.98
+ },
+ {
+  "text": "measured.",
+  "start": 41.98,
+  "end": 42.46
+ },
+ {
+  "text": "Number",
+  "start": 42.8,
+  "end": 43.12
+ },
+ {
+  "text": "1.",
+  "start": 43.16,
+  "end": 43.52
+ },
+ {
+  "text": "carbyne.",
+  "start": 44.04,
+  "end": 44.38
+ },
+ {
+  "text": "carbon",
+  "start": 44.92,
+  "end": 45.06
+ },
+ {
+  "text": "atoms",
+  "start": 45.06,
+  "end": 45.42
+ },
+ {
+  "text": "in",
+  "start": 45.42,
+  "end": 45.68
+ },
+ {
+  "text": "a",
+  "start": 45.68,
+  "end": 45.8
+ },
+ {
+  "text": "single",
+  "start": 45.8,
+  "end": 46.06
+ },
+ {
+  "text": "chain,",
+  "start": 46.06,
+  "end": 46.44
+ },
+ {
+  "text": "predicted",
+  "start": 46.92,
+  "end": 47.22
+ },
+ {
+  "text": "over",
+  "start": 47.22,
+  "end": 47.64
+ },
+ {
+  "text": "270",
+  "start": 47.64,
+  "end": 48.44
+ },
+ {
+  "text": "gigapascals,",
+  "start": 48.44,
+  "end": 49.5
+ },
+ {
+  "text": "twice",
+  "start": 49.9,
+  "end": 50.14
+ },
+ {
+  "text": "graphene,",
+  "start": 50.14,
+  "end": 50.68
+ },
+ {
+  "text": "near",
+  "start": 51.12,
+  "end": 51.3
+ },
+ {
+  "text": "the",
+  "start": 51.3,
+  "end": 51.52
+ },
+ {
+  "text": "limit",
+  "start": 51.52,
+  "end": 51.76
+ },
+ {
+  "text": "physics",
+  "start": 51.76,
+  "end": 52.1
+ },
+ {
+  "text": "allows.",
+  "start": 52.1,
+  "end": 52.54
+ },
+ {
+  "text": "We",
+  "start": 52.54,
+  "end": 53.26
+ },
+ {
+  "text": "can",
+  "start": 53.26,
+  "end": 53.4
+ },
+ {
+  "text": "only",
+  "start": 53.4,
+  "end": 53.6
+ },
+ {
+  "text": "make",
+  "start": 53.6,
+  "end": 53.86
+ },
+ {
+  "text": "tiny",
+  "start": 53.86,
+  "end": 54.16
+ },
+ {
+  "text": "pieces.",
+  "start": 54.16,
+  "end": 54.58
+ },
+ {
+  "text": "For",
+  "start": 55.02,
+  "end": 55.08
+ },
+ {
+  "text": "now,",
+  "start": 55.08,
+  "end": 55.36
+ },
+ {
+  "text": "Carbon",
+  "start": 56.1,
+  "end": 56.22
+ },
+ {
+  "text": "wins",
+  "start": 56.22,
+  "end": 56.6
+ },
+ {
+  "text": "every",
+  "start": 56.6,
+  "end": 57.14
+ },
+ {
+  "text": "rank",
+  "start": 57.14,
+  "end": 57.44
+ },
+ {
+  "text": "that",
+  "start": 57.44,
+  "end": 57.66
+ },
+ {
+  "text": "matters.",
+  "start": 57.66,
+  "end": 58.06
+ },
+ {
+  "text": "Follow",
+  "start": 58.48,
+  "end": 58.74
+ },
+ {
+  "text": "for",
+  "start": 58.74,
+  "end": 59.02
+ },
+ {
+  "text": "the",
+  "start": 59.02,
+  "end": 59.14
+ },
+ {
+  "text": "next",
+  "start": 59.14,
+  "end": 59.36
+ },
+ {
+  "text": "ranking.",
+  "start": 59.36,
+  "end": 59.62
+ }
+]
