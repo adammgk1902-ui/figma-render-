@@ -1,0 +1,652 @@
+[
+ {
+  "text": "Your",
+  "start": 0.231,
+  "end": 0.411
+ },
+ {
+  "text": "brain",
+  "start": 0.471,
+  "end": 0.791
+ },
+ {
+  "text": "is",
+  "start": 0.851,
+  "end": 0.931
+ },
+ {
+  "text": "not",
+  "start": 1.011,
+  "end": 1.171
+ },
+ {
+  "text": "broken.",
+  "start": 1.231,
+  "end": 1.612
+ },
+ {
+  "text": "It",
+  "start": 1.952,
+  "end": 2.012
+ },
+ {
+  "text": "is",
+  "start": 2.072,
+  "end": 2.132
+ },
+ {
+  "text": "under-trained,",
+  "start": 2.292,
+  "end": 2.912
+ },
+ {
+  "text": "underslept,",
+  "start": 3.232,
+  "end": 3.832
+ },
+ {
+  "text": "and",
+  "start": 4.113,
+  "end": 4.193
+ },
+ {
+  "text": "overstimulated.",
+  "start": 4.333,
+  "end": 5.213
+ },
+ {
+  "text": "Five",
+  "start": 5.693,
+  "end": 5.973
+ },
+ {
+  "text": "ways",
+  "start": 6.033,
+  "end": 6.313
+ },
+ {
+  "text": "to",
+  "start": 6.373,
+  "end": 6.453
+ },
+ {
+  "text": "get",
+  "start": 6.493,
+  "end": 6.634
+ },
+ {
+  "text": "your",
+  "start": 6.654,
+  "end": 6.814
+ },
+ {
+  "text": "sharpness",
+  "start": 6.854,
+  "end": 7.294
+ },
+ {
+  "text": "back.",
+  "start": 7.334,
+  "end": 7.574
+ },
+ {
+  "text": "One:",
+  "start": 8.194,
+  "end": 8.314
+ },
+ {
+  "text": "Sleep",
+  "start": 8.714,
+  "end": 9.014
+ },
+ {
+  "text": "7-9",
+  "start": 9.235,
+  "end": 9.515
+ },
+ {
+  "text": "hours.",
+  "start": 9.815,
+  "end": 10.135
+ },
+ {
+  "text": "Deep",
+  "start": 10.615,
+  "end": 10.855
+ },
+ {
+  "text": "sleep",
+  "start": 10.915,
+  "end": 11.195
+ },
+ {
+  "text": "clears",
+  "start": 11.295,
+  "end": 11.615
+ },
+ {
+  "text": "the",
+  "start": 11.675,
+  "end": 11.756
+ },
+ {
+  "text": "brain's",
+  "start": 11.796,
+  "end": 12.116
+ },
+ {
+  "text": "waste",
+  "start": 12.176,
+  "end": 12.496
+ },
+ {
+  "text": "and",
+  "start": 12.676,
+  "end": 12.776
+ },
+ {
+  "text": "locks",
+  "start": 12.816,
+  "end": 13.076
+ },
+ {
+  "text": "in",
+  "start": 13.136,
+  "end": 13.216
+ },
+ {
+  "text": "memory.",
+  "start": 13.256,
+  "end": 13.596
+ },
+ {
+  "text": "No",
+  "start": 14.036,
+  "end": 14.196
+ },
+ {
+  "text": "supplement",
+  "start": 14.296,
+  "end": 14.717
+ },
+ {
+  "text": "replaces",
+  "start": 14.757,
+  "end": 15.197
+ },
+ {
+  "text": "it.",
+  "start": 15.257,
+  "end": 15.317
+ },
+ {
+  "text": "Two:",
+  "start": 15.797,
+  "end": 16.017
+ },
+ {
+  "text": "Move.",
+  "start": 16.457,
+  "end": 16.758
+ },
+ {
+  "text": "Brisk",
+  "start": 17.258,
+  "end": 17.518
+ },
+ {
+  "text": "walking",
+  "start": 17.578,
+  "end": 17.918
+ },
+ {
+  "text": "50",
+  "start": 18.018,
+  "end": 18.298
+ },
+ {
+  "text": "minutes",
+  "start": 18.338,
+  "end": 18.618
+ },
+ {
+  "text": "four",
+  "start": 18.718,
+  "end": 18.939
+ },
+ {
+  "text": "times",
+  "start": 18.979,
+  "end": 19.259
+ },
+ {
+  "text": "a",
+  "start": 19.299,
+  "end": 19.319
+ },
+ {
+  "text": "week.",
+  "start": 19.359,
+  "end": 20.059
+ },
+ {
+  "text": "In",
+  "start": 20.219,
+  "end": 20.379
+ },
+ {
+  "text": "26",
+  "start": 20.419,
+  "end": 20.639
+ },
+ {
+  "text": "trials,",
+  "start": 20.679,
+  "end": 21.039
+ },
+ {
+  "text": "aerobic",
+  "start": 21.38,
+  "end": 21.74
+ },
+ {
+  "text": "exercise",
+  "start": 21.82,
+  "end": 22.32
+ },
+ {
+  "text": "produced",
+  "start": 22.38,
+  "end": 22.7
+ },
+ {
+  "text": "a",
+  "start": 22.82,
+  "end": 22.84
+ },
+ {
+  "text": "large",
+  "start": 22.96,
+  "end": 23.281
+ },
+ {
+  "text": "boost",
+  "start": 23.341,
+  "end": 23.581
+ },
+ {
+  "text": "in",
+  "start": 23.621,
+  "end": 23.721
+ },
+ {
+  "text": "overall",
+  "start": 23.801,
+  "end": 24.161
+ },
+ {
+  "text": "cognition",
+  "start": 24.201,
+  "end": 24.701
+ },
+ {
+  "text": "and",
+  "start": 25.241,
+  "end": 25.382
+ },
+ {
+  "text": "it",
+  "start": 25.482,
+  "end": 25.522
+ },
+ {
+  "text": "can",
+  "start": 25.562,
+  "end": 25.662
+ },
+ {
+  "text": "grow",
+  "start": 25.702,
+  "end": 25.882
+ },
+ {
+  "text": "the",
+  "start": 25.902,
+  "end": 25.982
+ },
+ {
+  "text": "hippocampus,",
+  "start": 26.002,
+  "end": 26.582
+ },
+ {
+  "text": "your",
+  "start": 26.882,
+  "end": 27.022
+ },
+ {
+  "text": "memory",
+  "start": 27.062,
+  "end": 27.362
+ },
+ {
+  "text": "center.",
+  "start": 27.382,
+  "end": 27.663
+ },
+ {
+  "text": "Three:",
+  "start": 28.223,
+  "end": 28.463
+ },
+ {
+  "text": "Learn",
+  "start": 28.963,
+  "end": 29.243
+ },
+ {
+  "text": "something",
+  "start": 29.303,
+  "end": 29.623
+ },
+ {
+  "text": "hard.",
+  "start": 29.684,
+  "end": 29.964
+ },
+ {
+  "text": "A",
+  "start": 30.364,
+  "end": 30.404
+ },
+ {
+  "text": "language,",
+  "start": 30.464,
+  "end": 30.844
+ },
+ {
+  "text": "an",
+  "start": 31.124,
+  "end": 31.204
+ },
+ {
+  "text": "instrument,",
+  "start": 31.304,
+  "end": 31.684
+ },
+ {
+  "text": "code.",
+  "start": 32.005,
+  "end": 32.305
+ },
+ {
+  "text": "Struggle",
+  "start": 32.805,
+  "end": 33.205
+ },
+ {
+  "text": "is",
+  "start": 33.285,
+  "end": 33.365
+ },
+ {
+  "text": "the",
+  "start": 33.405,
+  "end": 33.505
+ },
+ {
+  "text": "signal",
+  "start": 33.545,
+  "end": 33.825
+ },
+ {
+  "text": "that",
+  "start": 33.865,
+  "end": 33.986
+ },
+ {
+  "text": "builds",
+  "start": 34.046,
+  "end": 34.306
+ },
+ {
+  "text": "new",
+  "start": 34.366,
+  "end": 34.486
+ },
+ {
+  "text": "connections.",
+  "start": 34.526,
+  "end": 34.966
+ },
+ {
+  "text": "Four:",
+  "start": 35.466,
+  "end": 35.706
+ },
+ {
+  "text": "Single",
+  "start": 36.187,
+  "end": 36.507
+ },
+ {
+  "text": "task.",
+  "start": 36.547,
+  "end": 36.887
+ },
+ {
+  "text": "Every",
+  "start": 37.387,
+  "end": 37.608
+ },
+ {
+  "text": "notification",
+  "start": 37.668,
+  "end": 38.27
+ },
+ {
+  "text": "switch",
+  "start": 38.31,
+  "end": 38.55
+ },
+ {
+  "text": "taxes",
+  "start": 38.63,
+  "end": 39.011
+ },
+ {
+  "text": "attention.",
+  "start": 39.052,
+  "end": 39.412
+ },
+ {
+  "text": "One",
+  "start": 39.934,
+  "end": 40.054
+ },
+ {
+  "text": "tab,",
+  "start": 40.094,
+  "end": 40.395
+ },
+ {
+  "text": "one",
+  "start": 40.756,
+  "end": 40.856
+ },
+ {
+  "text": "task,",
+  "start": 40.916,
+  "end": 41.237
+ },
+ {
+  "text": "phone",
+  "start": 41.558,
+  "end": 41.858
+ },
+ {
+  "text": "in",
+  "start": 41.939,
+  "end": 41.999
+ },
+ {
+  "text": "another",
+  "start": 42.059,
+  "end": 42.3
+ },
+ {
+  "text": "room.",
+  "start": 42.34,
+  "end": 42.54
+ },
+ {
+  "text": "Five:",
+  "start": 43.061,
+  "end": 43.362
+ },
+ {
+  "text": "eat",
+  "start": 43.783,
+  "end": 43.944
+ },
+ {
+  "text": "Mediterranean",
+  "start": 44.004,
+  "end": 44.645
+ },
+ {
+  "text": "and",
+  "start": 44.926,
+  "end": 45.006
+ },
+ {
+  "text": "stay",
+  "start": 45.046,
+  "end": 45.287
+ },
+ {
+  "text": "social.",
+  "start": 45.327,
+  "end": 45.648
+ },
+ {
+  "text": "Olive",
+  "start": 46.149,
+  "end": 46.349
+ },
+ {
+  "text": "oil,",
+  "start": 46.41,
+  "end": 46.59
+ },
+ {
+  "text": "fish,",
+  "start": 46.811,
+  "end": 47.051
+ },
+ {
+  "text": "vegetables,",
+  "start": 47.332,
+  "end": 47.753
+ },
+ {
+  "text": "and",
+  "start": 48.014,
+  "end": 48.114
+ },
+ {
+  "text": "real",
+  "start": 48.174,
+  "end": 48.394
+ },
+ {
+  "text": "conversation",
+  "start": 48.435,
+  "end": 49.036
+ },
+ {
+  "text": "protect",
+  "start": 49.277,
+  "end": 49.617
+ },
+ {
+  "text": "the",
+  "start": 49.658,
+  "end": 49.738
+ },
+ {
+  "text": "aging",
+  "start": 49.798,
+  "end": 50.018
+ },
+ {
+  "text": "brain.",
+  "start": 50.059,
+  "end": 50.319
+ },
+ {
+  "text": "Stack",
+  "start": 50.82,
+  "end": 51.101
+ },
+ {
+  "text": "them.",
+  "start": 51.141,
+  "end": 51.262
+ },
+ {
+  "text": "Combined",
+  "start": 51.663,
+  "end": 52.064
+ },
+ {
+  "text": "habits",
+  "start": 52.104,
+  "end": 52.404
+ },
+ {
+  "text": "beat",
+  "start": 52.505,
+  "end": 52.705
+ },
+ {
+  "text": "any",
+  "start": 52.825,
+  "end": 52.966
+ },
+ {
+  "text": "single",
+  "start": 53.026,
+  "end": 53.266
+ },
+ {
+  "text": "trick.",
+  "start": 53.327,
+  "end": 53.547
+ },
+ {
+  "text": "Follow",
+  "start": 53.968,
+  "end": 54.229
+ },
+ {
+  "text": "for",
+  "start": 54.289,
+  "end": 54.389
+ },
+ {
+  "text": "the",
+  "start": 54.409,
+  "end": 54.469
+ },
+ {
+  "text": "next",
+  "start": 54.51,
+  "end": 54.65
+ },
+ {
+  "text": "system.",
+  "start": 54.69,
+  "end": 54.971
+ }
+]
