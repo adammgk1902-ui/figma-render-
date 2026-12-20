@@ -577,6 +577,7 @@ This update implements the final structural and aesthetic refinements: the chart
         function loop(now) {
             if (!start) start = now;
             const tParam = new URLSearchParams(window.location.search).get('t');
+            if (tParam === 'pin') { requestAnimationFrame(loop); return; }
             const t = tParam !== null ? parseFloat(tParam) : ((now - start) / 1000) % 41;
             renderFrame(t);
             requestAnimationFrame(loop);
