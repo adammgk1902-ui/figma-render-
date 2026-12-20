@@ -1,0 +1,595 @@
+This update implements the final structural and aesthetic refinements: the chart is now perfectly centered and clamped within frame, the heatmap has been recalibrated for professional readability with the requested HSL values and camera angles, and the headline scrim has been converted to a soft gradient.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELA - Institutional AI Terminal</title>
+    <style>
+        :root {
+            --bg: #07090d;
+            --panel: #0d1117;
+            --border: #22262e;
+            --text-main: #ffffff;
+            --text-dim: #94a3b8;
+            --accent-green: #00ff9d;
+            --accent-red: #ff4d5e;
+            --accent-gold: #ffb800;
+            --accent-cyan: #00e0ff;
+            --accent-purple: #c084fc;
+            --accent-blue: #3b82f6;
+            --font-main: "Inter", system-ui, -apple-system, sans-serif;
+            --font-mono: "JetBrains Mono", "Fira Code", monospace;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body, html { 
+            width: 100%; height: 100%; 
+            background: var(--bg); 
+            color: var(--text-main); 
+            font-family: var(--font-main);
+            overflow: hidden;
+        }
+        canvas { 
+            display: block; width: 100%; height: 100%; 
+            position: fixed; top: 0; left: 0; z-index: 0; 
+        }
+        
+        #ui-layer {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 10; pointer-events: none;
+            display: flex; flex-direction: column;
+        }
+
+        .top-bar {
+            height: 56px; background: rgba(13, 17, 23, 0.9);
+            border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; padding: 0 24px; gap: 24px;
+            font-size: 13px; font-weight: 600; backdrop-filter: blur(12px);
+        }
+        .top-bar .logo { color: var(--accent-cyan); font-weight: 900; font-size: 20px; letter-spacing: -0.5px; margin-right: 8px; }
+        .top-bar .pair { font-weight: 800; color: #fff; }
+        .top-bar .exchange { color: var(--text-dim); font-size: 10px; border: 1px solid var(--border); padding: 2px 6px; border-radius: 3px; }
+        .top-bar nav { display: flex; gap: 18px; color: var(--text-dim); }
+        .top-bar nav span.active { color: var(--accent-cyan); }
+
+        .sidebar {
+            width: 56px; background: rgba(13, 17, 23, 0.9);
+            border-right: 1px solid var(--border);
+            display: flex; flex-direction: column; align-items: center;
+            padding-top: 16px; gap: 20px; backdrop-filter: blur(12px);
+        }
+        .sidebar-icon { width: 24px; height: 24px; border-radius: 4px; background: #1e293b; border: 1px solid var(--border); opacity: 0.3; }
+
+        .overlay-card {
+            position: absolute; background: rgba(10, 12, 16, 0.98);
+            border: 1px solid var(--border); border-radius: 8px;
+            padding: 24px; backdrop-filter: blur(24px);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.8);
+            display: none; pointer-events: auto;
+        }
+
+        #model-dropdown { top: 70px; left: 70px; width: 380px; }
+        .model-item {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 11px 0; border-bottom: 1px solid #1e293b; font-size: 14px; font-weight: 500;
+        }
+        .tag { font-size: 9px; padding: 2px 6px; border-radius: 3px; font-weight: 900; margin-left: 8px; }
+        .tag.new { background: var(--accent-cyan); color: #000; }
+        .tag.popular { background: var(--accent-gold); color: #000; }
+
+        #code-editor {
+            bottom: 60px; right: 60px; width: 600px; height: 340px;
+            font-family: var(--font-mono); font-size: 18px; line-height: 1.6;
+            color: #e2e8f0; border-color: rgba(255, 184, 0, 0.4);
+        }
+        .code-cursor { display: inline-block; width: 10px; height: 22px; background: var(--accent-gold); vertical-align: middle; margin-left: 2px; }
+
+        #quant-card { top: 50%; left: 50%; transform: translate(-50%, -50%) scale(1.15); width: 440px; }
+        .quant-row { display: flex; justify-content: space-between; margin-bottom: 14px; font-size: 16px; }
+        .btn { flex: 1; padding: 16px; border-radius: 6px; text-align: center; font-weight: 700; cursor: pointer; }
+        .btn.reject { background: #1e293b; color: var(--text-dim); }
+        .btn.approve { background: #fff; color: #000; position: relative; overflow: hidden; }
+        .progress-fill { position: absolute; bottom: 0; left: 0; height: 4px; background: var(--accent-green); width: 0%; }
+
+        .headline-container { 
+            position: absolute; top: 120px; left: 0; width: 100%;
+            padding: 40px 100px; pointer-events: none;
+        }
+        .scrim { 
+            background: linear-gradient(to right, rgba(7,9,13,1) 0%, rgba(7,9,13,0.8) 40%, transparent 100%); 
+        }
+        
+        .model-pill-label {
+            display: inline-block; padding: 6px 14px; border-radius: 4px;
+            font-size: 13px; font-weight: 900; margin-bottom: 24px;
+            text-transform: uppercase; letter-spacing: 1px; opacity: 0.95;
+        }
+        .headline-text { font-size: 80px; font-weight: 900; line-height: 0.9; letter-spacing: -3px; white-space: pre-line; }
+        .sub-headline { font-size: 24px; color: var(--text-dim); margin-top: 20px; font-weight: 500; }
+
+        .fable-label {
+            position: absolute; font-size: 12px; font-weight: 800; color: #fff;
+            padding: 4px 8px; background: rgba(0,0,0,0.7); border-radius: 4px;
+            display: none; pointer-events: none;
+        }
+
+        .astra-scan {
+            position: absolute; top: 0; bottom: 0; width: 2px;
+            background: linear-gradient(to bottom, transparent, var(--accent-cyan), transparent);
+            box-shadow: 0 0 20px var(--accent-cyan); display: none;
+        }
+
+        .heat-label {
+            position: absolute; color: #fff; font-size: 13px; font-weight: 700;
+            font-family: var(--font-mono); display: none;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .flying-pill {
+            position: absolute; padding: 8px 18px; border-radius: 50px;
+            font-size: 12px; font-weight: 900; color: #000;
+            box-shadow: 0 0 30px rgba(255,255,255,0.2);
+            pointer-events: none; z-index: 50; display: none;
+        }
+
+        #outro {
+            position: absolute; inset: 0; background: var(--bg);
+            z-index: 1000; display: none; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .v-logo { 
+            width: 140px; height: 120px; position: relative; margin-bottom: 40px;
+            background: linear-gradient(135deg, #ffb800, #ff8a00);
+            clip-path: polygon(0 0, 32% 0, 50% 65%, 68% 0, 100% 0, 58% 100%, 42% 100%);
+            box-shadow: 0 0 80px rgba(255, 184, 0, 0.2);
+        }
+        .url { font-size: 24px; letter-spacing: 12px; font-weight: 300; color: var(--text-dim); margin-top: 20px; }
+
+        #cursor {
+            position: absolute; width: 32px; height: 32px; border: 2px solid #fff;
+            border-radius: 50%; z-index: 2000; transform: translate(-50%, -50%);
+            background: rgba(255,255,255,0.1); pointer-events: none;
+        }
+    </style>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.166.1/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.166.1/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <div id="cursor"></div>
+
+    <div id="ui-layer">
+        <div id="top-bar" class="top-bar">
+            <div class="logo">VELA</div>
+            <div class="pair">BTC-USD</div>
+            <div class="exchange">COINBASE</div>
+            <div style="color: var(--text-dim); margin-left: 8px;">4h</div>
+            <nav style="margin-left: auto;">
+                <span class="active">Indicators</span>
+                <span>Strategies</span>
+                <span>Trade</span>
+                <span>Paper</span>
+            </nav>
+        </div>
+        <div style="display: flex; flex: 1;">
+            <div id="sidebar" class="sidebar">
+                <div class="sidebar-icon"></div>
+                <div class="sidebar-icon"></div>
+                <div class="sidebar-icon"></div>
+                <div class="sidebar-icon"></div>
+                <div class="sidebar-icon"></div>
+            </div>
+            <div style="position: relative; flex: 1;">
+                <div id="headline-layer" class="headline-container">
+                    <div id="model-pill" class="model-pill-label">GPT-6.3 Astra</div>
+                    <div id="headline" class="headline-text"></div>
+                    <div id="sub-headline" class="sub-headline"></div>
+                </div>
+
+                <div id="astra-line" class="astra-scan"></div>
+
+                <div id="model-dropdown" class="overlay-card">
+                    <div style="color: var(--text-dim); font-size: 11px; margin-bottom: 16px; font-weight: 800; letter-spacing: 1px;">SEARCH ALL MODELS</div>
+                    <div class="model-item" style="color: var(--accent-cyan); background: rgba(0,224,255,0.05); border-radius: 4px; padding: 11px 8px;">
+                        <span>Auto - Quant picks model</span> <span class="tag new" style="background:#fff">AI</span>
+                    </div>
+                    <div style="color: var(--text-dim); font-size: 10px; margin: 12px 0 6px 0; font-weight: 700;">PINNED</div>
+                    <div class="model-item"><span>GPT-6.3 Astra</span> <span class="tag new">NEW</span></div>
+                    <div class="model-item"><span>Claude Opus 5.5</span> <span class="tag popular">POPULAR</span></div>
+                    <div style="color: var(--text-dim); font-size: 10px; margin: 12px 0 6px 0; font-weight: 700;">MORE MODELS</div>
+                    <div class="model-item"><span>GPT-6 Sol</span></div>
+                    <div class="model-item"><span>Claude Fable 5.2</span></div>
+                    <div class="model-item"><span>Grok 4.7</span></div>
+                </div>
+
+                <div id="code-editor" class="overlay-card">
+                    <div style="color: var(--accent-gold); margin-bottom: 12px; font-weight: 700;">//@version=6</div>
+                    <div id="code-content"></div><span class="code-cursor"></span>
+                </div>
+
+                <div id="quant-card" class="overlay-card">
+                    <div style="font-size: 22px; font-weight: 800; margin-bottom: 6px;">Manage open trades</div>
+                    <div style="color: var(--text-dim); font-size: 14px; margin-bottom: 28px;">Exits for your 0.25 BTC-USD long</div>
+                    <div class="quant-row"><span>Stop</span> <span style="color: var(--accent-red); font-weight: 700;">42,900.00</span></div>
+                    <div class="quant-row"><span>Take profit</span> <span style="color: var(--accent-green); font-weight: 700;">45,600.00</span></div>
+                    <div class="quant-row"><span>Last</span> <span style="font-weight: 700;">44,863.42</span></div>
+                    <div class="quant-row" style="margin-top: 20px; border-top: 1px solid #22262e; padding-top: 20px;">
+                        <span>At risk</span> <span style="color: var(--accent-red); font-weight: 900;">$225.00</span>
+                    </div>
+                    <div style="display: flex; gap: 12px; margin-top: 28px;">
+                        <div class="btn reject">Reject</div>
+                        <div class="btn approve">
+                            <span id="approve-text">Approve</span>
+                            <div class="progress-fill" id="quant-progress"></div>
+                        </div>
+                    </div>
+                    <div id="quant-timer" style="text-align: center; font-size: 11px; color: var(--text-dim); margin-top: 14px; font-weight: 600;">1:59 left</div>
+                </div>
+
+                <!-- Fable Annotations -->
+                <div id="f-1" class="fable-label" style="border-left: 2px solid var(--accent-red)">Failed retest</div>
+                <div id="f-2" class="fable-label" style="border-left: 2px solid var(--accent-green)">Reclaimed</div>
+                <div id="f-3" class="fable-label" style="color: var(--text-dim)">Support 45,617.02</div>
+                <div id="f-4" class="fable-label" style="color: var(--accent-red)">6.94% below support</div>
+
+                <!-- Flying Pills -->
+                <div id="pill-astra" class="flying-pill" style="background: var(--accent-cyan)">GPT-6.3 Astra</div>
+                <div id="pill-opus" class="flying-pill" style="background: var(--accent-gold)">Claude Opus 5.5</div>
+                <div id="pill-fable" class="flying-pill" style="background: var(--accent-purple)">Claude Fable 5.2</div>
+                <div id="pill-grok" class="flying-pill" style="background: #fff;">Grok 4.7</div>
+                <div id="pill-gemini" class="flying-pill" style="background: var(--accent-blue); color: #fff;">Gemini 3.8 Flash</div>
+
+                <div id="heat-labels-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="outro">
+        <div class="v-logo"></div>
+        <div style="font-size: 80px; font-weight: 900; letter-spacing: -4px;">VELA</div>
+        <div class="url">LUXALGO.COM</div>
+    </div>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+        import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+        import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+        import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+        function mulberry32(a) {
+            return function() {
+                let t = a += 0x6D2B79F5;
+                t = Math.imul(t ^ t >>> 15, t | 1);
+                t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+                return ((t ^ t >>> 14) >>> 0) / 4294967296;
+            }
+        }
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x07090d);
+        
+        const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('canvas'), antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+        const composer = new EffectComposer(renderer);
+        composer.addPass(new RenderPass(scene, camera));
+        const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.4, 0.2, 0.8);
+        composer.addPass(bloomPass);
+        composer.addPass(new OutputPass());
+
+        const grid = new THREE.GridHelper(300, 60, 0x1e293b, 0x111827);
+        grid.position.y = -12;
+        scene.add(grid);
+
+        // Candles (Centered and Clamped)
+        const candleCount = 80;
+        const bodyGeo = new THREE.BoxGeometry(0.6, 1, 0.6);
+        const wickGeo = new THREE.BoxGeometry(0.08, 1, 0.08);
+        const candleMat = new THREE.MeshBasicMaterial({ toneMapped: false, transparent: true });
+        const instancedBody = new THREE.InstancedMesh(bodyGeo, candleMat, candleCount);
+        const instancedWick = new THREE.InstancedMesh(wickGeo, candleMat, candleCount);
+        scene.add(instancedBody, instancedWick);
+
+        const generateCandles = (seed) => {
+            const rand = mulberry32(seed);
+            const data = [];
+            let y = 0;
+            const stepX = 0.85;
+            const startX = -(candleCount * stepX) / 2;
+            for(let i=0; i<candleCount; i++) {
+                let step = (rand() - 0.5) * 4.5;
+                step -= y * 0.12; // Gravity toward center
+                const open = y;
+                const close = Math.max(-8, Math.min(8, open + step));
+                const high = Math.min(9, Math.max(open, close) + rand() * 1.5);
+                const low = Math.max(-9, Math.min(open, close) - rand() * 1.5);
+                data.push({ x: startX + (i * stepX), open, close, high, low, bull: close > open });
+                y = close;
+            }
+            return data;
+        };
+        const candleData = generateCandles(99);
+
+        const updateCandles = (opacity = 1) => {
+            const dummy = new THREE.Object3D();
+            const color = new THREE.Color();
+            candleData.forEach((c, i) => {
+                const h = Math.abs(c.open - c.close) + 0.1;
+                dummy.position.set(c.x, (c.open + c.close)/2, 0);
+                dummy.scale.set(1, h, 1);
+                dummy.updateMatrix();
+                instancedBody.setMatrixAt(i, dummy.matrix);
+
+                dummy.position.set(c.x, (c.high + c.low)/2, 0);
+                dummy.scale.set(1, c.high - c.low, 1);
+                dummy.updateMatrix();
+                instancedWick.setMatrixAt(i, dummy.matrix);
+
+                color.set(c.bull ? 0x00ff9d : 0xff4d5e);
+                instancedBody.setColorAt(i, color);
+                instancedWick.setColorAt(i, color);
+            });
+            instancedBody.instanceMatrix.needsUpdate = true;
+            instancedWick.instanceMatrix.needsUpdate = true;
+            instancedBody.instanceColor.needsUpdate = true;
+            instancedBody.material.opacity = opacity;
+            instancedWick.material.opacity = opacity;
+        };
+
+        // Surface
+        const surfGeo = new THREE.PlaneGeometry(60, 45, 60, 60);
+        const surfMat = new THREE.ShaderMaterial({
+            uniforms: { t: { value: 0 } },
+            vertexShader: `
+                uniform float t;
+                varying float vH;
+                void main() {
+                    float z = sin(position.x * 0.15 + t) * cos(position.y * 0.15 + t) * 7.0;
+                    vH = z;
+                    gl_Position = projectionMatrix * modelViewMatrix * vec4(position.x, position.y, z, 1.0);
+                }
+            `,
+            fragmentShader: `
+                varying float vH;
+                void main() {
+                    float n = (vH + 7.0) / 14.0;
+                    vec3 color = mix(vec3(0.0, 0.4, 0.8), vec3(0.0, 1.0, 0.6), n);
+                    if(n > 0.7) color = mix(color, vec3(1.0, 0.8, 0.2), (n-0.7)*3.3);
+                    gl_FragColor = vec4(color * 1.2, 0.8);
+                }
+            `,
+            wireframe: true, transparent: true, side: THREE.DoubleSide
+        });
+        const surface = new THREE.Mesh(surfGeo, surfMat);
+        surface.rotation.x = -Math.PI / 2.2;
+        surface.visible = false;
+        scene.add(surface);
+
+        // Heatmap (HSL Calibrated)
+        const heatCount = 256;
+        const heatGeo = new THREE.BoxGeometry(2.8, 1, 2.8); // Bigger gap
+        const heatInst = new THREE.InstancedMesh(heatGeo, new THREE.MeshBasicMaterial({ toneMapped: false }), heatCount);
+        heatInst.visible = false;
+        scene.add(heatInst);
+
+        const heatLabels = [];
+        const labelContainer = document.getElementById('heat-labels-container');
+        for(let i=0; i<64; i++) {
+            const div = document.createElement('div');
+            div.className = 'heat-label';
+            labelContainer.appendChild(div);
+            heatLabels.push(div);
+        }
+
+        const updateHeatmap = (t) => {
+            const dummy = new THREE.Object3D();
+            const color = new THREE.Color();
+            let labelIdx = 0;
+            for(let i=0; i<16; i++) {
+                for(let j=0; j<16; j++) {
+                    const idx = i * 16 + j;
+                    const val = (Math.sin(i * 0.3 + t) + Math.cos(j * 0.4 - t) + 2) / 4;
+                    const h = val * 10 + 0.5;
+                    dummy.position.set((i - 7.5) * 4.2, h/2 - 12, (j - 7.5) * 4.2);
+                    dummy.scale.set(1, h, 1);
+                    dummy.updateMatrix();
+                    heatInst.setMatrixAt(idx, dummy.matrix);
+                    
+                    color.setHSL(0.5 - val * 0.4, 0.85, 0.30); // Requested HSL
+                    heatInst.setColorAt(idx, color);
+
+                    if(i % 2 === 0 && j % 2 === 0 && labelIdx < 64) {
+                        const screenPos = dummy.position.clone().project(camera);
+                        const x = (screenPos.x * 0.5 + 0.5) * window.innerWidth;
+                        const y = (screenPos.y * -0.5 + 0.5) * window.innerHeight;
+                        heatLabels[labelIdx].style.left = x + 'px';
+                        heatLabels[labelIdx].style.top = y + 'px';
+                        heatLabels[labelIdx].innerText = (val * 100).toFixed(1) + '%';
+                        heatLabels[labelIdx].style.display = 'block';
+                        labelIdx++;
+                    }
+                }
+            }
+            heatInst.instanceMatrix.needsUpdate = true;
+            heatInst.instanceColor.needsUpdate = true;
+        };
+
+        const UI = {
+            top: document.getElementById('top-bar'),
+            side: document.getElementById('sidebar'),
+            dropdown: document.getElementById('model-dropdown'),
+            code: document.getElementById('code-editor'),
+            codeContent: document.getElementById('code-content'),
+            quant: document.getElementById('quant-card'),
+            headline: document.getElementById('headline'),
+            sub: document.getElementById('sub-headline'),
+            pill: document.getElementById('model-pill'),
+            cursor: document.getElementById('cursor'),
+            outro: document.getElementById('outro'),
+            astraLine: document.getElementById('astra-line'),
+            fables: [1,2,3,4].map(i => document.getElementById(`f-${i}`)),
+            pills: ['astra', 'opus', 'fable', 'grok', 'gemini'].map(id => document.getElementById(`pill-${id}`))
+        };
+
+        const codeStr = `indicator("3D Parameter Sensitivity", overlay=false)\n\nfast_len = input(12, "Fast")\nslow_len = input(26, "Slow")\n\n[macd, sig, hist] = macd(close)\n\nplot_surface(macd, sig, hist, color=#00d4ff)`;
+
+        window.renderFrame = (t) => {
+            UI.top.style.display = 'flex';
+            UI.side.style.display = 'flex';
+            UI.dropdown.style.display = 'none';
+            UI.code.style.display = 'none';
+            UI.quant.style.display = 'none';
+            UI.pill.style.display = 'inline-block';
+            UI.headline.innerText = "";
+            UI.sub.innerText = "";
+            UI.cursor.style.display = 'none';
+            UI.astraLine.style.display = 'none';
+            surface.visible = false;
+            heatInst.visible = false;
+            instancedBody.visible = true;
+            instancedWick.visible = true;
+            grid.visible = true;
+            UI.fables.forEach(f => f.style.display = 'none');
+            UI.pills.forEach(p => p.style.display = 'none');
+            heatLabels.forEach(l => l.style.display = 'none');
+            document.getElementById('headline-layer').classList.remove('scrim');
+            
+            let camPos = new THREE.Vector3(Math.sin(t*0.1)*5, 2, 58);
+            let camLook = new THREE.Vector3(0, 0, 0);
+            let opacity = 1;
+
+            if (t < 3) { // Dropdown
+                UI.dropdown.style.display = 'block';
+                UI.pill.style.display = 'none';
+                UI.cursor.style.display = 'block';
+                const p = t / 3;
+                UI.cursor.style.left = (600 - p * 450) + 'px';
+                UI.cursor.style.top = (450 - p * 300) + 'px';
+                opacity = 0.2;
+            } 
+            else if (t < 8) { // Flying Pills - ON CHART
+                const p = (t - 3) / 5;
+                UI.pills.forEach((pill, i) => {
+                    pill.style.display = 'block';
+                    const angle = (i / 5) * Math.PI * 2 + p * 2;
+                    const r = 280 * (1 - p);
+                    pill.style.left = (50 + Math.cos(angle) * r/10) + '%';
+                    pill.style.top = (50 + Math.sin(angle) * r/10) + '%';
+                    pill.style.transform = `translate(-50%, -50%) scale(${1 + Math.sin(p*10)*0.1})`;
+                });
+                opacity = 0.8;
+            }
+            else if (t < 11) { // Headline
+                UI.pill.style.display = 'none';
+                UI.headline.innerText = "All your AI models.\nOne charting platform.";
+                document.getElementById('headline-layer').classList.add('scrim');
+                opacity = 0.4;
+            }
+            else if (t < 16) { // Code
+                UI.pill.innerText = "CLAUDE OPUS 5.5";
+                UI.pill.style.background = "var(--accent-gold)";
+                UI.headline.innerText = "Visualizing complex data";
+                UI.code.style.display = 'block';
+                document.getElementById('headline-layer').classList.add('scrim');
+                const chars = Math.floor((t - 11) * 40);
+                UI.codeContent.innerText = codeStr.substring(0, chars);
+                camPos.set(20, 8, 50);
+                opacity = 0.3;
+            }
+            else if (t < 19) { // Surface
+                grid.visible = false;
+                instancedBody.visible = false;
+                instancedWick.visible = false;
+                UI.pill.innerText = "CLAUDE OPUS 5.5";
+                UI.headline.innerText = "256 SMA pairs in 3D";
+                surface.visible = true;
+                surfMat.uniforms.t.value = t;
+                camPos.set(Math.cos(t*0.2)*50, 30, Math.sin(t*0.2)*50);
+            }
+            else if (t < 22) { // Heatmap - Calibrated
+                grid.visible = false;
+                instancedBody.visible = false;
+                instancedWick.visible = false;
+                UI.pill.innerText = "CLAUDE OPUS 5.5";
+                UI.headline.innerText = "256 SMA pairs in 3D";
+                heatInst.visible = true;
+                camPos.set(0, 42, 42);
+                camLook.set(0, -6, 0);
+                updateHeatmap(t);
+            }
+            else if (t < 28) { // Astra - Chart fills lower 60%
+                UI.pill.innerText = "GPT-6.3 ASTRA";
+                UI.pill.style.background = "var(--accent-cyan)";
+                UI.headline.innerText = "Pattern recognition";
+                UI.sub.innerText = "Comparing 64 patterns · 93.1% correlation";
+                UI.astraLine.style.display = 'block';
+                UI.astraLine.style.left = (30 + (t-22)*8) + '%';
+                camPos.set(Math.sin(t*0.1)*10, 2, 58);
+                opacity = 0.5;
+            }
+            else if (t < 34) { // Fable - Chart fills lower 60%
+                UI.pill.innerText = "CLAUDE FABLE 5.2";
+                UI.pill.style.background = "var(--accent-purple)";
+                UI.headline.innerText = "Price action, explained";
+                UI.fables.forEach((f, i) => {
+                    if(t > 28 + i*1.2) {
+                        f.style.display = 'block';
+                        f.style.left = (45 + i*10) + '%';
+                        f.style.top = (55 + Math.sin(i)*10) + '%';
+                    }
+                });
+                camPos.set(Math.sin(t*0.1)*10, 2, 58);
+                opacity = 0.5;
+            }
+            else if (t < 38) { // Quant
+                UI.quant.style.display = 'block';
+                UI.pill.style.display = 'none';
+                const p = Math.min(1, (t - 34) / 3.5);
+                document.getElementById('quant-progress').style.width = (p * 100) + '%';
+                if (p > 0.9) document.getElementById('approve-text').innerText = "APPROVED";
+                opacity = 0.2;
+            }
+            else { // Outro
+                UI.top.style.display = 'none';
+                UI.side.style.display = 'none';
+                UI.outro.style.display = 'flex';
+            }
+
+            updateCandles(opacity);
+            camera.position.copy(camPos);
+            camera.lookAt(camLook);
+            composer.render();
+            window.__ready = true;
+        };
+
+        let start = null;
+        function loop(now) {
+            if (!start) start = now;
+            const tParam = new URLSearchParams(window.location.search).get('t');
+            const t = tParam !== null ? parseFloat(tParam) : ((now - start) / 1000) % 41;
+            renderFrame(t);
+            requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            composer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
+```
