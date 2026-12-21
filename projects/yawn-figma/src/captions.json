@@ -83,7 +83,7 @@
     "s": 3.02,
     "e": 3.42,
     "hl": true,
-    "emoji": "\ud83d\udc36"
+    "emoji": "🐶"
    },
    {
     "t": "catches",
@@ -124,7 +124,7 @@
     "s": 4.76,
     "e": 5.0,
     "hl": true,
-    "emoji": "\ud83e\udd71"
+    "emoji": "🥱"
    },
    {
     "t": "and",
@@ -151,7 +151,7 @@
     "s": 5.56,
     "e": 5.94,
     "hl": true,
-    "emoji": "\ud83e\udde0"
+    "emoji": "🧠"
    },
    {
     "t": "copies",
@@ -294,7 +294,7 @@
     "s": 11.06,
     "e": 11.4,
     "hl": true,
-    "emoji": "\u2764\ufe0f"
+    "emoji": "❤️"
    },
    {
     "t": "than",
@@ -369,7 +369,7 @@
     "s": 14.08,
     "e": 14.64,
     "hl": true,
-    "emoji": "\ud83e\udee7"
+    "emoji": "🫧"
    }
   ]
  },
@@ -484,7 +484,7 @@
     "s": 19.54,
     "e": 19.8,
     "hl": true,
-    "emoji": "\ud83e\udde0"
+    "emoji": "🧠"
    },
    {
     "t": "like",
@@ -505,7 +505,7 @@
     "s": 20.1,
     "e": 20.44,
     "hl": true,
-    "emoji": "\u2744\ufe0f"
+    "emoji": "❄️"
    }
   ]
  },
@@ -544,70 +544,105 @@
   ]
  },
  {
-  "start": 22.26,
-  "end": 23.99,
+  "start": 21.06,
+  "end": 23.1,
   "words": [
    {
+    "t": "Scientists",
+    "s": 21.06,
+    "e": 21.47,
+    "hl": false,
+    "emoji": null
+   },
+   {
+    "t": "still",
+    "s": 21.47,
+    "e": 21.88,
+    "hl": false,
+    "emoji": null
+   },
+   {
+    "t": "debate",
+    "s": 21.88,
+    "e": 22.28,
+    "hl": false,
+    "emoji": null
+   },
+   {
+    "t": "the",
+    "s": 22.28,
+    "e": 22.69,
+    "hl": false,
+    "emoji": null
+   },
+   {
     "t": "mechanism.",
-    "s": 22.26,
-    "e": 22.66,
-    "hl": false,
-    "emoji": null
-   },
-   {
-    "t": "Team",
-    "s": 23.14,
-    "e": 23.3,
-    "hl": false,
-    "emoji": null
-   },
-   {
-    "t": "caught",
-    "s": 23.3,
-    "e": 23.54,
-    "hl": true,
-    "emoji": null
-   },
-   {
-    "t": "it,",
-    "s": 23.54,
-    "e": 23.74,
+    "s": 22.69,
+    "e": 23.1,
     "hl": false,
     "emoji": null
    }
   ]
  },
  {
-  "start": 23.82,
+  "start": 23.14,
   "end": 25.43,
   "words": [
    {
-    "t": "or",
-    "s": 23.82,
+    "t": "Send",
+    "s": 23.14,
+    "e": 23.43,
+    "hl": true,
+    "emoji": null
+   },
+   {
+    "t": "this",
+    "s": 23.43,
+    "e": 23.71,
+    "hl": false,
+    "emoji": null
+   },
+   {
+    "t": "to",
+    "s": 23.71,
     "e": 24.0,
     "hl": false,
     "emoji": null
    },
    {
-    "t": "team",
+    "t": "someone",
     "s": 24.0,
-    "e": 24.24,
+    "e": 24.29,
     "hl": false,
     "emoji": null
    },
    {
-    "t": "immune.",
-    "s": 24.24,
-    "e": 24.54,
-    "hl": true,
-    "emoji": "\ud83d\udee1\ufe0f"
+    "t": "who",
+    "s": 24.29,
+    "e": 24.57,
+    "hl": false,
+    "emoji": null
    },
    {
-    "t": "Comment,",
-    "s": 24.98,
-    "e": 25.18,
-    "hl": true,
+    "t": "always",
+    "s": 24.57,
+    "e": 24.86,
+    "hl": false,
     "emoji": null
+   },
+   {
+    "t": "yawns",
+    "s": 24.86,
+    "e": 25.14,
+    "hl": false,
+    "emoji": null
+   },
+   {
+    "t": "back.",
+    "s": 25.14,
+    "e": 25.43,
+    "hl": true,
+    "emoji": "🥱"
    }
   ]
  },
@@ -688,7 +723,7 @@
     "s": 27.56,
     "e": 27.8,
     "hl": true,
-    "emoji": "\ud83e\udd71"
+    "emoji": "🥱"
    }
   ]
  }

@@ -32,17 +32,17 @@ export const Vignette: React.FC = () => (
     background: 'radial-gradient(ellipse 75% 60% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)'}} />);
 
 // ---- micro labels: FIG numbers, corner brackets, per-scene sources ----
-const FIG: [number, string, string][] = [
-  [S.hook[0], 'FIG.03', 'OPEN LOOP'], [S.build[0], 'FIG.03', 'THE COPY'],
-  [S.dive[0], 'FIG.03', 'MIRROR NETWORK'], [S.back[0], 'FIG.03', 'PROOF + LIMITS'],
-  [S.cta[0], 'FIG.03', 'YOUR TURN']];
+const FIG: [number, string][] = [
+  [S.hook[0], 'OPEN LOOP'], [S.build[0], 'THE COPY'],
+  [S.dive[0], 'MIRROR NETWORK'], [S.back[0], 'PROOF + LIMITS'],
+  [S.cta[0], 'SHARE']];
 const st: React.CSSProperties = {position: 'absolute', fontFamily: MONO, fontSize: 21,
   letterSpacing: 2.5, color: '#7C849A', textTransform: 'uppercase'};
 export const MicroLabels: React.FC<{bottomLeft?: string; bottomRight?: string}> = ({bottomLeft, bottomRight}) => {
   const t = useCurrentFrame() / 60;
   let cur = FIG[0]; for (const x of FIG) if (t >= x[0]) cur = x;
   return (<AbsoluteFill style={{pointerEvents: 'none'}}>
-    <div style={{...st, left: 56, top: 132}}><span style={{color: '#3B82F6'}}>■</span>&nbsp;{cur[1]} · {cur[2]}</div>
+    <div style={{...st, left: 56, top: 132}}><span style={{color: '#3B82F6'}}>■</span>&nbsp;{cur[1]}</div>
     <div style={{...st, right: 56, top: 132}}>CONTAGIOUS YAWNING</div>
     {bottomLeft && <div style={{...st, left: 56, bottom: 150}}>{bottomLeft}</div>}
     {bottomRight && <div style={{...st, right: 56, bottom: 150}}>{bottomRight}</div>}
@@ -98,4 +98,8 @@ export const Captions: React.FC = () => {
   </AbsoluteFill>);
 };
 
-export const ProgressBar:React.FC=()=>{const f=useCurrentFrame();return(<div style={{position:'absolute',left:0,top:0,height:8,width:1080,background:'rgba(59,130,246,0.18)'}}><div style={{height:8,width:1080*f/1800,background:'#3B82F6',boxShadow:'0 0 18px #3B82F6'}}/></div>);};
+export const ProgressBar:React.FC=()=>{const f=useCurrentFrame();const P=2*(1072+1912);const p=f/1800;
+return(<svg width={1080} height={1920} style={{position:'absolute',left:0,top:0,pointerEvents:'none'}}>
+<rect x={4} y={4} width={1072} height={1912} fill="none" stroke="rgba(59,130,246,0.18)" strokeWidth={8}/>
+<rect x={4} y={4} width={1072} height={1912} fill="none" stroke="#3B82F6" strokeWidth={8}
+ strokeDasharray={P} strokeDashoffset={P*(1-p)} style={{filter:'drop-shadow(0 0 10px #3B82F6)'}}/></svg>);};

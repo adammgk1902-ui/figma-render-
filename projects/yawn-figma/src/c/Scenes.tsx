@@ -65,12 +65,11 @@ export const Scenes:React.FC=()=>{
   <Card x={90} y={1480} w={900} at={21.2} label="Open loop closed · 🐶 dog" accent>
    <Big size={52}><span style={{fontFamily:EMOJI}}>🐶</span> 21 of 29 dogs caught human yawns</Big></Card>
  </div>
- {/* CTA comment bait + loop */}
+ {/* CTA share + loop */}
  <div style={{opacity:fade(t,23.14,30)}}>
-  <Hero e="🥱" x={320} y={560} size={260} at={23.3} label="🥱 TEAM CAUGHT-IT"/>
-  <Hero e="🛡️" x={760} y={560} size={260} at={24.24} label="🛡️ TEAM IMMUNE" glow="#22C55E"/>
-  <Card x={90} y={1200} w={900} at={24.98} label="Comment your team" accent>
-   <Big size={64}>Caught it, or immune?</Big>
+  <Hero e="🥱" x={540} y={560} size={340} at={23.3} label="🥱 SEND IT ON"/>
+  <Card x={90} y={1200} w={900} at={23.6} label="Share · pass the yawn" accent>
+   <Big size={64}>Send this to someone who always yawns back</Big>
    <div style={{fontFamily:INTER,fontSize:36,color:'#8B93A7',marginTop:12}}>Seeing a yawn is exactly how it starts… ↺</div></Card>
  </div>
  </AbsoluteFill>);};
