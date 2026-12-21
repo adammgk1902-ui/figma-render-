@@ -98,8 +98,15 @@ export const Captions: React.FC = () => {
   </AbsoluteFill>);
 };
 
-export const ProgressBar:React.FC=()=>{const f=useCurrentFrame();const P=2*(1072+1912);const p=f/1800;
-return(<svg width={1080} height={1920} style={{position:'absolute',left:0,top:0,pointerEvents:'none'}}>
-<rect x={4} y={4} width={1072} height={1912} fill="none" stroke="rgba(59,130,246,0.18)" strokeWidth={8}/>
-<rect x={4} y={4} width={1072} height={1912} fill="none" stroke="#3B82F6" strokeWidth={8}
- strokeDasharray={P} strokeDashoffset={P*(1-p)} style={{filter:'drop-shadow(0 0 10px #3B82F6)'}}/></svg>);};
+// Frame-perimeter progress. Corners MUST be complete: centerline inset = strokeWidth/2
+// (4px) so the 8px band sits flush 0..1080 / 0..1920; strokeLinejoin="miter" makes
+// every passed corner a full square; strokeLinecap="square" extends each dash end by
+// strokeWidth/2 so the start corner (top-left) and the leading end fill their corner
+// square instead of the butt-cap triangle cut. Explicit path (not <rect>) so the dash
+// start point and direction are defined. p uses (f+1)/1800 so the final frame is 100%.
+export const ProgressBar:React.FC=()=>{const f=useCurrentFrame();const P=2*(1072+1912);const p=Math.min(1,(f+1)/1800);
+const d="M4,4 H1076 V1916 H4 Z";
+return(<svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position:'absolute',left:0,top:0,pointerEvents:'none'}}>
+<path d={d} fill="none" stroke="rgba(59,130,246,0.18)" strokeWidth={8} strokeLinejoin="miter"/>
+<path d={d} fill="none" stroke="#3B82F6" strokeWidth={8} strokeLinejoin="miter" strokeLinecap="square"
+ strokeDasharray={`${p*P} ${P}`} strokeDashoffset={0} style={{filter:'drop-shadow(0 0 10px #3B82F6)'}}/></svg>);};
