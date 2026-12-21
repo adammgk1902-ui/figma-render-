@@ -19,7 +19,7 @@ const Chapter: React.FC<{t: number; at: number; n: string; name: string}> = ({t,
     <div style={{position: 'absolute', left: 0, right: 0, top: 470, textAlign: 'center', opacity: o}}>
       <div style={{fontFamily: MONO, fontSize: 22, letterSpacing: 8, color: '#F5C76B'}}>{n}</div>
       <div style={{fontFamily: INTER, fontWeight: 300, fontSize: 54, letterSpacing: 10 + 4 * (1 - o), color: '#F7F4EC', textTransform: 'uppercase', marginTop: 10,
-        textShadow: '0 0 30px rgba(0,0,0,0.7)'}}>{name}</div>
+        textShadow: '0 2px 8px rgba(0,0,0,0.8), 0 0 30px rgba(0,0,0,0.7)'}}>{name}</div>
     </div>
   );
 };
@@ -39,16 +39,16 @@ export const Titles: React.FC = () => {
       )}
       {CH.map(([at, n, name]) => <Chapter key={n} t={t} at={at} n={n} name={name} />)}
       {dh1 > 0 && (
-        <div style={{position: 'absolute', left: 0, right: 0, top: 480, textAlign: 'center', fontFamily: NASKH, color: '#F7F4EC', textShadow: '0 0 30px rgba(0,0,0,0.8)'}}>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 480, textAlign: 'center', fontFamily: NASKH, color: '#F7F4EC', textShadow: '0 2px 8px rgba(0,0,0,0.85), 0 0 36px rgba(0,0,0,0.7)'}}>
           <div style={{fontSize: 78, opacity: dh1}}>سُبْحَانَ اللَّهِ الْعَظِيمِ</div>
           <div style={{fontSize: 78, opacity: dh2, marginTop: 14, color: '#F5C76B'}}>سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div>
         </div>
       )}
       {end > 0 && (
         <div style={{position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center', opacity: end}}>
-          <div style={{fontFamily: INTER, fontWeight: 300, fontSize: 48, letterSpacing: 6, color: '#F7F4EC', lineHeight: 1.35}}>YOUR RECORD IS<br />STILL BEING WRITTEN</div>
+          <div style={{fontFamily: INTER, fontWeight: 300, fontSize: 48, letterSpacing: 6, color: '#F7F4EC', lineHeight: 1.35, textShadow: '0 2px 8px rgba(0,0,0,0.8), 0 0 36px rgba(0,0,0,0.6)'}}>YOUR RECORD IS<br />STILL BEING WRITTEN</div>
           <div style={{display: 'inline-flex', alignItems: 'center', gap: 14, marginTop: 34, padding: '16px 30px', borderRadius: 40, border: '1.5px solid rgba(245,199,107,0.7)',
-            fontFamily: INTER, fontWeight: 600, fontSize: 30, color: '#F5C76B'}}>
+            fontFamily: INTER, fontWeight: 600, fontSize: 30, color: '#F5C76B', background: 'rgba(10,12,18,0.55)'}}>
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F5C76B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 2L11 13" /><path d="M22 2l-7 20-4-9-9-4 20-7z" /></svg>
             Send it to someone you love
           </div>
