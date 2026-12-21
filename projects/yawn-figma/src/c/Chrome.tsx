@@ -89,8 +89,7 @@ export const Captions: React.FC = () => {
             <span style={{position: 'relative'}}>{w.t}</span>
             {w.emoji && <span style={{fontFamily: EMOJI, marginLeft: 12, fontSize: 58,
               position: 'relative', display: 'inline-block',
-              transform: `scale(${spoken ? spring({frame: f - Math.round(w.e * 60), fps: 60,
-                config: {damping: 10, stiffness: 200}}) : 0})`}}>{w.emoji}</span>}
+              transform: `translateY(${spoken ? Math.sin(t*7+i*2)*4 : 0}px) rotate(${spoken ? Math.sin(t*5.2+i)*7 : 0}deg) scale(${spoken ? spring({frame: f - Math.round(w.e * 60), fps: 60, config: {damping: 10, stiffness: 200}}) * (1+Math.sin(t*6+i)*0.06) : 0})`}}>{w.emoji}</span>}
           </span>);
         })}
       </div>
