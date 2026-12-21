@@ -6,8 +6,7 @@ import * as THREE from 'three';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {clamp,ramp,rng,lerp,mono} from '../util';
 import {B,S} from '../timeline';
-import {INTER,MONO} from '../fonts';
-import {useBrainModel} from '../c/brainModel';
+import {INTER,MONO,EMOJI} from '../fonts';
 
 const warp=mono([0,0.18,0.42,0.62,0.82,1],[0,0.22,0.48,0.7,0.88,1]);
 const ss=(a:number,b:number,x:number)=>{const k=clamp((x-a)/(b-a));return k*k*(3-2*k);};
@@ -21,9 +20,6 @@ const REC=Array.from({length:48},(_,i)=>({x:-4.4+(i%12)*0.8,y:-2.6+Math.floor(i/
 const ADEN=Array.from({length:70},()=>({x:(R()-0.5)*9,y:1+R()*4,z:(R()-0.5)*4,ph:R()*6.28}));
 
 const Scene:React.FC<{p:number;t:number}>=({p,t})=>{
- const brainModel=useBrainModel();
- const clipPlanes=useMemo(()=>[new THREE.Plane(new THREE.Vector3(0,0,-1),30),new THREE.Plane(new THREE.Vector3(0,-1,0),30)],[]);
- useMemo(()=>{if(brainModel)brainModel.traverse((o:any)=>{if(o.isMesh){o.material.clippingPlanes=clipPlanes;o.material.clipIntersection=false;o.material.side=THREE.DoubleSide;}});},[brainModel,clipPlanes]);
  const {camera,gl,scene}=useThree();
  const assets=useMemo(()=>{
   const bump=tex((c,s)=>{c.fillStyle='#808080';c.fillRect(0,0,s,s);const r=rng(5);
@@ -45,7 +41,6 @@ const Scene:React.FC<{p:number;t:number}>=({p,t})=>{
  camera.lookAt(0,lerp(2.5,-0.8,p),0);camera.updateProjectionMatrix();
  scene.fog=new THREE.Fog(0x0B0E14,dist*0.55,dist*2.6);
  const peel=ss(0.15,0.45,p);const plug=ss(0.55,0.85,p);const warm=ss(0.6,1,p);
- clipPlanes[0].constant=lerp(30,-1.2,peel);clipPlanes[1].constant=lerp(30,2.2,peel);
  return (<>
   <hemisphereLight args={[0x8fb8ff,0x1a1208,0.7]}/>
   <directionalLight position={[8,14,10]} intensity={2.2} color="#ffe0b3"/>
@@ -57,10 +52,6 @@ const Scene:React.FC<{p:number;t:number}>=({p,t})=>{
    <circleGeometry args={[16,64]}/>
    <meshPhysicalMaterial color="#5a2d0c" roughness={0.25} clearcoat={0.8} bumpMap={assets.bump} bumpScale={0.4} transparent opacity={1-ss(0.2,0.4,p)}/>
   </mesh>
-  {/* brain shell, clipping peel */}
-  {brainModel&&<group position={[0,2.2,-2]} scale={4.1} rotation={[0.06,1.32+Math.sin(t*0.3)*0.2,0]}>
-   <primitive object={brainModel}/>
-  </group>}
   {/* stepped layer boxes behind peel */}
   {[0,1,2,3].map(i=>(
    <mesh key={i} position={[-3.6+i*0.5,-2.9-i*0.32,-2.6-i*0.7]} visible={peel>0.05}>
@@ -71,7 +62,7 @@ const Scene:React.FC<{p:number;t:number}>=({p,t})=>{
   {/* membrane */}
   <mesh position={[0,-2.05,-0.6]} rotation={[-0.35,0,0]}>
    <planeGeometry args={[10,3.4,48,16]}/>
-   <meshPhysicalMaterial color="#14264a" roughness={0.35} clearcoat={0.7} sheen={0.8} bumpMap={assets.bump} bumpScale={0.5} side={THREE.DoubleSide} emissive="#0a2a66" emissiveIntensity={0.5}/>
+   <meshStandardMaterial color="#101f3d" roughness={1} metalness={0} bumpMap={assets.bump} bumpScale={0.5} side={THREE.DoubleSide} emissive="#050f24" emissiveIntensity={0.4}/>
   </mesh>
   {/* receptors: instanced-ish groups */}
   {REC.map((r,i)=>{const on=plug>i/REC.length;const bob=Math.sin(t*2+i)*0.05;
@@ -128,11 +119,15 @@ export const DeepDive:React.FC=()=>{
  const p=warp(clamp((t-a)/(b-a)));
  const labels:[number,string,string,number,number][]=[
   [0.06,'☕ Coffee in the cup','macro — zooming in',120,600],[0.34,'🩸 Bloodstream','red blood cells · caffeine in transit',90,740],
-  [0.58,'🧠 Brain tissue','blue dots = adenosine',480,600],[0.82,'A1 / A2A receptor','amber caffeine plugs it · on neuron membrane',180,1120]];
+  [0.58,'🧠 Brain tissue','😴 blue dots = adenosine',480,600],[0.82,'🧩 A1 / A2A receptor','amber caffeine plugs it · on neuron membrane',180,1120]];
  return (<div style={{position:'absolute',inset:0}}>
   <ThreeCanvas width={1080} height={1920} gl={{antialias:true,preserveDrawingBuffer:true}}>
    <Scene p={p} t={t}/>
   </ThreeCanvas>
+  {p<0.3&&<div style={{position:'absolute',left:540,top:960,transform:`translate(-50%,-50%) scale(${1+p*4})`,fontFamily:EMOJI,fontSize:620,lineHeight:1,opacity:1-p/0.3,filter:'drop-shadow(0 0 60px rgba(59,130,246,.8))'}}>🧠</div>}
+  {p>=0.18&&p<0.42&&<div style={{position:'absolute',right:80,top:560,transform:`translateY(${Math.sin(t*2)*10}px)`,fontFamily:EMOJI,fontSize:230,lineHeight:1,filter:'drop-shadow(0 0 34px rgba(239,68,68,.9))'}}>🩸</div>}
+  {p>=0.42&&p<0.78&&<div style={{position:'absolute',right:80,top:560,transform:`translateY(${Math.sin(t*2)*10}px)`,fontFamily:EMOJI,fontSize:230,lineHeight:1,opacity:0.95,filter:'drop-shadow(0 0 34px rgba(59,130,246,.9))'}}>😴</div>}
+  {p>0.78&&<div style={{position:'absolute',right:80,top:560,transform:`translateY(${Math.sin(t*2)*10}px) scale(${0.7+0.3*ss(0.78,0.92,p)})`,fontFamily:EMOJI,fontSize:230,lineHeight:1,filter:'drop-shadow(0 0 34px rgba(245,158,11,.9))'}}>🧩</div>}
   {labels.map(([at,title,sub,x,y],i)=>{const on=ramp(t,a+(b-a)*at,a+(b-a)*at+0.35)*(1-ramp(t,a+(b-a)*(at+0.24),a+(b-a)*(at+0.3)));
    if(on<=0.01)return null;
    return (<div key={i} style={{position:'absolute',left:x,top:y,opacity:on,fontFamily:INTER,color:'#F5F7FB',
@@ -142,10 +137,10 @@ export const DeepDive:React.FC=()=>{
     <div style={{height:5,width:180,background:'#263048',marginTop:10,borderRadius:3}}>
      <div style={{height:'100%',width:`${p*100}%`,background:'#3B82F6',borderRadius:3}}/></div></div>);})}
   <div style={{position:'absolute',left:70,top:470,fontFamily:INTER,background:'rgba(13,18,28,.9)',border:'1.5px solid #263048',borderRadius:18,padding:'18px 24px',color:'#F5F7FB',fontSize:30,fontWeight:700,lineHeight:1.55}}>
-   <div><span style={{color:'#F59E0B'}}>●</span> caffeine</div>
-   <div><span style={{color:'#38BDF8'}}>●</span> adenosine</div>
-   <div><span style={{color:'#7DD3FC'}}>Y</span> receptor</div>
-   <div><span style={{color:'#EF4444'}}>●</span> red blood cell</div>
+   <div><span style={{fontFamily:EMOJI}}>⚡</span> caffeine</div>
+   <div><span style={{fontFamily:EMOJI}}>😴</span> adenosine</div>
+   <div><span style={{fontFamily:EMOJI}}>🧩</span> receptor</div>
+   <div><span style={{fontFamily:EMOJI}}>🩸</span> red blood cell</div>
   </div>
   <div style={{position:'absolute',left:70,bottom:210,fontFamily:MONO,fontSize:21,letterSpacing:2.5,color:'#8B93A7'}}>
    MAGNIFIED ILLUSTRATION · NOT TO SCALE</div>

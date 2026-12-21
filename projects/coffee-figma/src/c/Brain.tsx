@@ -1,151 +1,74 @@
-import React,{useMemo} from 'react';
-import {useCurrentFrame} from 'remotion';
-import {ThreeCanvas} from '@remotion/three';
-import {useThree} from '@react-three/fiber';
-import * as THREE from 'three';
-import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
+import React from 'react';
+import {useCurrentFrame,spring} from 'remotion';
 import {B,S} from '../timeline';
 import {clamp,ramp,rng,track,lerp} from '../util';
-import {INTER,MONO} from '../fonts';
-import {useBrainModel} from './brainModel';
+import {INTER,MONO,EMOJI} from '../fonts';
 
+// Emoji anchor (Adam 2026-12-21): 🧠 hero + label, glow/scan rings/particles in-scene.
 const R=rng(42);
-// adenosine dots on an ellipsoid shell around the brain
-const DOTS=Array.from({length:240},()=>{
- const th=R()*Math.PI*2,ph=Math.acos(2*R()-1),rad=1.02+R()*0.35;
- return {x:1.75*rad*Math.sin(ph)*Math.cos(th),y:1.55*rad*Math.cos(ph),z:1.35*rad*Math.sin(ph)*Math.sin(th),ph:R()*6.28,d:R()};
-});
-const CAF=Array.from({length:90},()=>{
- const th=R()*Math.PI*2,ph=Math.acos(2*R()-1);
- return {x:1.7*Math.sin(ph)*Math.cos(th),y:1.5*Math.cos(ph),z:1.3*Math.sin(ph)*Math.sin(th),d:R()};
-});
-// receptors along lower-front arc of the brain surface
-const REC=Array.from({length:7},(_,i)=>{
- const a=lerp(-0.95,0.95,i/6);
- return {x:Math.sin(a)*1.5,y:-1.42+Math.cos(a)*0.3,z:0.9-Math.abs(Math.sin(a))*0.3,tilt:a*0.7};
-});
+const SLEEP=Array.from({length:26},(_,i)=>({a:(i/26)*Math.PI*2,rad:0.62+R()*0.3,d:R(),ph:R()*6.28,s:44+R()*36}));
+const SPARK=Array.from({length:18},()=>({a:R()*Math.PI*2,rad:0.55+R()*0.5,d:R(),s:36+R()*30}));
 
-const Scene:React.FC<{t:number}>=({t})=>{
- const {camera,gl,scene}=useThree();
- const model=useBrainModel();
- useMemo(()=>{
-  const pm=new THREE.PMREMGenerator(gl);
-  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
-  (scene as any).environmentIntensity=0.26;
-  gl.toneMapping=THREE.ACESFilmicToneMapping;gl.toneMappingExposure=1.08;
- },[gl,scene]);
+export const Brain:React.FC=()=>{
+ const f=useCurrentFrame();const t=f/60;
+ if(t>S.dive[0]+0.3&&t<S.back[0]-0.3)return null;
  const build=ramp(t,B.adenosine,B.brake);
  const plug=ramp(t,B.plugs,B.a2a+0.4)*(1-ramp(t,B.crash,B.crash+0.9));
  const alert=ramp(t,B.neurons,B.alert+0.5);
  const crash=ramp(t,B.crash,B.crash+0.8);
  const glow=alert*(1-crash*0.7);
- const scale=track(t,[[0,0.84],[S.build[0],0.84],[S.build[0]+0.6,0.68],[S.cup[0],0.68],[S.cup[0]+0.6,0.54],[S.dive[0]-0.5,0.54],[S.dive[0]+0.3,2.3],[S.back[0]-0.3,2.3],[S.back[0]+0.4,0.5],[S.cta[0],0.5],[S.cta[0]+0.5,0.8],[30,0.84]]);
- const gx=track(t,[[0,0],[S.cup[0],0],[S.cup[0]+0.6,0.78],[S.dive[0]-0.5,0.78],[S.dive[0]+0.3,0],[S.back[0]-0.3,0],[S.back[0]+0.4,0.55],[S.cta[0],0.55],[S.cta[0]+0.5,0],[30,0]]);
- const gy=track(t,[[0,0.38],[S.build[0],0.38],[S.build[0]+0.6,-0.12],[S.cup[0],-0.12],[S.cup[0]+0.6,-0.95],[S.dive[0]-0.5,-0.95],[S.dive[0]+0.3,0],[S.back[0]+0.4,0.62],[S.cta[0],0.62],[S.cta[0]+0.5,0.42],[30,0.42]]);
- camera.position.set(0,0.4,8.6);
- (camera as THREE.PerspectiveCamera).fov=38;
- (camera as THREE.PerspectiveCamera).near=0.05;(camera as THREE.PerspectiveCamera).far=120;
- camera.lookAt(0,0,0);camera.updateProjectionMatrix();
- scene.fog=new THREE.Fog(0x0B0E14,11,26);
- const rotY=1.32+Math.sin(t*0.32)*0.34+glow*0.15;
- const bob=Math.sin(t*1.1)*0.05;
- const aden=DOTS.filter(d=>build>d.d);
- return (<>
-  <hemisphereLight args={[0x8fb8ff,0x1a1208,0.65]}/>
-  <directionalLight position={[6,9,8]} intensity={2.4} color="#ffe3c4"/>
-  <directionalLight position={[-9,3,-7]} intensity={lerp(4.4,1.2,glow)} color="#3B82F6"/>
-  <directionalLight position={[8,-4,-6]} intensity={1.6} color="#38BDF8"/>
-  <pointLight position={[0,0.4,5]} intensity={glow*30} color="#F59E0B" distance={16}/>
-  <ambientLight intensity={0.22}/>
-  <group position={[gx,gy+bob,0]} scale={scale}>
-   {/* amber alert halo */}
-   <mesh position={[0,0,-1.6]}>
-    <circleGeometry args={[2.45,48]}/>
-    <meshBasicMaterial color="#F59E0B" transparent opacity={0.08*glow} blending={THREE.AdditiveBlending} depthWrite={false}/>
-   </mesh>
-   {/* scan rings */}
-   {[0,1,2].map(i=>(
-    <mesh key={i} rotation={[Math.PI/2.25+i*0.5,t*0.22*(i%2?1:-1)+i,0]}>
-     <torusGeometry args={[2.05+i*0.18,0.01,8,140]}/>
-     <meshBasicMaterial color={glow>0.4?'#FBBF24':'#38BDF8'} transparent opacity={0.18}/>
-    </mesh>))}
-   <group rotation={[0.06,rotY,0]}>
-    {model&&<primitive object={model}/>}
-   </group>
-   {/* adenosine shell dots */}
-   <points>
-    <bufferGeometry>
-     <bufferAttribute attach="attributes-position"
-      args={[new Float32Array(aden.flatMap(d=>[d.x,d.y+Math.sin(t*1.6+d.ph)*0.05,d.z])),3]}/>
-    </bufferGeometry>
-    <pointsMaterial size={0.075} color="#38BDF8" transparent opacity={0.9} sizeAttenuation/>
-   </points>
-   {/* caffeine sparks converging */}
-   <points>
-    <bufferGeometry>
-     <bufferAttribute attach="attributes-position"
-      args={[new Float32Array(CAF.flatMap(d=>{
-        const k=ramp(t,B.caffeine+d.d*1.6,B.caffeine+1.2+d.d*1.6);
-        return [lerp(gx>0.5?-3.4:0,d.x,k),lerp(-2.6,d.y,k),lerp(1.5,d.z,k)];
-      })),3]}/>
-    </bufferGeometry>
-    <pointsMaterial size={0.085} color="#F59E0B" transparent
-     opacity={0.95*ramp(t,B.caffeine,B.caffeine+0.5)} sizeAttenuation blending={THREE.AdditiveBlending}/>
-   </points>
-   {/* receptors on surface, plugged amber */}
-   {REC.map((r,i)=>{const on=plug>i/REC.length;
-    return (<group key={i} position={[r.x,r.y,r.z]} rotation={[0.35,0,r.tilt]} scale={0.62}>
-     <mesh rotation={[0,0,0.5]} position={[-0.09,0.17,0]}><capsuleGeometry args={[0.055,0.26,4,10]}/>
-      <meshPhysicalMaterial color={on?'#F59E0B':'#38BDF8'} roughness={0.3} clearcoat={0.6}
-       emissive={on?'#7a3c00':'#063a66'} emissiveIntensity={1}/></mesh>
-     <mesh rotation={[0,0,-0.5]} position={[0.09,0.17,0]}><capsuleGeometry args={[0.055,0.26,4,10]}/>
-      <meshPhysicalMaterial color={on?'#F59E0B':'#38BDF8'} roughness={0.3} clearcoat={0.6}
-       emissive={on?'#7a3c00':'#063a66'} emissiveIntensity={1}/></mesh>
-     {on
-      ?<group position={[0,0.46,0]}>
-        <mesh><sphereGeometry args={[0.14,18,14]}/>
-         <meshPhysicalMaterial color="#FBBF24" roughness={0.25} clearcoat={0.8} emissive="#8a4d00" emissiveIntensity={1.2}/></mesh>
-        <mesh position={[-0.16,0.07,0]}><sphereGeometry args={[0.085,14,10]}/>
-         <meshPhysicalMaterial color="#F59E0B" roughness={0.25} clearcoat={0.8}/></mesh>
-        <mesh position={[0.16,0.07,0]}><sphereGeometry args={[0.085,14,10]}/>
-         <meshPhysicalMaterial color="#F97316" roughness={0.25} clearcoat={0.8}/></mesh>
-       </group>
-      :<mesh position={[0,0.5+Math.sin(t*2+i)*0.04,0]}><sphereGeometry args={[0.1,14,10]}/>
-        <meshPhysicalMaterial color="#38BDF8" roughness={0.3} clearcoat={0.7} emissive="#075985"
-         emissiveIntensity={0.4+build}/></mesh>}
-    </group>);})}
-  </group>
- </>);
-};
-
-export const Brain:React.FC=()=>{
- const f=useCurrentFrame();const t=f/60;
- if(t>S.dive[0]+0.25&&t<S.back[0]-0.25)return null;
- const build=ramp(t,B.adenosine,B.brake);
- const plug=ramp(t,B.plugs,B.a2a+0.4)*(1-ramp(t,B.crash,B.crash+0.9));
- const pillY=track(t,[[0,478],[S.build[0],478],[S.build[0]+0.6,712],[S.cup[0],712],[S.cup[0]+0.6,1055],[S.dive[0],1055],[S.back[0]+0.4,600],[S.cta[0],600],[S.cta[0]+0.5,492],[30,492]]);
- const pillX=track(t,[[0,540],[S.cup[0],540],[S.cup[0]+0.6,800],[S.dive[0],800],[S.back[0]+0.4,540],[30,540]]);
+ const cx=track(t,[[0,540],[S.cup[0],540],[S.cup[0]+0.6,800],[S.dive[0]-0.4,800],[S.dive[0]+0.3,540],[S.back[0]-0.3,540],[S.back[0]+0.4,540],[30,540]]);
+ const cy=track(t,[[0,830],[S.build[0],830],[S.build[0]+0.6,1090],[S.cup[0],1090],[S.cup[0]+0.6,1290],[S.dive[0]-0.4,1290],[S.dive[0]+0.3,960],[S.back[0]-0.3,960],[S.back[0]+0.4,830],[S.cta[0],830],[30,850]]);
+ const size=track(t,[[0,540],[S.build[0],540],[S.build[0]+0.6,430],[S.cup[0],430],[S.cup[0]+0.6,330],[S.dive[0]-0.4,330],[S.dive[0]+0.3,1500],[S.back[0]-0.3,1500],[S.back[0]+0.4,470],[S.cta[0],470],[S.cta[0]+0.5,560],[30,560]]);
+ const diveFade=1-ramp(t,S.dive[0]+0.05,S.dive[0]+0.3)+ramp(t,S.back[0]-0.3,S.back[0]+0.1);
+ const pop=spring({frame:f, fps:60, config:{damping:13,stiffness:170,mass:0.8}});
+ const bob=Math.sin(t*1.4)*10;
+ const sway=Math.sin(t*0.7)*2.2;
+ const pillY=cy-size*0.52;
  const showLegend=t<S.cup[0]||t>=S.cta[0];
- const legendY=t>=S.cta[0]?1180:1225;
- return (<div style={{position:'absolute',inset:0}}>
-  <ThreeCanvas width={1080} height={1920} gl={{antialias:true,preserveDrawingBuffer:true,alpha:true}}>
-   <Scene t={t}/>
-  </ThreeCanvas>
-  {/* BRAIN label pill */}
-  <div style={{position:'absolute',left:pillX,top:pillY,transform:'translate(-50%,-50%)',
+ const legendY=t>=S.cta[0]?1230:1400;
+ const ringCol=glow>0.4?'#F59E0B':'#38BDF8';
+ return (<div style={{position:'absolute',inset:0,opacity:clamp(diveFade)}}>
+  <div style={{position:'absolute',left:cx,top:cy+bob,width:size*1.9,height:size*1.9,transform:'translate(-50%,-50%)',borderRadius:'50%',
+   background:`radial-gradient(circle, rgba(${glow>0.4?'245,158,11':'59,130,246'},${0.28+0.3*glow}) 0%, rgba(11,14,20,0) 65%)`}}/>
+  <svg style={{position:'absolute',left:cx,top:cy+bob,transform:'translate(-50%,-50%)',overflow:'visible'}} width={size*1.5} height={size*1.5} viewBox="-100 -100 200 200">
+   {[0,1,2].map(i=>(<ellipse key={i} cx="0" cy="0" rx={86+i*7} ry={86+i*7} fill="none" stroke={ringCol} strokeWidth="0.7" opacity={0.35-i*0.08}
+     strokeDasharray="6 5" strokeDashoffset={-t*(14+i*7)*(i%2?-1:1)} transform={`rotate(${i*32+t*4}) scale(1 ${0.82+i*0.1})`}/>))}
+   <circle cx="0" cy="0" r="78" fill="none" stroke="#263048" strokeWidth="0.6" opacity="0.7"/>
+  </svg>
+  {SLEEP.map((d,i)=>{const on=build>d.d||t>=S.back[0];if(!on)return null;
+   const a=d.a+t*0.12;const x=cx+Math.cos(a)*size*d.rad*0.78;const y=cy+bob+Math.sin(a)*size*d.rad*0.62;
+   const k=spring({frame:f-Math.round((B.adenosine+d.d*2.6)*60),fps:60,config:{damping:12,stiffness:200}});
+   return (<div key={'s'+i} style={{position:'absolute',left:x,top:y,transform:`translate(-50%,-50%) scale(${clamp(k)})`,
+    fontFamily:EMOJI,fontSize:d.s,opacity:0.95,filter:'drop-shadow(0 0 12px rgba(56,189,248,.8))'}}>😴</div>);})}
+  {t>B.caffeine-0.2&&t<S.dive[0]&&SPARK.map((d,i)=>{
+   const k=ramp(t,B.caffeine+d.d*1.4,B.caffeine+1.1+d.d*1.4);
+   const x=lerp(285,cx+Math.cos(d.a)*size*d.rad*0.7,k);const y=lerp(760,cy+bob+Math.sin(d.a)*size*d.rad*0.55,k);
+   return (<div key={'c'+i} style={{position:'absolute',left:x,top:y,transform:'translate(-50%,-50%)',
+    fontFamily:EMOJI,fontSize:d.s,opacity:0.95*k,filter:'drop-shadow(0 0 14px rgba(245,158,11,.9))'}}>⚡</div>);})}
+  <div style={{position:'absolute',left:cx,top:cy+bob,transform:`translate(-50%,-50%) rotate(${sway}deg) scale(${0.6+0.4*clamp(pop)})`,
+   fontFamily:EMOJI,fontSize:size,lineHeight:1,
+   filter:`drop-shadow(0 0 ${34+50*glow}px rgba(${glow>0.4?'245,158,11':'59,130,246'},.75)) saturate(${1-crash*0.45}) brightness(${1-crash*0.25})`}}>🧠</div>
+  {t>S.cup[0]&&Array.from({length:5},(_,i)=>{const on=plug>i/5;
+   const x=cx+(i-2)*size*0.24;const y=cy+bob+size*0.44;
+   return (<div key={'r'+i} style={{position:'absolute',left:x,top:y,transform:`translate(-50%,-50%) scale(${on?1.18:0.9})`,
+    fontFamily:EMOJI,fontSize:size*0.17,opacity:on?1:0.45,
+    filter:on?'drop-shadow(0 0 16px rgba(245,158,11,.95))':'grayscale(.4)'}}>🧩</div>);})}
+  <div style={{position:'absolute',left:cx,top:pillY,transform:'translate(-50%,-50%)',whiteSpace:'nowrap',
    fontFamily:INTER,fontWeight:800,fontSize:38,letterSpacing:5,color:'#F5F7FB',
-   background:'rgba(13,18,28,.92)',border:'2.5px solid #3B82F6',borderRadius:999,padding:'12px 34px',opacity:(t>=S.back[0]&&t<S.cta[0])?0:1}}>
-   🧠 BRAIN</div>
-  {showLegend&&<div style={{position:'absolute',left:540,top:legendY,transform:'translate(-50%,-50%)',
-   display:'flex',gap:34,fontFamily:INTER,fontWeight:700,fontSize:31,color:'#F5F7FB',
+   background:'rgba(13,18,28,.92)',border:'2.5px solid #3B82F6',borderRadius:999,padding:'12px 34px',
+   opacity:(t>=S.back[0]&&t<S.cta[0])?0:1}}>
+   <span style={{fontFamily:EMOJI}}>🧠</span> BRAIN</div>
+  {showLegend&&<div style={{position:'absolute',left:540,top:legendY,transform:'translate(-50%,-50%)',whiteSpace:'nowrap',
+   display:'flex',gap:30,fontFamily:INTER,fontWeight:700,fontSize:32,color:'#F5F7FB',
    background:'rgba(13,18,28,.88)',border:'1.5px solid #263048',borderRadius:999,padding:'14px 36px'}}>
-   <span><span style={{color:'#38BDF8'}}>●</span> adenosine</span>
-   <span><span style={{color:'#F59E0B'}}>●</span> caffeine</span>
-   <span><span style={{color:'#7DD3FC'}}>Y</span> receptor</span>
+   <span><span style={{fontFamily:EMOJI}}>😴</span> adenosine</span>
+   <span><span style={{fontFamily:EMOJI}}>⚡</span> caffeine</span>
+   <span><span style={{fontFamily:EMOJI}}>🧩</span> receptor</span>
   </div>}
   <div style={{position:'absolute',left:540,bottom:118,transform:'translateX(-50%)',whiteSpace:'nowrap',
    fontFamily:MONO,fontSize:25,letterSpacing:3.5,color:'#8B93A7'}}>
-   {plug>0.5?'RECEPTORS PLUGGED':build>0.3?'SLEEP PRESSURE RISING':'ADENOSINE SYSTEM'}</div>
+   {plug>0.5?'🧩 RECEPTORS PLUGGED':build>0.3?'😴 SLEEP PRESSURE RISING':'ADENOSINE SYSTEM'}</div>
  </div>);
 };
 export {clamp};
