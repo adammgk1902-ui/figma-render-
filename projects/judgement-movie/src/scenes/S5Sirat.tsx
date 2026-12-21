@@ -203,16 +203,16 @@ export const Figures: React.FC<{t: number; k: number; streak: THREE.Texture; glo
     if (z < BRIDGE_FAR + 30 || z > 18) return null;
     const near = z > -110;
     if (c.kind === 'light') {
-      const L = 34; const fade = Math.min(1, (z - BRIDGE_FAR - 30) / 60); const big = Math.max(1, (12 - z) / 25);
+      const L = 46; /* LIGHT_BOOST */ const fade = Math.max(0, Math.min(1, (z - BRIDGE_FAR - 30) / 60)); const fo = Math.min(1, fade * 1.6); const big = Math.max(1, (12 - z) / 25);
       return (<group key={i}>
         <group position={[c.x, 0.9, z + L / 2]} rotation={[-Math.PI / 2, 0, 0]}>
-          <mesh><planeGeometry args={[0.9 * Math.sqrt(big), L]} /><meshBasicMaterial map={streak} color="#BCD6FF" transparent opacity={fade} depthWrite={false} fog={false} side={THREE.DoubleSide} blending={ADD} /></mesh>
-          <mesh rotation={[0, Math.PI / 2, 0]}><planeGeometry args={[1.5 * Math.sqrt(big), L]} /><meshBasicMaterial map={streak} color="#9EC5FF" transparent opacity={fade} depthWrite={false} fog={false} side={THREE.DoubleSide} blending={ADD} /></mesh>
+          <mesh><planeGeometry args={[1.7 * Math.sqrt(big), L]} /><meshBasicMaterial map={streak} color="#BCD6FF" transparent opacity={fo} depthWrite={false} fog={false} side={THREE.DoubleSide} blending={ADD} /></mesh>
+          <mesh rotation={[0, Math.PI / 2, 0]}><planeGeometry args={[2.8 * Math.sqrt(big), L]} /><meshBasicMaterial map={streak} color="#9EC5FF" transparent opacity={fo} depthWrite={false} fog={false} side={THREE.DoubleSide} blending={ADD} /></mesh>
         </group>
-        {[0, 1, 2, 3, 4, 5, 6, 7].map((j) => <sprite key={j} position={[c.x * 0.5, 0.5, z + j * 2.2]} scale={[2.4 * (1 - j * 0.08), 1.6, 1]}><spriteMaterial map={glow} color="#8FB8FF" transparent opacity={fade * 0.75 * (1 - j / 8)} depthWrite={false} fog={false} blending={ADD} /></sprite>)}
-        <mesh position={[c.x, 0.9, z + L * 0.35]}><boxGeometry args={[0.035, 0.035, L * 0.7]} /><meshBasicMaterial color="#E6F0FF" transparent opacity={fade} fog={false} /></mesh>
-        <sprite position={[c.x, 0.9, z]} scale={[1.1 * Math.sqrt(big), 1.1 * Math.sqrt(big), 1]}><spriteMaterial map={glow} color="#DDEBFF" transparent opacity={fade} depthWrite={false} fog={false} blending={ADD} /></sprite>
-        <sprite position={[0, 0.05, z + 3]} scale={[2.6, 1.0, 1]}><spriteMaterial map={glow} color="#CFE0FF" transparent opacity={0.6 * fade} depthWrite={false} fog={false} blending={ADD} /></sprite>
+        {[0, 1, 2, 3, 4, 5, 6, 7].map((j) => <sprite key={j} position={[c.x * 0.5, 0.5, z + j * 2.2]} scale={[3.6 * (1 - j * 0.08), 2.4, 1]}><spriteMaterial map={glow} color="#8FB8FF" transparent opacity={fo * (1 - j / 8)} depthWrite={false} fog={false} blending={ADD} /></sprite>)}
+        <mesh position={[c.x, 0.9, z + L * 0.35]}><boxGeometry args={[0.09, 0.09, L * 0.75]} /><meshBasicMaterial color="#E6F0FF" transparent opacity={fo} fog={false} /></mesh>
+        <sprite position={[c.x, 0.9, z]} scale={[2.0 * Math.sqrt(big), 2.0 * Math.sqrt(big), 1]}><spriteMaterial map={glow} color="#DDEBFF" transparent opacity={fo} depthWrite={false} fog={false} blending={ADD} /></sprite>
+        <sprite position={[0, 0.05, z + 3]} scale={[4.2, 1.5, 1]}><spriteMaterial map={glow} color="#CFE0FF" transparent opacity={0.9 * fo} depthWrite={false} fog={false} blending={ADD} /></sprite>
       </group>);
     }
     const P = c.kind === 'walk' ? {lean: 0.04, stride: 3.6, amp: 0.025} : c.kind === 'run' ? {lean: 0.2, stride: 9, amp: 0.06} : c.kind === 'bird' ? {lean: 0.32, stride: 12, amp: 0.05} : {lean: 0.4, stride: 14, amp: 0.04};
