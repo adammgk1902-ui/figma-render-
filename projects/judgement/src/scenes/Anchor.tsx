@@ -43,7 +43,7 @@ export const Anchor: React.FC<{t: number}> = ({t}) => {
   const lit = (i: number) => (intro ? 0 : today ? 1 : i <= cur ? (i === cur ? ramp(t, NODES[i].on, NODES[i].on + 0.35) : 1) : 0);
   // camera push toward the current node
   let sc = 1, fx = 540, fy = 1020;
-  if (cur >= 0) { const n = NODES[cur]; sc = track(t, [[s0, 1.0], [n.on + 0.1, 1.0], [s1, 1.2]]); fx = n.x; fy = n.y; }
+  if (cur >= 0) { const n = NODES[cur]; const mx = n.y > 700 ? Math.min(1.2, (n.y - 540) / (n.y - 640)) : 1.2; sc = track(t, [[s0, 1.0], [n.on + 0.1, 1.0], [s1, mx]]); fx = n.x; fy = n.y; }
   if (intro) sc = track(t, [[s0, 1.08], [s1, 1.0]]);
   if (today) { sc = track(t, [[s0, 0.98], [s1, 1.04]]); fy = 900; }
   const tf = `translate(${fx}px,${fy}px) scale(${sc}) translate(${-fx}px,${-fy}px)`;
@@ -52,7 +52,7 @@ export const Anchor: React.FC<{t: number}> = ({t}) => {
   const todayK = today ? sp(t - (s0 + 0.15)) : 0;
   return (
     <AbsoluteFill>
-      <div style={{position: 'absolute', inset: 0, transform: tf}}>
+      <div style={{position: 'absolute', inset: 0, transform: tf, transformOrigin: '0 0'}}>
         <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
           <defs>
             <filter id="pg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9" /></filter>

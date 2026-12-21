@@ -108,12 +108,12 @@ const Earth3DI: React.FC<{t: number}> = ({t}) => {
       {/* dawn glow on the horizon */}
       <sprite position={[0, EC[1] + ER * 0.98, -0.6]} scale={[7, 1.6, 1]}><spriteMaterial map={glowTex} transparent opacity={(mode === 'hook' ? 0.45 : 0.3) * (1 - 0.6 * dead)} depthWrite={false} blending={THREE.AdditiveBlending} /></sprite>
       {rings.map((a, i) => a === null ? null : (
-        <mesh key={i} position={[0, 1.55, -0.5]} scale={0.15 + a * 1.25}>
-          <torusGeometry args={[1, 0.012, 8, 128]} />
+        <mesh key={i} position={[0, 1.2, -0.5]} rotation={[0, 0, Math.PI]} scale={0.15 + a * 1.25}>
+          <torusGeometry args={[1, 0.012, 8, 128, Math.PI]} />
           <meshBasicMaterial color={mode === 'rise' ? '#FFE3A3' : '#BFE3FF'} transparent opacity={Math.max(0, 1 - a / 3.4) * 0.9} blending={THREE.AdditiveBlending} depthWrite={false} />
         </mesh>
       ))}
-      {mode !== 'hook' && <sprite position={[0, 1.55, -0.5]} scale={[0.9, 0.9, 1]}><spriteMaterial map={glowTex} transparent opacity={0.5 * ramp(t, waveT0, waveT0 + 0.3) * (1 - ramp(t, waveT0 + 3.5, waveT0 + 4.5))} depthWrite={false} blending={THREE.AdditiveBlending} /></sprite>}
+      {mode !== 'hook' && <sprite position={[0, 1.2, -0.5]} scale={[0.9, 0.9, 1]}><spriteMaterial map={glowTex} transparent opacity={0.5 * ramp(t, waveT0, waveT0 + 0.3) * (1 - ramp(t, waveT0 + 3.5, waveT0 + 4.5))} depthWrite={false} blending={THREE.AdditiveBlending} /></sprite>}
       {riseK > 0 && <points geometry={geo}><pointsMaterial map={glowTex} size={0.07} sizeAttenuation transparent opacity={ptsVis} depthWrite={false} blending={THREE.AdditiveBlending} color="#FFE6B8" /></points>}
       <Motes u={u} n={40} spread={2.6} y0={0.4} o={1 - dead * 0.8} />
     </Canvas>
@@ -152,7 +152,7 @@ const Books3DI: React.FC<{t: number}> = ({t}) => {
     <Canvas>
       <Setup bg="#0B0E14" fog={[5, 12]} exposure={1.05} />
       <Env intensity={0.3} />
-      <CamRig pos={[camX, 0.55, 5.6]} look={[camX * 0.5, 0.15, 0]} fov={30} />
+      <CamRig pos={[camX, 0.6, 7.0]} look={[camX * 0.5, 0.15, 0]} fov={30} />
       <Rig key_={18} />
       <group position={[0.78, 0.2 + fl(0), 0]} rotation={[-0.35, -0.25, 0]} scale={0.95}><Book page={page} pL={pL} pR={pR} glow={gR} col="#F5C76B" cover="#1F3A2E" /></group>
       <group position={[-0.78, 0.1 + fl(2), -0.3]} rotation={[-0.35, 0.25, 0]} scale={0.95}><Book page={page} pL={pL} pR={pR} glow={gL * 0.3} col="#7C8CB0" cover="#2A2F3A" /></group>
@@ -191,7 +191,7 @@ const Scale3DI: React.FC<{t: number}> = ({t}) => {
     <Canvas>
       <Setup bg="#0B0E14" fog={[5, 13]} exposure={1.05} />
       <Env intensity={0.45} />
-      <CamRig pos={[Math.sin(camA) * 6.4, 1.0, Math.cos(camA) * 6.4]} look={[0, 0.25, 0]} fov={30} />
+      <CamRig pos={[Math.sin(camA) * 10.2, 1.1, Math.cos(camA) * 10.2]} look={[0, 0.15, 0]} fov={30} />
       <Rig key_={24} />
       <pointLight position={[0, 1.6, 1.2]} intensity={4 + (dh ? 6 * land(drops[1]) : 3 * land(drops[0]))} color="#F5C76B" distance={5} decay={1.6} />
       <mesh position={[0, -0.95, 0]} material={dark}><cylinderGeometry args={[0.55, 0.7, 0.14, 48]} /></mesh>
@@ -223,7 +223,7 @@ const Bridge3DI: React.FC<{t: number}> = ({t}) => {
   const ab = useMemo(abyssTex, []);
   const glowTex = useRadialTex('rgba(255,240,210,1)', 'rgba(255,220,170,0)');
   const draw = ramp(u, 0.1, 1.6);
-  const camX = lerp(0.9, 0.35, ramp(u, 0, 5.2)), camY = lerp(0.9, 0.45, ramp(u, 0, 5.2));
+  const camX = lerp(0.12, 0.0, ramp(u, 0, 5.2)), camY = lerp(0.75, 0.5, ramp(u, 0, 5.2));
   const LEN = 40;
   return (
     <Canvas>
@@ -231,8 +231,8 @@ const Bridge3DI: React.FC<{t: number}> = ({t}) => {
       <CamRig pos={[camX, camY, 4.5]} look={[0, -0.1, -8]} fov={32} />
       <ambientLight intensity={0.05} />
       <pointLight position={[0, -5, -6]} intensity={14} color="#B8501E" distance={20} decay={1.4} />
-      <mesh position={[0, 0, 4 - (LEN * draw) / 2]}><boxGeometry args={[0.03, 0.02, LEN * draw + 0.001]} /><meshBasicMaterial color="#FFF3DA" /></mesh>
-      {Array.from({length: 26}, (_, i) => { const z = 4 - i * 1.5; if ((4 - z) / LEN > draw) return null;
+      <mesh position={[0, 0, 1.5 - (LEN * draw) / 2]}><boxGeometry args={[0.03, 0.02, LEN * draw + 0.001]} /><meshBasicMaterial color="#FFF3DA" /></mesh>
+      {Array.from({length: 26}, (_, i) => { const z = 1.5 - i * 1.5; if ((1.5 - z) / LEN > draw) return null;
         return <sprite key={i} position={[0, 0.0, z]} scale={[0.5, 0.18, 1]}><spriteMaterial map={glowTex} transparent opacity={0.5 + 0.2 * Math.sin(u * 3 + i)} depthWrite={false} blending={THREE.AdditiveBlending} /></sprite>; })}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -6, -10]}><planeGeometry args={[40, 40]} /><meshBasicMaterial map={ab} transparent opacity={0.9} depthWrite={false} /></mesh>
       <Motes u={u} n={50} spread={3} y0={-0.5} color="rgba(255,190,140,1)" o={0.7} />
