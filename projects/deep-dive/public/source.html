@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Dive - Polish Round 9</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #000; }
+        canvas { display: block; width: 100vw; height: 100vh; }
+    </style>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.166.1/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.166.1/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { Sky } from 'three/addons/objects/Sky.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+let _seed = 98765;
+function seededRandom() {
+    _seed = (_seed * 16807) % 2147483647;
+    return (_seed - 1) / 2147483646;
+}
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.75;
+renderer.shadowMap.enabled = true;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const cityFog = new THREE.Fog(0x192033, 90, 480);
+const insideFog = new THREE.FogExp2(0x04061a, 0.016);
+scene.fog = cityFog;
+
+const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 2000);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloomPass = new UnrealBloomPass(
+    new THREE.Vector2(window.innerWidth, window.innerHeight),
+    0.35, // bloom strength
+    0.4,  // radius
+    0.92  // threshold
+);
+composer.addPass(bloomPass);
+composer.addPass(new OutputPass());
+
+const cityGroup = new THREE.Group();
+const insideGroup = new THREE.Group();
+scene.add(cityGroup, insideGroup);
+insideGroup.visible = false;
+
+// --- SHADER ---
+function createBuildingMaterial() {
+  const mat = new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0.2 });
+  mat.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', `#include <common>
+         varying vec3 vObjPos; varying vec3 vObjNormal; varying float vHeight;`)
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+         #ifdef USE_INSTANCING
+           vec3 isc = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz));
+         #else
+           vec3 isc = vec3(1.0);
+         #endif
+         vObjPos = position * isc; vObjNormal = normal; vHeight = isc.y;`);
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', `#include <common>
+         varying vec3 vObjPos; varying vec3 vObjNormal; varying float vHeight;
+         float hash21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+         float isRoof = step(0.8, abs(vObjNormal.y));
+         float hcoord = abs(vObjNormal.x) > 0.5 ? vObjPos.z : vObjPos.x;
+         float ym = vObjPos.y + vHeight * 0.5;
+         vec2 cell = vec2(hcoord / 3.0, ym / 3.8);
+         vec2 f = fract(cell);
+         float win = smoothstep(0.1,0.15,f.x) * (1.0-smoothstep(0.85,0.9,f.x)) * smoothstep(0.2,0.25,f.y) * (1.0-smoothstep(0.75,0.8,f.y));
+         win *= (1.0 - isRoof) * step(1.5, ym) * step(ym, vHeight - 1.5);
+         float rnd = hash21(floor(cell) + 1.23);
+         float lit = step(0.62, rnd);
+         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.015), win * 0.85);`)
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+         totalEmissiveRadiance += vec3(1.0, 0.82, 0.48) * win * lit * 1.25;`);
+  };
+  return mat;
+}
+
+// --- CITY BUILDINGS ---
+const bMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), createBuildingMaterial(), 300);
+const dummy = new THREE.Object3D();
+const facadePalette = [0x5d564e, 0x52565e, 0x47525f, 0x665a4e];
+for (let i = 0; i < 300; i++) {
+    const side = i % 2 === 0 ? 1 : -1;
+    const x = (22 + seededRandom() * 60) * side;
+    const z = 100 - (Math.floor(i / 2) * 12);
+    const w = 12 + seededRandom() * 10, h = 30 + seededRandom() * 100, d = 12 + seededRandom() * 10;
+    dummy.position.set(x, h/2, z); dummy.scale.set(w, h, d); dummy.rotation.set(0, 0, 0); dummy.updateMatrix();
+    bMesh.setMatrixAt(i, dummy.matrix);
+    bMesh.setColorAt(i, new THREE.Color(facadePalette[Math.floor(seededRandom() * facadePalette.length)]));
+}
+cityGroup.add(bMesh);
+
+// --- SKY & SUN ---
+const sky = new Sky();
+sky.scale.setScalar(450000);
+cityGroup.add(sky);
+const sunPos = new THREE.Vector3(-0.65, 0.10, 0.72).normalize();
+sky.material.uniforms['sunPosition'].value.copy(sunPos);
+sky.material.uniforms['turbidity'].value = 7.5;
+sky.material.uniforms['rayleigh'].value = 2.6;
+sky.material.uniforms['mieCoefficient'].value = 0.005;
+sky.material.uniforms['mieDirectionalG'].value = 0.82;
+
+cityGroup.add(new THREE.HemisphereLight(0x758eb8, 0x1a1614, 0.45));
+const dirLight = new THREE.DirectionalLight(0xffaa6e, 1.6);
+dirLight.position.copy(sunPos).multiplyScalar(100);
+cityGroup.add(dirLight);
+
+// --- GROUND ---
+const groundGeo = new THREE.PlaneGeometry(400, 1000);
+const groundMat = new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0.1 });
+const groundTex = (() => {
+    const canvas = document.createElement('canvas'); canvas.width = 512; canvas.height = 512;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#26282e'; ctx.fillRect(0, 0, 512, 512); // Asphalt #26282e
+    ctx.fillStyle = '#1c1e22'; ctx.fillRect(0, 0, 64, 512); ctx.fillRect(448, 0, 64, 512); // Sidewalks
+    ctx.fillStyle = 'rgba(255,255,255,0.25)';
+    ctx.fillRect(254, 20, 4, 100); ctx.fillRect(254, 220, 4, 100); ctx.fillRect(254, 420, 4, 100);
+    const t = new THREE.CanvasTexture(canvas);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(1, 20);
+    return t;
+})();
+groundMat.map = groundTex;
+const ground = new THREE.Mesh(groundGeo, groundMat);
+ground.rotation.x = -Math.PI/2;
+cityGroup.add(ground);
+
+// --- CARS (Deterministic based on t) ---
+const carBodyGeo = new THREE.BoxGeometry(1.9, 0.62, 4.4);
+const carCabinGeo = new THREE.BoxGeometry(1.7, 0.55, 2.2);
+const carHeadlightGeo = new THREE.BoxGeometry(0.3, 0.15, 0.1);
+const carMat = new THREE.MeshStandardMaterial({ metalness: 0.6, roughness: 0.35 });
+const carHeadlightMat = new THREE.MeshBasicMaterial({ color: 0xfff0aa });
+const carCount = 60;
+const carBodies = new THREE.InstancedMesh(carBodyGeo, carMat, carCount);
+const carCabins = new THREE.InstancedMesh(carCabinGeo, carMat, carCount);
+const carHeads = new THREE.InstancedMesh(carHeadlightGeo, carHeadlightMat, carCount * 2);
+const carData = [];
+const carColors = [0xdddddd, 0x444444, 0x151515, 0x992222, 0x224488];
+for(let i=0; i<carCount; i++) {
+    const lane = i % 2 === 0 ? 3.6 : -3.6;
+    const dir = lane > 0 ? -1 : 1;
+    const baseZ = seededRandom() * 800 - 400;
+    const speed = 12 + seededRandom() * 10;
+    carData.push({ lane, baseZ, speed, dir });
+    const col = new THREE.Color(carColors[Math.floor(seededRandom() * carColors.length)]);
+    carBodies.setColorAt(i, col);
+    carCabins.setColorAt(i, col);
+}
+cityGroup.add(carBodies, carCabins, carHeads);
+
+// --- LAMPS & TREES ---
+const lampPoles = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 10, 0.2), new THREE.MeshStandardMaterial({color:0x111111}), 40);
+const lampHeads = new THREE.InstancedMesh(new THREE.SphereGeometry(0.3, 8, 8), new THREE.MeshBasicMaterial({color:0xffbb77}), 40);
+const treeMesh = new THREE.InstancedMesh(new THREE.ConeGeometry(2, 6, 8), new THREE.MeshStandardMaterial({color:0x081a08}), 40);
+for(let i=0; i<40; i++) {
+    const side = i % 2 === 0 ? 1 : -1;
+    const z = 100 - i * 15;
+    dummy.position.set(13*side, 5, z); dummy.scale.set(1,1,1); dummy.rotation.set(0,0,0); dummy.updateMatrix();
+    lampPoles.setMatrixAt(i, dummy.matrix);
+    dummy.position.set(13*side, 10, z); dummy.updateMatrix();
+    lampHeads.setMatrixAt(i, dummy.matrix);
+    dummy.position.set(16*side, 3, z + 7); dummy.updateMatrix();
+    treeMesh.setMatrixAt(i, dummy.matrix);
+}
+cityGroup.add(lampPoles, lampHeads, treeMesh);
+
+// --- PHONE ---
+const phoneGroup = new THREE.Group();
+phoneGroup.position.set(0, 5.25, -170);
+cityGroup.add(phoneGroup);
+const phoneBody = new THREE.Mesh(
+    new THREE.BoxGeometry(5, 10.5, 0.5),
+    new THREE.MeshStandardMaterial({ color: 0x050505, metalness: 0.95, roughness: 0.15 })
+);
+phoneGroup.add(phoneBody);
+
+const uiCanvas = document.createElement('canvas');
+uiCanvas.width = 512; uiCanvas.height = 1024;
+const uictx = uiCanvas.getContext('2d');
+const uiTex = new THREE.CanvasTexture(uiCanvas);
+const screen = new THREE.Mesh(new THREE.PlaneGeometry(4.7, 10.1), new THREE.MeshBasicMaterial({ map: uiTex }));
+screen.position.set(0, 0, 0.26);
+phoneGroup.add(screen);
+
+// --- INSIDE / DEEP DIVE SCENE ---
+// Radial glow sprite behind hero
+const glowCanvas = document.createElement('canvas');
+glowCanvas.width = 512; glowCanvas.height = 512;
+const gctx = glowCanvas.getContext('2d');
+const radGlow = gctx.createRadialGradient(256, 256, 10, 256, 256, 256);
+radGlow.addColorStop(0, 'rgba(40, 110, 255, 0.45)');
+radGlow.addColorStop(0.4, 'rgba(60, 40, 180, 0.22)');
+radGlow.addColorStop(1, 'rgba(4, 6, 26, 0)');
+gctx.fillStyle = radGlow;
+gctx.fillRect(0, 0, 512, 512);
+const glowTex = new THREE.CanvasTexture(glowCanvas);
+const heroGlow = new THREE.Mesh(
+    new THREE.PlaneGeometry(24, 20),
+    new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })
+);
+heroGlow.position.set(0, 5.25, -213.5);
+insideGroup.add(heroGlow);
+
+// Hero card (9 x 5.6 at z = -212)
+const heroCanvas = document.createElement('canvas');
+heroCanvas.width = 900; heroCanvas.height = 560;
+const hctx = heroCanvas.getContext('2d');
+const heroTex = new THREE.CanvasTexture(heroCanvas);
+const heroCard = new THREE.Mesh(
+    new THREE.PlaneGeometry(9, 5.6),
+    new THREE.MeshBasicMaterial({ map: heroTex, transparent: true })
+);
+heroCard.position.set(0, 5.25, -212);
+insideGroup.add(heroCard);
+
+// Floating data cards surrounding ring (x ±3..8) with deterministic base positions
+const cardCount = 14;
+const dataCards = [];
+for(let i = 0; i < cardCount; i++) {
+    const c = document.createElement('canvas');
+    c.width = 400; c.height = 250;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = 'rgba(10, 16, 46, 0.88)';
+    ctx.fillRect(0, 0, 400, 250);
+    ctx.strokeStyle = `hsl(${(i * 26) % 360}, 85%, 65%)`;
+    ctx.lineWidth = 4;
+    ctx.strokeRect(6, 6, 388, 238);
+    ctx.fillStyle = `hsl(${(i * 26) % 360}, 85%, 75%)`;
+    ctx.font = 'bold 24px sans-serif';
+    ctx.fillText(`ANALYTICS ${i + 1}`, 30, 50);
+    ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let p = 0; p < 8; p++) {
+        const px = 30 + p * 45;
+        const py = 180 - Math.sin(p * 0.8 + i) * 50;
+        if (p === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    const m = new THREE.Mesh(
+        new THREE.PlaneGeometry(4.8, 3.0),
+        new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, side: THREE.DoubleSide })
+    );
+
+    const side = (i % 2 === 0 ? 1 : -1);
+    const baseX = side * (3.2 + (i % 4) * 1.3);
+    const baseY = 2.5 + (i * 0.6) % 6.0;
+    const baseZ = -185 - i * 2.2;
+    m.position.set(baseX, baseY, baseZ);
+    insideGroup.add(m);
+    dataCards.push({ mesh: m, baseX, baseY, baseZ, phase: i * 0.55 });
+}
+
+// Inside glowing particle dust (brighter)
+const pCount = 200;
+const pGeo = new THREE.BufferGeometry();
+const pPos = new Float32Array(pCount * 3);
+const pBase = [];
+for (let i = 0; i < pCount; i++) {
+    const bx = (seededRandom() - 0.5) * 22;
+    const by = seededRandom() * 14;
+    const bz = -170 - seededRandom() * 45;
+    pPos[i*3] = bx; pPos[i*3+1] = by; pPos[i*3+2] = bz;
+    pBase.push({ x: bx, y: by, z: bz, sp: 0.5 + seededRandom() });
+}
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+const pMat = new THREE.PointsMaterial({
+    color: 0x88ccff,
+    size: 0.35,
+    transparent: true,
+    opacity: 0.85,
+    blending: THREE.AdditiveBlending
+});
+const particles = new THREE.Points(pGeo, pMat);
+insideGroup.add(particles);
+
+// --- CAMERA KEYFRAMES (verbatim) ---
+const KEYS = [
+ [0,   [0,115,60],   [0,10,-140], 55],
+ [3,   [0,88,-5],    [0,8,-150], 58],
+ [5,   [0,45,-55],   [0,6,-160], 70],
+ [7,   [0,14,-95],   [0,5,-165], 66],
+ [9,   [0,3.4,-125], [0,5,-170], 60],
+ [10.5,[0,5.25,-150],[0,5.25,-170], 58],
+ [12.3,[0,5.25,-171],[0,5.25,-200], 62],
+ [13.5,[0,5.25,-186],[0,5.25,-215], 58],
+ [15,  [0,5.25,-200],[0,5.25,-215], 55],
+];
+
+function lerp(a, b, t) { return a + (b - a) * t; }
+function smooth(t) { return t * t * (3 - 2 * t); }
+
+function updateUI(t) {
+    uictx.clearRect(0, 0, 512, 1024);
+    const g = uictx.createLinearGradient(0, 0, 0, 1024);
+    g.addColorStop(0, '#1e1b4b');
+    g.addColorStop(0.5, '#701a75');
+    g.addColorStop(1, '#f59e0b');
+    uictx.fillStyle = g;
+    uictx.fillRect(0, 0, 512, 1024);
+    uictx.fillStyle = '#fff';
+    uictx.font = 'bold 48px sans-serif';
+    uictx.fillText("9:41", 50, 90);
+    uictx.strokeStyle = '#fff';
+    uictx.lineWidth = 3;
+    uictx.beginPath();
+    for(let i = 0; i < 25; i++) {
+        const x = 50 + i * 17;
+        const y = 300 + Math.sin(t * 4 + i * 0.5) * 60;
+        if(i === 0) uictx.moveTo(x, y); else uictx.lineTo(x, y);
+    }
+    uictx.stroke();
+    for(let i = 0; i < 16; i++) {
+        uictx.fillStyle = `rgba(255,255,255,${0.2 + Math.sin(t * 2 + i) * 0.1})`;
+        uictx.fillRect(50 + (i % 4) * 110, 450 + Math.floor(i / 4) * 120, 80, 80);
+    }
+    uiTex.needsUpdate = true;
+}
+
+function updateHero(t) {
+    hctx.clearRect(0, 0, 900, 560);
+    hctx.fillStyle = '#070c24';
+    hctx.fillRect(0, 0, 900, 560);
+    hctx.strokeStyle = '#2962ff';
+    hctx.lineWidth = 6;
+    hctx.strokeRect(10, 10, 880, 540);
+
+    hctx.strokeStyle = '#38bdf8';
+    hctx.lineWidth = 5;
+    hctx.beginPath();
+    for(let i = 0; i < 45; i++) {
+        const x = 50 + i * 18;
+        const y = 370 + Math.sin(t * 5 + i * 0.3) * 95;
+        if(i === 0) hctx.moveTo(x, y); else hctx.lineTo(x, y);
+    }
+    hctx.stroke();
+
+    hctx.fillStyle = '#ffffff';
+    hctx.font = 'bold 74px sans-serif';
+    hctx.textAlign = 'center';
+    hctx.fillText("DEEP DIVE", 450, 170);
+    heroTex.needsUpdate = true;
+}
+
+// Pure function of t: strictly deterministic
+window.renderFrame = function(t) {
+    const time = Math.max(0, Math.min(t, 15));
+
+    let k1 = KEYS[0], k2 = KEYS[1];
+    for (let i = 0; i < KEYS.length - 1; i++) {
+        if (time >= KEYS[i][0]) {
+            k1 = KEYS[i];
+            k2 = KEYS[i+1];
+        }
+    }
+    const alpha = smooth((time - k1[0]) / (k2[0] - k1[0]));
+    camera.position.set(
+        lerp(k1[1][0], k2[1][0], alpha),
+        lerp(k1[1][1], k2[1][1], alpha),
+        lerp(k1[1][2], k2[1][2], alpha)
+    );
+    camera.lookAt(
+        lerp(k1[2][0], k2[2][0], alpha),
+        lerp(k1[2][1], k2[2][1], alpha),
+        lerp(k1[2][2], k2[2][2], alpha)
+    );
+    camera.fov = lerp(k1[3], k2[3], alpha);
+    camera.updateProjectionMatrix();
+
+    const inside = camera.position.z < -172;
+    cityGroup.visible = !inside;
+    insideGroup.visible = inside;
+    scene.background = inside ? new THREE.Color(0x04061a) : null;
+    scene.fog = inside ? insideFog : cityFog;
+
+    let flash = 0;
+    if (time > 12.1 && time < 12.6) flash = Math.sin((time - 12.1) / 0.5 * Math.PI);
+    renderer.toneMappingExposure = 0.75 + flash * 2.0;
+    bloomPass.strength = 0.35 + flash * 3.5;
+
+    if(!inside) {
+        updateUI(time);
+        // Deterministic car placement based purely on time and initial baseZ
+        for(let i = 0; i < carCount; i++) {
+            const c = carData[i];
+            const span = 800;
+            // progress wrap in range [-400, 400]
+            const rawZ = c.baseZ + (c.speed * time * c.dir);
+            const wrappedZ = ((rawZ + 400) % span + span) % span - 400;
+
+            // Body
+            dummy.position.set(c.lane, 0.55, wrappedZ);
+            dummy.rotation.set(0, c.dir > 0 ? 0 : Math.PI, 0);
+            dummy.scale.set(1, 1, 1);
+            dummy.updateMatrix();
+            carBodies.setMatrixAt(i, dummy.matrix);
+
+            // Cabin
+            dummy.position.y = 1.1;
+            dummy.updateMatrix();
+            carCabins.setMatrixAt(i, dummy.matrix);
+
+            // Headlights
+            const headZ = wrappedZ + (2.2 * c.dir);
+            dummy.scale.set(1, 1, 1);
+            dummy.rotation.set(0, 0, 0);
+            dummy.position.set(c.lane - 0.6, 0.55, headZ);
+            dummy.updateMatrix();
+            carHeads.setMatrixAt(i * 2, dummy.matrix);
+
+            dummy.position.set(c.lane + 0.6, 0.55, headZ);
+            dummy.updateMatrix();
+            carHeads.setMatrixAt(i * 2 + 1, dummy.matrix);
+        }
+        carBodies.instanceMatrix.needsUpdate = true;
+        carCabins.instanceMatrix.needsUpdate = true;
+        carHeads.instanceMatrix.needsUpdate = true;
+    } else {
+        updateHero(time);
+        // Deterministic card bobbing and tilt
+        for(let i = 0; i < dataCards.length; i++) {
+            const card = dataCards[i];
+            card.mesh.position.y = card.baseY + Math.sin(time * 2.0 + card.phase) * 0.3;
+            card.mesh.rotation.z = Math.sin(time * 1.5 + card.phase) * 0.05;
+        }
+        // Particles bobbing deterministically
+        const posArr = particles.geometry.attributes.position.array;
+        for(let i = 0; i < pCount; i++) {
+            const pb = pBase[i];
+            posArr[i*3+1] = pb.y + Math.sin(time * pb.sp + pb.x) * 0.4;
+        }
+        particles.geometry.attributes.position.needsUpdate = true;
+    }
+
+    composer.render();
+};
+
+// URL pinned mode handling: pinned mode NEVER runs rAF loop
+const params = new THREE.Vector2(); // scratch
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.has('t')) {
+    const tVal = parseFloat(urlParams.get('t')) || 0;
+    window.renderFrame(tVal);
+} else {
+    function loop() {
+        const t = (performance.now() / 1000) % 15;
+        window.renderFrame(t);
+        requestAnimationFrame(loop);
+    }
+    loop();
+}
+
+window.addEventListener('resize', () => {
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    composer.setSize(window.innerWidth, window.innerHeight);
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    if (urlParams.has('t')) {
+        window.renderFrame(parseFloat(urlParams.get('t')) || 0);
+    }
+});
+</script>
+</body>
+</html>
