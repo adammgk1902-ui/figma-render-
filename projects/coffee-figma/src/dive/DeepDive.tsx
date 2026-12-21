@@ -7,6 +7,7 @@ import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.j
 import {clamp,ramp,rng,lerp,mono} from '../util';
 import {B,S} from '../timeline';
 import {INTER,MONO} from '../fonts';
+import {useBrainModel} from '../c/brainModel';
 
 const warp=mono([0,0.18,0.42,0.62,0.82,1],[0,0.22,0.48,0.7,0.88,1]);
 const ss=(a:number,b:number,x:number)=>{const k=clamp((x-a)/(b-a));return k*k*(3-2*k);};
@@ -20,6 +21,9 @@ const REC=Array.from({length:48},(_,i)=>({x:-4.4+(i%12)*0.8,y:-2.6+Math.floor(i/
 const ADEN=Array.from({length:70},()=>({x:(R()-0.5)*9,y:1+R()*4,z:(R()-0.5)*4,ph:R()*6.28}));
 
 const Scene:React.FC<{p:number;t:number}>=({p,t})=>{
+ const brainModel=useBrainModel();
+ const clipPlanes=useMemo(()=>[new THREE.Plane(new THREE.Vector3(0,0,-1),30),new THREE.Plane(new THREE.Vector3(0,-1,0),30)],[]);
+ useMemo(()=>{if(brainModel)brainModel.traverse((o:any)=>{if(o.isMesh){o.material.clippingPlanes=clipPlanes;o.material.clipIntersection=false;o.material.side=THREE.DoubleSide;}});},[brainModel,clipPlanes]);
  const {camera,gl,scene}=useThree();
  const assets=useMemo(()=>{
   const bump=tex((c,s)=>{c.fillStyle='#808080';c.fillRect(0,0,s,s);const r=rng(5);
@@ -41,8 +45,7 @@ const Scene:React.FC<{p:number;t:number}>=({p,t})=>{
  camera.lookAt(0,lerp(2.5,-0.8,p),0);camera.updateProjectionMatrix();
  scene.fog=new THREE.Fog(0x0B0E14,dist*0.55,dist*2.6);
  const peel=ss(0.15,0.45,p);const plug=ss(0.55,0.85,p);const warm=ss(0.6,1,p);
- const clip=new THREE.Plane(new THREE.Vector3(0,0,-1),lerp(30,-1.2,peel));
- const clip2=new THREE.Plane(new THREE.Vector3(0,-1,0),lerp(30,2.2,peel));
+ clipPlanes[0].constant=lerp(30,-1.2,peel);clipPlanes[1].constant=lerp(30,2.2,peel);
  return (<>
   <hemisphereLight args={[0x8fb8ff,0x1a1208,0.7]}/>
   <directionalLight position={[8,14,10]} intensity={2.2} color="#ffe0b3"/>
@@ -55,11 +58,9 @@ const Scene:React.FC<{p:number;t:number}>=({p,t})=>{
    <meshPhysicalMaterial color="#5a2d0c" roughness={0.25} clearcoat={0.8} bumpMap={assets.bump} bumpScale={0.4} transparent opacity={1-ss(0.2,0.4,p)}/>
   </mesh>
   {/* brain shell, clipping peel */}
-  <mesh position={[0,2.2,-2]} scale={[1.25,1,1]}>
-   <icosahedronGeometry args={[7,5]}/>
-   <meshPhysicalMaterial map={assets.cortex} bumpMap={assets.bump} bumpScale={0.7} roughness={0.55} clearcoat={0.35} sheen={0.6}
-     clippingPlanes={[clip,clip2]} clipIntersection={false} side={THREE.DoubleSide}/>
-  </mesh>
+  {brainModel&&<group position={[0,2.2,-2]} scale={4.1} rotation={[0.06,1.32+Math.sin(t*0.3)*0.2,0]}>
+   <primitive object={brainModel}/>
+  </group>}
   {/* stepped layer boxes behind peel */}
   {[0,1,2,3].map(i=>(
    <mesh key={i} position={[-3.6+i*0.5,-2.9-i*0.32,-2.6-i*0.7]} visible={peel>0.05}>
