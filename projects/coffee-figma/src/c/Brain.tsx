@@ -32,13 +32,13 @@ export const Brain:React.FC=()=>{
     <radialGradient id="bglow"><stop offset="0" stopColor="#F59E0B" stopOpacity={0.55*glow}/><stop offset="1" stopColor="#F59E0B" stopOpacity="0"/></radialGradient>
     <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
     <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
-    <clipPath id="bclip"><path d="M350,95 C520,95 625,215 615,360 C608,470 540,585 430,635 L300,635 C175,590 88,475 92,345 C96,205 200,95 350,95 Z"/></clipPath>
+    <clipPath id="bclip"><path d="M150,545 C95,505 78,430 108,375 C72,315 92,235 155,205 C160,135 235,92 305,112 C345,62 435,58 485,105 C560,92 628,150 622,225 C672,265 668,350 622,392 C650,455 605,525 535,540 L455,552 C400,568 300,568 235,558 C200,555 170,552 150,545 Z"/></clipPath>
    </defs>
    <g transform={`translate(540,1020) scale(${scale}) translate(${-fx},${-fy})`}>
     <circle cx="350" cy="390" r="430" fill="url(#bglow)"/>
     {/* union-stroke rim silhouette */}
-    <path d="M350,95 C520,95 625,215 615,360 C608,470 540,585 430,635 L300,635 C175,590 88,475 92,345 C96,205 200,95 350,95 Z" fill="none" stroke="#4C7BD9" strokeWidth={76*inv+8} opacity="0.28" filter="url(#blur6)"/>
-    <path d="M350,95 C520,95 625,215 615,360 C608,470 540,585 430,635 L300,635 C175,590 88,475 92,345 C96,205 200,95 350,95 Z" fill="url(#bfill)" stroke="#4C7BD9" strokeWidth={3.5*inv}/>
+    <path d="M150,545 C95,505 78,430 108,375 C72,315 92,235 155,205 C160,135 235,92 305,112 C345,62 435,58 485,105 C560,92 628,150 622,225 C672,265 668,350 622,392 C650,455 605,525 535,540 L455,552 C400,568 300,568 235,558 C200,555 170,552 150,545 Z" fill="none" stroke="#4C7BD9" strokeWidth={76*inv+8} opacity="0.28" filter="url(#blur6)"/>
+    <path d="M150,545 C95,505 78,430 108,375 C72,315 92,235 155,205 C160,135 235,92 305,112 C345,62 435,58 485,105 C560,92 628,150 622,225 C672,265 668,350 622,392 C650,455 605,525 535,540 L455,552 C400,568 300,568 235,558 C200,555 170,552 150,545 Z" fill="url(#bfill)" stroke="#4C7BD9" strokeWidth={3.5*inv}/>
     <g clipPath="url(#bclip)">
      {Array.from({length:18},(_,i)=><line key={'v'+i} x1={90+i*30} y1="80" x2={90+i*30} y2="650" stroke="#3B82F6" strokeWidth={1*inv} opacity="0.12"/>)}
      {Array.from({length:19},(_,i)=><line key={'h'+i} x1="80" y1={90+i*30} x2="630" y2={90+i*30} stroke="#3B82F6" strokeWidth={1*inv} opacity="0.12"/>)}
@@ -54,6 +54,15 @@ export const Brain:React.FC=()=>{
      {DOTS.slice(0,40).map((d,i)=>{const k=ramp(t,B.caffeine+i*0.03,B.caffeine+0.8+i*0.03);
        return <circle key={'c'+i} cx={lerp(350,d.x,k)} cy={lerp(700,d.y,k)} r={3.2} fill="#F59E0B" opacity={k*0.9}/>;})}
     </g>
+    {/* cerebellum (striped) + brainstem = instant brain read */}
+    <path d="M470,552 C520,530 600,545 612,585 C622,622 580,650 520,648 C470,646 440,625 448,592 C452,572 458,560 470,552 Z" fill="#16223E" stroke="#4C7BD9" strokeWidth={3.5*inv}/>
+    {[0,1,2,3].map(i=><path key={'cb'+i} d={`M${462+i*8},${575+i*16} C520,${558+i*16} 575,${565+i*16} 605,${588+i*14}`} fill="none" stroke="#38BDF8" strokeWidth={2.2*inv} opacity="0.7"/>)}
+    <path d="M415,552 L455,552 L448,665 C446,685 420,685 418,665 Z" fill="#16223E" stroke="#4C7BD9" strokeWidth={3.5*inv}/>
+    {/* BRAIN label pill */}
+    <g transform={`translate(350,${150})`}>
+      <rect x={-105*inv} y={-34*inv} width={210*inv} height={58*inv} rx={29*inv} fill="rgba(13,18,28,.92)" stroke="#3B82F6" strokeWidth={2.5*inv}/>
+      <text textAnchor="middle" dy={12*inv} fontFamily="Inter" fontWeight={800} fontSize={34*inv} letterSpacing={4*inv} fill="#F5F7FB">🧠 BRAIN</text>
+    </g>
     {/* membrane + receptors */}
     <path d="M110,665 C260,630 440,630 590,665" fill="none" stroke="#263048" strokeWidth={10*inv} strokeLinecap="round"/>
     <path d="M110,665 C260,630 440,630 590,665" fill="none" stroke="#38BDF8" strokeWidth={2*inv} opacity="0.6" strokeDasharray="6 10" strokeDashoffset={-t*40}/>
@@ -64,8 +73,12 @@ export const Brain:React.FC=()=>{
         ? <g transform={`translate(0,${-40*inv})`}><circle r={13*inv} fill="#F59E0B"/><circle cx={-13*inv} cy={6*inv} r={8*inv} fill="#FBBF24"/><circle cx={13*inv} cy={6*inv} r={8*inv} fill="#F97316"/></g>
         : <circle cy={-44*inv+Math.sin(t*2+i)*4*inv} r={9*inv} fill="#38BDF8" opacity={0.35+0.65*build}/>}
       </g>);})}
-    <text x="350" y="745" textAnchor="middle" fontFamily="JetBrains Mono" fontSize={20*inv} letterSpacing={3*inv} fill="#8B93A7">
-      {plug>0.5?'A1 / A2A RECEPTORS · PLUGGED':build>0.3?'ADENOSINE · SLEEP PRESSURE RISING':'BRAIN · ADENOSINE SYSTEM'}</text>
+    <g transform={`translate(150,205)`} fontFamily="Inter" fontWeight={700}>
+      <circle r={11*inv} fill="#38BDF8"/><text x={20*inv} dy={9*inv} fontSize={26*inv} fill="#BAE6FD">adenosine</text>
+      <circle cx={0} cy={42*inv} r={11*inv} fill="#F59E0B"/><text x={20*inv} y={42*inv} dy={9*inv} fontSize={26*inv} fill="#FDE68A">caffeine</text>
+    </g>
+    <text x="350" y="760" textAnchor="middle" fontFamily="JetBrains Mono" fontSize={27*inv} letterSpacing={3*inv} fill="#8B93A7">
+      {plug>0.5?'RECEPTORS PLUGGED':build>0.3?'SLEEP PRESSURE RISING':'ADENOSINE SYSTEM'}</text>
    </g>
   </svg>
  </div>);

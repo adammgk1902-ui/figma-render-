@@ -126,8 +126,8 @@ export const DeepDive:React.FC=()=>{
  if(t<a||t>=b)return null;
  const p=warp(clamp((t-a)/(b-a)));
  const labels:[number,string,string,number,number][]=[
-  [0.06,'Coffee surface','macro',150,620],[0.34,'Bloodstream','caffeine in transit',150,760],
-  [0.58,'Brain tissue','adenosine everywhere',560,620],[0.82,'A1 / A2A receptor','caffeine plug',430,1180]];
+  [0.06,'☕ Coffee in the cup','macro — zooming in',120,600],[0.34,'🩸 Bloodstream','red blood cells · caffeine in transit',90,740],
+  [0.58,'🧠 Brain tissue','blue dots = adenosine',480,600],[0.82,'A1 / A2A receptor','amber caffeine plugs it · on neuron membrane',180,1120]];
  return (<div style={{position:'absolute',inset:0}}>
   <ThreeCanvas width={1080} height={1920} gl={{antialias:true,preserveDrawingBuffer:true}}>
    <Scene p={p} t={t}/>
@@ -136,10 +136,16 @@ export const DeepDive:React.FC=()=>{
    if(on<=0.01)return null;
    return (<div key={i} style={{position:'absolute',left:x,top:y,opacity:on,fontFamily:INTER,color:'#F5F7FB',
      background:'rgba(13,18,28,.88)',border:'1.5px solid #263048',borderRadius:16,padding:'16px 22px'}}>
-    <div style={{fontSize:34,fontWeight:700}}>{title}</div>
-    <div style={{fontFamily:MONO,fontSize:20,color:'#8B93A7',letterSpacing:1.5}}>{sub} · depth {(p*100).toFixed(0)}%</div>
+    <div style={{fontSize:42,fontWeight:800}}>{title}</div>
+    <div style={{fontFamily:MONO,fontSize:24,color:'#AEB6C8',letterSpacing:1.5}}>{sub} · depth {(p*100).toFixed(0)}%</div>
     <div style={{height:5,width:180,background:'#263048',marginTop:10,borderRadius:3}}>
      <div style={{height:'100%',width:`${p*100}%`,background:'#3B82F6',borderRadius:3}}/></div></div>);})}
+  <div style={{position:'absolute',left:70,top:470,fontFamily:INTER,background:'rgba(13,18,28,.9)',border:'1.5px solid #263048',borderRadius:18,padding:'18px 24px',color:'#F5F7FB',fontSize:30,fontWeight:700,lineHeight:1.55}}>
+   <div><span style={{color:'#F59E0B'}}>●</span> caffeine</div>
+   <div><span style={{color:'#38BDF8'}}>●</span> adenosine</div>
+   <div><span style={{color:'#7DD3FC'}}>Y</span> receptor</div>
+   <div><span style={{color:'#EF4444'}}>●</span> red blood cell</div>
+  </div>
   <div style={{position:'absolute',left:70,bottom:210,fontFamily:MONO,fontSize:21,letterSpacing:2.5,color:'#8B93A7'}}>
    MAGNIFIED ILLUSTRATION · NOT TO SCALE</div>
  </div>);

@@ -48,17 +48,30 @@ export const Overlays:React.FC=()=>{
   {inS(S.cup[0],S.dive[0])&&<>
    {/* cup UI mockup */}
    <div style={{position:'absolute',left:70,top:470,width:430,height:620,borderRadius:28,background:'rgba(12,16,26,.92)',border:'1.5px solid #263048',fontFamily:INTER}}>
-    <div style={{fontFamily:MONO,fontSize:19,letterSpacing:2.5,color:'#8B93A7',padding:'26px 32px 0'}}>ONE CUP · 8 FL OZ</div>
+    <div style={{fontFamily:MONO,fontSize:19,letterSpacing:2.5,color:'#8B93A7',padding:'26px 32px 0'}}>☕ COFFEE · 8 FL OZ CUP</div>
     <svg width={430} height={380} viewBox="0 0 430 380">
-     <path d="M95,90 L335,90 L310,320 L120,320 Z" fill="#17213A" stroke="#4C7BD9" strokeWidth="4"/>
-     <path d="M100,130 L330,130 L322,215 L108,215 Z" fill="#6B3410"/>
-     <ellipse cx="215" cy="130" rx="115" ry="16" fill="#8A4B1C"/>
-     <path d="M335,150 C395,150 395,240 322,245" fill="none" stroke="#4C7BD9" strokeWidth="10"/>
-     {[160,215,270].map((x,i)=><path key={i} d={`M${x},105 C${x-16},75 ${x+16},55 ${x},25`} fill="none" stroke="#7DD3FC" strokeWidth="5" strokeLinecap="round" opacity={0.5+0.4*Math.sin(t*3+i*2)} strokeDasharray="8 10" strokeDashoffset={-t*60}/>)}
+     {/* saucer */}
+     <ellipse cx="205" cy="338" rx="165" ry="24" fill="#1A2236" stroke="#4C7BD9" strokeWidth="4"/>
+     <ellipse cx="205" cy="330" rx="120" ry="16" fill="#263048"/>
+     {/* mug body: clear silhouette */}
+     <path d="M70,120 L340,120 L328,300 C326,322 310,334 288,334 L122,334 C100,334 84,322 82,300 Z" fill="#F5F7FB" stroke="#4C7BD9" strokeWidth="5"/>
+     {/* coffee inside */}
+     <path d="M78,148 L332,148 L326,238 L84,238 Z" fill="#4A2408"/>
+     <ellipse cx="205" cy="148" rx="127" ry="20" fill="#6B3410"/>
+     <ellipse cx="205" cy="146" rx="105" ry="15" fill="#8A4B1C"/>
+     <ellipse cx="170" cy="143" rx="42" ry="7" fill="#C98A4B" opacity="0.8"/>
+     {/* handle */}
+     <path d="M340,165 C410,165 412,275 332,282" fill="none" stroke="#F5F7FB" strokeWidth="26" strokeLinecap="round"/>
+     <path d="M340,165 C410,165 412,275 332,282" fill="none" stroke="#4C7BD9" strokeWidth="30" strokeLinecap="round" opacity="0.25"/>
+     {/* coffee bean mark on mug */}
+     <ellipse cx="205" cy="282" rx="26" ry="34" fill="#6B3410" transform="rotate(18 205 282)"/>
+     <path d="M196,252 C214,272 196,292 214,312" fill="none" stroke="#F5F7FB" strokeWidth="5" strokeLinecap="round"/>
+     {/* steam */}
+     {[140,205,270].map((x,i)=><path key={i} d={`M${x},112 C${x-20},82 ${x+20},62 ${x},28`} fill="none" stroke="#E2E8F0" strokeWidth="8" strokeLinecap="round" opacity={0.55+0.4*Math.sin(t*3+i*2)} strokeDasharray="12 12" strokeDashoffset={-t*70}/>)}
     </svg>
     <div style={{padding:'0 32px',color:'#F5F7FB'}}>
      <Big color="#F59E0B" size={84}>{Math.round(easeOut(ramp(t,B.mg,B.mg+1))*95)} mg</Big>
-     <Sub>caffeine, typical brewed cup</Sub></div>
+     <Sub>caffeine in a typical brewed cup</Sub></div>
    </div>
    <Card x={540} y={470} w={470} at={B.races-0.2} label="Absorption">
     <Big size={76} color="#38BDF8">99%</Big><Sub>absorbed within ~45 min</Sub>
