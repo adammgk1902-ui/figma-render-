@@ -12,7 +12,7 @@ import {DeepDive} from './dive/DeepDive';
 
 const D0 = S.dive[0], D1 = S.dive[1], DUR = D1 - D0;
 // dive time warp: seconds -> dive progress p, keyed so each layer reveal lands on its voice line (same keys in audio/sfx.py)
-const WK: [number, number][] = [[19.3, 0], [20.0, 0.17], [20.6, 0.33], [21.5, 0.47], [22.9, 0.62], [23.8, 0.70], [25.5, 0.78], [27.5, 0.86], [29.3, 1.0]];
+const WK: [number, number][] = [[19.5, 0], [20.1, 0.17], [20.7, 0.34], [21.6, 0.50], [23.3, 0.68], [23.6, 0.70], [26.2, 0.80], [28.8, 0.885], [29.5, 1.0]];
 const mono = (xs: number[], ys: number[]) => {
   const n = xs.length, d: number[] = [], m: number[] = new Array(n).fill(0);
   for (let i = 0; i < n - 1; i++) d.push((ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]));
@@ -56,7 +56,7 @@ export const Video: React.FC = () => {
     heart: inSafety ? ramp(t, T.strains - 0.2, T.strains + 0.5) : 0,
     flow: 1,
     labels: [
-      {text: 'Brown fat', sub: 'UCP1 → HEAT', px: 364, py: 236, lx: 420, ly: 150, k: inBack ? ramp(t, D1 + 0.1, D1 + 0.6) * (1 - ramp(t, T.same - 0.4, T.same)) : 0, color: '#FDBA74'},
+      {text: 'Brown fat', sub: 'UCP1 → HEAT', px: 364, py: 236, lx: 400, ly: 330, k: inBack ? ramp(t, D1 + 0.1, D1 + 0.5) * (1 - ramp(t, D1 + 0.75, D1 + 0.95)) : 0, color: '#FDBA74'},
       {text: 'Vessels clamp', sub: 'CORE STAYS WARM', px: 150, py: 560, lx: -60, ly: 680, k: inBack ? ramp(t, T.same + 0.6, T.same + 1.1) : 0, color: '#F87171', align: 'right' as const},
       {text: 'Hormone surge', sub: 'NORADRENALINE · DOPAMINE', px: 300, py: 96, lx: 400, ly: 30, k: inBack ? ramp(t, T.dopamine - 0.3, T.dopamine + 0.2) : 0, color: '#60A5FA'},
       {text: 'Noradrenaline', sub: 'RELEASED', px: 300, py: 96, lx: 380, ly: 30, k: t < S.hook[1] ? ramp(t, T.norad, T.norad + 0.5) : 0, color: '#60A5FA'},

@@ -25,6 +25,37 @@ const radialTex = (stops: [number, string][]) => {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 };
 
+// water: fresnel droplet shader (clear centre, bright rim, a sharp highlight), works with InstancedMesh and clipping
+const waterMat = (planes?: THREE.Plane[]) => new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, clipping: !!planes, clippingPlanes: planes ?? [], clipIntersection: true,
+  uniforms: {uA: {value: 1}, uC: {value: new THREE.Color('#d8ebff')}},
+  vertexShader: `#include <common>
+#include <clipping_planes_pars_vertex>
+varying vec3 vN; varying vec3 vV;
+void main(){
+  vec4 wp = vec4(position, 1.0);
+  #ifdef USE_INSTANCING
+    wp = instanceMatrix * wp; vN = normalize(normalMatrix * mat3(instanceMatrix) * normal);
+  #else
+    vN = normalize(normalMatrix * normal);
+  #endif
+  vec4 mvPosition = modelViewMatrix * wp; vV = normalize(-mvPosition.xyz);
+  gl_Position = projectionMatrix * mvPosition;
+  #include <clipping_planes_vertex>
+}`,
+  fragmentShader: `#include <common>
+#include <clipping_planes_pars_fragment>
+uniform float uA; uniform vec3 uC; varying vec3 vN; varying vec3 vV;
+void main(){
+  #include <clipping_planes_fragment>
+  vec3 n = normalize(vN); float f = 1.0 - abs(dot(n, vV));
+  float rim = pow(f, 2.2);
+  float hl = pow(max(dot(n, normalize(vec3(-0.45, 0.6, 0.65))), 0.0), 60.0) + 0.5 * pow(max(dot(n, normalize(vec3(0.6, -0.2, 0.75))), 0.0), 30.0);
+  vec3 col = uC * (0.25 + 0.9 * rim) + vec3(hl) + vec3(0.23, 0.51, 0.96) * rim * 0.35;
+  gl_FragColor = vec4(col, uA * clamp(0.06 + 0.75 * rim + hl, 0.0, 1.0));
+}`,
+});
+
 // ---------- renderer setup, environment, camera ----------
 export const Setup: React.FC<{p: number}> = ({p}) => {
   const {gl, scene, camera} = useThree();
@@ -35,7 +66,7 @@ export const Setup: React.FC<{p: number}> = ({p}) => {
   }, [gl, scene]);
   useLayoutEffect(() => {
     const pm = new THREE.PMREMGenerator(gl); const tex = pm.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environment = tex; (scene as any).environmentIntensity = 0.32;
+    scene.environment = tex; (scene as any).environmentIntensity = 0.26;
     return () => { tex.dispose(); pm.dispose(); };
   }, [gl, scene]);
   const c = camAt(p); const cam = camera as THREE.PerspectiveCamera;
@@ -49,10 +80,10 @@ export const Setup: React.FC<{p: number}> = ({p}) => {
 export const Lights: React.FC<{p: number}> = ({p}) => {
   const s = sched(p);
   return (<>
-    <hemisphereLight args={['#9fb8e8', '#1a1012', lerp(0.55, 0.4, s.warm)]} />
-    <directionalLight position={[-6, 9, 14]} intensity={2.1} color={'#fff3e6'} />
+    <hemisphereLight args={[s.inside > 0.5 ? '#e6dcd6' : '#9fb8e8', '#1a1012', lerp(0.55, 0.22, s.inside)]} />
+    <directionalLight position={[-6, 9, 14]} intensity={lerp(2.1, 2.5, s.inside)} color={'#fff3e6'} />
     {/* blue rim from behind-right: catches the arm silhouette and the cut faces */}
-    <directionalLight position={[12, 7, -5]} intensity={lerp(4.2, 0.9, s.inside) * lerp(1, 0.7, s.warm)} color={BLUE} />
+    <directionalLight position={[12, 7, -5]} intensity={lerp(4.2, 0.45, s.inside) * lerp(1, 0.7, s.warm)} color={BLUE} />
     <directionalLight position={[3, -4, 6]} intensity={0.5} color={'#7fa8ff'} />
     {/* neutral fill from +x so the cut faces show their true layer colours */}
     <directionalLight position={[8, 3, 6]} intensity={lerp(0.2, 1.3, s.inside)} color={'#fff6ee'} />
@@ -81,8 +112,7 @@ export const Arm: React.FC<{p: number; t: number}> = ({p, t}) => {
     const inner = new THREE.MeshStandardMaterial({color: '#3a1418', roughness: 0.9, side: THREE.BackSide, clippingPlanes: planes, clipIntersection: true});
     // water beads on the skin
     const r = rng(11); const N = 700; const hemi = new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2);
-    const beadMat = new THREE.MeshPhysicalMaterial({color: '#d6e8ff', roughness: 0.03, metalness: 0.1, clearcoat: 1, transparent: true, opacity: 0.4, envMapIntensity: 2.6,
-      clippingPlanes: planes, clipIntersection: true});
+    const beadMat = waterMat(planes);
     const beads = new THREE.InstancedMesh(hemi, beadMat, N); beads.frustumCulled = false;
     const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), P = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
     for (let i = 0; i < N; i++) {
@@ -100,7 +130,7 @@ export const Arm: React.FC<{p: number; t: number}> = ({p, t}) => {
     return {geo, skin, inner, beads, beadMat, planes, rim, bm0, lastK: -1};
   }, []);
   setWin(res.planes, Math.max(1e-4, s.win), Math.max(1e-4, s.winR));
-  res.beadMat.opacity = 0.4 * (0.35 + 0.65 * s.water);
+  res.beadMat.uniforms.uA.value = 0.9 * (0.35 + 0.65 * s.water);
   const kN = ss(0.04, 0.13, p);
   if (kN !== res.lastK) { const P = new THREE.Vector3(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), M = new THREE.Matrix4();
     for (let i = 0; i < 420; i++) { res.bm0[i].decompose(P, Q, S); S.multiplyScalar(Math.max(1e-4, kN)); M.compose(P, Q, S); res.beads.setMatrixAt(i, M); }
@@ -122,7 +152,7 @@ export const Water: React.FC<{p: number; t: number}> = ({p, t}) => {
   const res = useMemo(() => {
     const r = rng(5);
     const drop = new THREE.SphereGeometry(1, 10, 8);
-    const mat = new THREE.MeshPhysicalMaterial({color: '#dcecff', roughness: 0.02, clearcoat: 1, transparent: true, opacity: 0.6, envMapIntensity: 2.2, emissive: '#3b6fd0', emissiveIntensity: 0.25});
+    const mat = waterMat();
     const NR = 420, NS = 260;
     const rain = new THREE.InstancedMesh(drop, mat, NR); rain.frustumCulled = false;
     const spray = new THREE.InstancedMesh(drop, mat, NS); spray.frustumCulled = false;
@@ -148,7 +178,7 @@ export const Water: React.FC<{p: number; t: number}> = ({p, t}) => {
     res.md.forEach((d, i) => { res.mp[i * 3] = d.x + Math.sin(t * 0.3 + i) * 2; res.mp[i * 3 + 1] = d.y - t * d.v; res.mp[i * 3 + 2] = d.z; });
     res.md2.forEach((d, i) => { res.mp2[i * 3] = d.x + Math.sin(t * 0.4 + i) * 0.3; res.mp2[i * 3 + 1] = d.y - t * d.v; res.mp2[i * 3 + 2] = d.z; });
     (res.mist.geometry.attributes.position as THREE.BufferAttribute).needsUpdate = true; (res.mist2.geometry.attributes.position as THREE.BufferAttribute).needsUpdate = true;
-    res.mat.opacity = 0.62 * s.water; res.mm.opacity = 0.38 * s.water; res.mm2.opacity = 0.45 * s.water;
+    res.mat.uniforms.uA.value = s.water; res.mm.opacity = 0.38 * s.water; res.mm2.opacity = 0.45 * s.water;
   }
   return (<><primitive object={res.rain} /><primitive object={res.spray} /><primitive object={res.mist} /><primitive object={res.mist2} /></>);
 };
@@ -169,11 +199,16 @@ export const Layers: React.FC<{p: number}> = ({p}) => {
     const skinTop = new THREE.MeshPhysicalMaterial({color: '#b97b60', roughness: 0.42, clearcoat: 0.85, clearcoatRoughness: 0.18, bumpMap: noiseTex(7, 2600, 1.5, 5, 4), bumpScale: 1.2});
     const epiSide = new THREE.MeshStandardMaterial({color: '#f0cfb6', roughness: 0.55, bumpMap: n1, bumpScale: 0.6});
     const epi = new THREE.Mesh(box, [epiSide, epiSide, epiSide, epiSide, skinTop, epiSide]);
-    const derm = new THREE.Mesh(box, new THREE.MeshPhysicalMaterial({color: '#cf7f80', roughness: 0.5, clearcoat: 0.3, bumpMap: n3, bumpScale: 3.0}));
-    const hypo = new THREE.Mesh(box, new THREE.MeshPhysicalMaterial({color: '#e2c06c', roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.25, bumpMap: n2, bumpScale: 2.5}));
+    const derm = new THREE.Mesh(box, new THREE.MeshPhysicalMaterial({color: '#d4726f', roughness: 0.5, clearcoat: 0.3, bumpMap: n3, bumpScale: 3.0}));
+    const lob = canvasTex(512, 512, (x) => { const q = rng(77); x.fillStyle = '#f6e7c0'; x.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 260; i++) { const px = q() * 512, py = q() * 512, rr = 14 + q() * 18; const g = x.createRadialGradient(px, py, rr * 0.2, px, py, rr);
+        g.addColorStop(0, 'rgba(255,250,225,0.9)'); g.addColorStop(0.8, 'rgba(240,215,150,0.6)'); g.addColorStop(1, 'rgba(190,150,80,0.9)'); x.fillStyle = g; x.beginPath(); x.arc(px, py, rr, 0, 7); x.fill(); } }, 1);
+    lob.colorSpace = THREE.SRGBColorSpace; lob.repeat.set(1.4, 3.5);
+    const hypo = new THREE.Mesh(box, new THREE.MeshPhysicalMaterial({map: lob, color: '#e8c56e', roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.25, bumpMap: n2, bumpScale: 2.5}));
     const musc = new THREE.Mesh(box, new THREE.MeshStandardMaterial({color: '#7a2532', roughness: 0.6, bumpMap: canvasTex(256, 256, (x) => { x.fillStyle = '#808080'; x.fillRect(0, 0, 256, 256); for (let i = 0; i < 256; i += 6) { x.fillStyle = i % 12 ? '#9a9a9a' : '#606060'; x.fillRect(0, i, 256, 3); } }, 4), bumpScale: 1.5}));
     const band = bandTex();
-    const wallMat = new THREE.MeshStandardMaterial({map: band, roughness: 0.6, side: THREE.DoubleSide});
+    const shellCut = new THREE.Plane(new THREE.Vector3(-0.112, 0, -1).normalize(), (R - 0.07 + 0.224) / Math.hypot(0.112, 1)); // ≈ the arm surface for x > 2
+    const wallMat = new THREE.MeshStandardMaterial({map: band, roughness: 0.6, side: THREE.DoubleSide, clippingPlanes: [shellCut]});
     band.colorSpace = THREE.SRGBColorSpace; band.wrapS = band.wrapT = THREE.ClampToEdgeWrapping; band.repeat.set(1, 1);
     const wallGeo = new THREE.PlaneGeometry(1, 1);
     const wN = new THREE.Mesh(wallGeo, wallMat), wS = new THREE.Mesh(wallGeo, wallMat), wE = new THREE.Mesh(wallGeo, wallMat);
@@ -302,10 +337,11 @@ export const FatCells: React.FC<{p: number; t: number}> = ({p, t}) => {
   const res = useMemo(() => {
     const r = rng(61); const C = new THREE.Vector3(...CELL);
     const plane = new THREE.Plane(NC.clone().negate(), 0);
-    const memb = new THREE.MeshPhysicalMaterial({color: '#a8653a', roughness: 0.36, clearcoat: 0.6, clearcoatRoughness: 0.25, side: THREE.DoubleSide, clippingPlanes: [plane],
+    const cb = noiseTex(71, 1200, 3, 12, 3);
+    const memb = new THREE.MeshPhysicalMaterial({bumpMap: cb, bumpScale: 2, color: '#a8653a', roughness: 0.36, clearcoat: 0.6, clearcoatRoughness: 0.25, side: THREE.DoubleSide, clippingPlanes: [plane],
       sheen: 0.6, sheenColor: new THREE.Color('#ffb37a'), emissive: '#ff6a1a', emissiveIntensity: 0});
     const hero = new THREE.Mesh(blobGeo(3, CELL_R), memb); hero.position.copy(C);
-    const other = new THREE.MeshPhysicalMaterial({color: '#9c5c36', roughness: 0.4, clearcoat: 0.5, sheen: 0.5, sheenColor: new THREE.Color('#ffb37a'), emissive: '#ff6a1a', emissiveIntensity: 0});
+    const other = new THREE.MeshPhysicalMaterial({bumpMap: cb, bumpScale: 2, color: '#9c5c36', roughness: 0.4, clearcoat: 0.5, sheen: 0.5, sheenColor: new THREE.Color('#ffb37a'), emissive: '#ff6a1a', emissiveIntensity: 0});
     const neigh: THREE.Mesh[] = [];
     [[1.42, 0.87, 0.4], [1.5, -0.86, 0.41], [1.38, 1.72, 0.39], [1.52, -1.72, 0.4], [1.12, 0.45, 0.28], [1.78, -0.42, 0.3], [1.15, -1.3, 0.3], [1.8, 1.3, 0.3], [2.3, 0.35, 0.42], [2.35, -1.2, 0.42], [2.25, 1.45, 0.38], [3.05, -0.3, 0.42], [3.1, 1.0, 0.4], [3.0, -1.6, 0.4], [2.7, 2.3, 0.35]].forEach(([x, y, rr], i) => {
       const m = new THREE.Mesh(blobGeo(10 + i, rr), other); m.position.set(x, y, ZM + rr * 0.95 - (rr < 0.35 ? 0.05 : 0)); m.scale.set(1, 1, 0.92); neigh.push(m); });
@@ -313,9 +349,9 @@ export const FatCells: React.FC<{p: number; t: number}> = ({p, t}) => {
     const lipMat = new THREE.MeshPhysicalMaterial({color: '#e9c96a', roughness: 0.12, clearcoat: 1, transparent: true, opacity: 0.8, emissive: '#5a3a08', emissiveIntensity: 0.25});
     const lip: [THREE.Vector3, number][] = [[new THREE.Vector3(-0.13, 0.12, -0.05), 0.1], [new THREE.Vector3(0.14, 0.15, -0.08), 0.085], [new THREE.Vector3(0.16, -0.12, -0.02), 0.095], [new THREE.Vector3(-0.15, -0.14, -0.1), 0.08], [new THREE.Vector3(0.0, 0.25, -0.15), 0.07], [new THREE.Vector3(-0.24, 0.0, -0.12), 0.07], [new THREE.Vector3(0.02, -0.26, -0.14), 0.065]];
     const nuc = new THREE.MeshPhysicalMaterial({color: '#6c5aa8', roughness: 0.35, clearcoat: 0.6, emissive: '#1d1440', emissiveIntensity: 0.4});
-    const cristae = canvasTex(64, 256, (x) => { x.fillStyle = '#ffc888'; x.fillRect(0, 0, 64, 256); x.fillStyle = 'rgba(255,170,90,1)'; for (let i = 0; i < 256; i += 26) x.fillRect(0, i, 64, 6); });
+    const cristae = canvasTex(64, 256, (x) => { x.fillStyle = '#ffffff'; x.fillRect(0, 0, 64, 256); x.fillStyle = '#8a8a8a'; for (let i = 0; i < 256; i += 26) x.fillRect(0, i, 64, 7); });
     cristae.colorSpace = THREE.SRGBColorSpace;
-    const mitoMat = new THREE.MeshStandardMaterial({color: '#ffa04a', emissive: '#ff6a12', emissiveMap: cristae, emissiveIntensity: 1.5, roughness: 0.35});
+    const mitoMat = new THREE.MeshStandardMaterial({color: '#e8651a', emissive: '#ff5a08', emissiveMap: cristae, emissiveIntensity: 1.2, roughness: 0.4});
     const NMI = 26; const mito = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.024, 0.075, 4, 12), mitoMat, NMI); mito.frustumCulled = false;
     const mpos: THREE.Vector3[] = []; const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(1, 1, 1);
     while (mpos.length < NMI) { const v = new THREE.Vector3((r() - 0.5) * 0.62, (r() - 0.5) * 0.62, (r() - 0.5) * 0.5 - 0.04);
@@ -347,7 +383,7 @@ export const FatCells: React.FC<{p: number; t: number}> = ({p, t}) => {
   const rho = Math.sqrt(Math.max(0, CELL_R * CELL_R - k * k)) * 0.98;
   res.rim.visible = s.open > 0.02; res.rim.position.copy(res.C).addScaledVector(NC, k); res.rim.scale.set(rho, rho, 1); res.rimMat.opacity = 0.9 * ss(0.0, 0.3, s.open);
   const h = s.heat; const pulse = 0.85 + 0.15 * Math.sin(t * 5);
-  res.mitoMat.emissiveIntensity = (0.5 + 2.6 * h) * pulse;
+  res.mitoMat.emissiveIntensity = (0.35 + 1.35 * h) * pulse;
   res.memb.emissiveIntensity = 0.05 + 0.12 * h; res.other.emissiveIntensity = 0.08 * h;
   const inside = s.open > 0.01;
   res.heat.visible = h > 0.01;
@@ -356,7 +392,7 @@ export const FatCells: React.FC<{p: number; t: number}> = ({p, t}) => {
       res.hp[i * 3] = pos.x; res.hp[i * 3 + 1] = pos.y; res.hp[i * 3 + 2] = pos.z; const b = h * Math.sin(Math.PI * u) * 0.9; res.hc[i * 3] = b; res.hc[i * 3 + 1] = b; res.hc[i * 3 + 2] = b; });
     (res.heat.geometry.attributes.position as THREE.BufferAttribute).needsUpdate = true; (res.heat.geometry.attributes.color as THREE.BufferAttribute).needsUpdate = true;
   }
-  (res.halo.material as THREE.SpriteMaterial).opacity = 0.9 * h; res.lineMat.opacity = 0.32 * h * (0.7 + 0.3 * Math.sin(t * 3)) * (1 - 0.5 * ss(0.88, 1, p));
+  (res.halo.material as THREE.SpriteMaterial).opacity = 0.5 * h; res.lineMat.opacity = 0.32 * h * (0.7 + 0.3 * Math.sin(t * 3)) * (1 - 0.5 * ss(0.88, 1, p));
   return (<group>
     <primitive object={res.hero} />
     {res.neigh.map((m, i) => <primitive key={i} object={m} />)}

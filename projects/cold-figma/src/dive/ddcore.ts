@@ -28,7 +28,7 @@ export const sched = (p: number) => {
   const win = 2 * eout(ss(0.15, 0.26, p));                         // skin peels open (window half-size)
   const cut = (a: number, b: number, fin: number) => Math.max(-win, lerp(win, fin, eout(ss(a, b, p))));
   return {
-    win, winR: win * 1.75,             // the window reaches further on +x so the camera can look across the steps
+    win, winR: win * 2.2,             // the window reaches further on +x so the camera can look across the steps
     a1: cut(0.215, 0.29, A1),        // epidermis steps back   } cascade: the layers open one after another
     a2: cut(0.245, 0.32, A2),        // dermis steps back      } like a textbook block
     a3: cut(0.275, 0.35, A3),        // hypodermis steps back  }
@@ -42,7 +42,7 @@ export const sched = (p: number) => {
   };
 };
 // SFX beats (also in NOTES.md)
-export const BEATS = {whoosh: 0.0, skinPeel: 0.17, layers: 0.25, receptors: 0.33, vessel: 0.5, brownFat: 0.71};
+export const BEATS = {whoosh: 0.0, skinPeel: 0.17, receptors: 0.33, vessel: 0.5, brownFat: 0.7, layerClicks: [0.22, 0.25, 0.28]};
 
 // ---------- monotone cubic (Fritsch–Carlson), flat ends: one smooth unbroken move through the keys ----------
 const mono = (xs: number[], ys: number[]) => {
@@ -61,16 +61,19 @@ const mono = (xs: number[], ys: number[]) => {
 };
 
 // camera keys: look target, direction from target to camera, distance (interpolated in log space), roll
+// end pose: the cell sits at screen x=540, y≈1120 (the lead's 2D anchor centre), so look a little above it
+const END_LOOK: V3 = [CELL[0], CELL[1] + 0.17, CELL[2]];
 type Key = {p: number; look: V3; dir: V3; dist: number; roll: number};
 const KEYS: Key[] = [
   {p: 0.0, look: [0, 2, 8], dir: [0.3, 0.16, 1], dist: 175, roll: 0.3},                    // the forearm under the shower
   {p: 0.16, look: [0.05, 0.2, ZE], dir: [0.34, 0.27, 1], dist: 10.5, roll: 0.15},           // skin + droplets close up, peel starts
-  {p: 0.32, look: [0.3, 0.0, ZH + 0.1], dir: [0.75, 0.32, 0.8], dist: 5.0, roll: 0.07},       // the stepped block: all layers
-  {p: 0.43, look: [A1 + 0.3, 0.0, ZD], dir: [0.6, 0.34, 0.95], dist: 1.6, roll: 0.04},     // cold receptors firing
+  {p: 0.32, look: [-0.15, 0.0, ZH - 0.05], dir: [0.9, 0.35, 0.75], dist: 9.4, roll: 0.05},       // the stepped block: all layers
+  {p: 0.43, look: [A1 + 0.12, 0.0, ZD], dir: [0.6, 0.34, 0.95], dist: 1.6, roll: 0.04},     // cold receptors firing
   {p: 0.57, look: [VX - 0.02, 0, VZ], dir: [0.5, 0.32, 1], dist: 1.75, roll: 0.02},        // vessel narrows
-  {p: 0.75, look: CELL, dir: [0.17, 0.26, 1], dist: 1.6, roll: 0},                          // brown fat cell opening
-  {p: 0.9, look: CELL, dir: [0.1, 0.16, 1], dist: 3.0, roll: 0},                            // slow pull-back, centred
-  {p: 1.0, look: CELL, dir: [0.1, 0.16, 1], dist: 3.18, roll: 0},                           // calm hold for the match cut
+  {p: 0.66, look: [1.15, 0, ZM + 0.45], dir: [0.38, 0.34, 1], dist: 3.7, roll: 0.01},          // rise a little: vessel, fat step and the cells together
+  {p: 0.76, look: CELL, dir: [0.17, 0.26, 1], dist: 1.6, roll: 0},                          // brown fat cell opening
+  {p: 0.9, look: END_LOOK, dir: [0.1, 0.16, 1], dist: 3.0, roll: 0},                        // slow pull-back, cell centred at screen (540, ~1120)
+  {p: 1.0, look: END_LOOK, dir: [0.1, 0.16, 1], dist: 3.18, roll: 0},                       // calm hold for the match cut
 ];
 const xs = KEYS.map((k) => k.p);
 const f = (sel: (k: Key) => number) => mono(xs, KEYS.map(sel));
