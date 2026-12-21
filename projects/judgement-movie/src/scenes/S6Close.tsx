@@ -8,6 +8,9 @@ import {AbsoluteFill, useCurrentFrame, useVideoConfig, Easing, interpolate} from
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import {Person} from '../humans/Humans';
+import {S as SW, XF} from '../timeline';
+// PROPHET_HOLD: "He said, peace be upon him" 75.02-77.64 global (+/- ~0.5 s): no person in frame, city + sunrise only
+const G0 = SW.s6[0] - XF / 2; const HOLD: [number, number] = [74.5 - G0, 78.15 - G0];
 
 // ---------- helpers (self-contained) ----------
 const rng = (seed: number) => () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
@@ -148,7 +151,7 @@ const Thread: React.FC<{t: number; k: number; glow: THREE.Texture}> = ({t, k, gl
   </group>);
 };
 
-const World: React.FC<{t: number; k: number}> = ({t, k}) => {
+const World: React.FC<{t: number; k: number; hide?: boolean}> = ({t, k, hide}) => {
   const sky = useMemo(skyMat, []);
   const city = useCity();
   const tex = useMemo(() => ({
@@ -190,8 +193,8 @@ const World: React.FC<{t: number; k: number}> = ({t, k}) => {
       <sprite key={i} position={[x + Math.sin(t * 0.03 + i) * 10, y, z]} scale={[s, s * 0.18, 1]}><spriteMaterial map={tex.haze} transparent opacity={0.25 * lit} depthWrite={false} fog={false} /></sprite>))}
 
     <Rooftop />
-    <Person model="m3" pose="lookUp" t={0.18 + 0.22 * ramp(k, 0.3, 0.9)} position={[0, 0, PERSON_Z]} rotation={[0, Math.PI, 0]} seed={2} />
-    <Thread t={t} k={k} glow={tex.glow} />
+    {!hide && <Person model="m3" pose="lookUp" t={0.18 + 0.22 * ramp(k, 0.3, 0.9)} position={[0, 0, PERSON_Z]} rotation={[0, Math.PI, 0]} seed={2} />}
+    {!hide && <Thread t={t} k={k} glow={tex.glow} />}
 
     {/* dust in the low sun near camera */}
     {motes.map((m, i) => { const y = (m.y + t * m.v) % 6; return (
@@ -209,9 +212,13 @@ export const S6Close: React.FC<{dur: number}> = ({dur}) => {
   const t = frame / fps; const k = Math.min(1, Math.max(0, frame / Math.max(1, dur - 1)));
   const c = ramp(k, 0, 1);
   // slow pull-back and rise: from a medium shot behind the person to a calm wide of the roof, the city and the sun
-  const pos = [lerp(0.7, 0.0, c), lerp(1.75, 6.2, c), lerp(PERSON_Z + 5.2, 19, c)];
-  const look = [lerp(0.15, 0.6, c), lerp(1.75, 2.2, c), lerp(PERSON_Z - 12, -90, c)];
-  const fov = lerp(40, 44, c);
+  const pos: number[] = [lerp(0.7, 0.0, c), lerp(1.75, 6.2, c), lerp(PERSON_Z + 5.2, 19, c)];
+  const look: number[] = [lerp(0.15, 0.6, c), lerp(1.75, 2.2, c), lerp(PERSON_Z - 12, -90, c)];
+  let fov = lerp(40, 44, c);
+  if (t >= HOLD[0] && t < HOLD[1]) { // city + sun wide, camera ahead of the (hidden) person
+    const h = (t - HOLD[0]) / (HOLD[1] - HOLD[0]);
+    pos[0] = lerp(-2, 1, h); pos[1] = 9; pos[2] = PERSON_Z - 8; look[0] = lerp(-10, 10, h); look[1] = 6; look[2] = -300; fov = 46;
+  }
   const fogC = useMemo(() => new THREE.Color(), []);
   fogC.setRGB(lerp(0.40, 0.70, c), lerp(0.24, 0.40, c), lerp(0.22, 0.30, c));
   return (
@@ -219,7 +226,7 @@ export const S6Close: React.FC<{dur: number}> = ({dur}) => {
       <ThreeCanvas width={1080} height={1920} gl={{antialias: true, preserveDrawingBuffer: true}} camera={{fov: 40, position: [0.7, 1.75, 2.2], near: 0.05, far: 3000}}>
         <Setup exposure={0.95} fogColor={fogC} fog={[60, 900]} />
         <CamRig pos={pos} look={look} fov={fov} />
-        <World t={t} k={k} />
+        <World t={t} k={k} hide={t >= HOLD[0] && t < HOLD[1]} />
       </ThreeCanvas>
       <AbsoluteFill style={{background: 'radial-gradient(ellipse 80% 65% at 50% 45%, rgba(0,0,0,0) 50%, rgba(10,6,12,0.5) 100%)'}} />
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(10,14,30,0.35) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,0) 85%, rgba(20,10,8,0.25) 100%)'}} />

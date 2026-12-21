@@ -5,18 +5,18 @@ import {S, T, TOTAL} from '../timeline';
 const fade = (t: number, a: number, b: number, fi = 0.6, fo = 0.6) =>
   Math.min(interpolate(t, [a, a + fi], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}), interpolate(t, [b - fo, b], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
 // chapter titles (upper third), opening title, dhikr Arabic, end card
-const CH: [number, string, string][] = [
+const CH: [number, string, string, number?][] = [
   [T.horn - 0.6, 'I', 'The Trumpet'],
   [S.s2[0] + 0.5, 'II', 'Resurrection & Gathering'],
-  [S.s3[0] + 0.4, 'III', 'The Records'],
-  [S.s4[0] + 0.4, 'IV', 'The Scale'],
+  [S.s3[0] + 0.4, 'III', 'The Records', 230],
+  [S.s4[0] + 0.4, 'IV', 'The Scale', 230],
   [S.s5[0] + 0.4, 'V', 'The Bridge'],
 ];
-const Chapter: React.FC<{t: number; at: number; n: string; name: string}> = ({t, at, n, name}) => {
+const Chapter: React.FC<{t: number; at: number; n: string; name: string; top?: number}> = ({t, at, n, name, top = 470}) => {
   const o = fade(t, at, at + 2.4, 0.5, 0.7);
   if (o <= 0) return null;
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, top: 470, textAlign: 'center', opacity: o}}>
+    <div style={{position: 'absolute', left: 0, right: 0, top, textAlign: 'center', opacity: o}}>
       <div style={{fontFamily: MONO, fontSize: 22, letterSpacing: 8, color: '#F5C76B'}}>{n}</div>
       <div style={{fontFamily: INTER, fontWeight: 300, fontSize: 54, letterSpacing: 10 + 4 * (1 - o), color: '#F7F4EC', textTransform: 'uppercase', marginTop: 10,
         textShadow: '0 2px 8px rgba(0,0,0,0.8), 0 0 30px rgba(0,0,0,0.7)'}}>{name}</div>
@@ -37,7 +37,7 @@ export const Titles: React.FC = () => {
           <div style={{fontFamily: MONO, fontSize: 19, letterSpacing: 4, color: 'rgba(247,244,236,0.6)', marginTop: 18}}>FIVE EVENTS · A SYMBOLIC ILLUSTRATION</div>
         </div>
       )}
-      {CH.map(([at, n, name]) => <Chapter key={n} t={t} at={at} n={n} name={name} />)}
+      {CH.map(([at, n, name, top]) => <Chapter key={n} t={t} at={at} n={n} name={name} top={top} />)}
       {dh1 > 0 && (
         <div style={{position: 'absolute', left: 0, right: 0, top: 480, textAlign: 'center', fontFamily: NASKH, color: '#F7F4EC', textShadow: '0 2px 8px rgba(0,0,0,0.85), 0 0 36px rgba(0,0,0,0.7)'}}>
           <div style={{fontSize: 78, opacity: dh1}}>سُبْحَانَ اللَّهِ الْعَظِيمِ</div>

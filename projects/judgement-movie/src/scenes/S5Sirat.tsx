@@ -7,6 +7,9 @@ import {AbsoluteFill, useCurrentFrame, useVideoConfig, Easing, interpolate} from
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import {Person, ModelKey} from '../humans/Humans';
+import {S as SW, XF} from '../timeline';
+// PROPHET_HOLD: global seconds where the subtitle mentions the Prophet (61.26-63.92) +/- ~0.6 s -> empty wide bridge, no figures
+const G0 = SW.s5[0] - XF / 2; export const HOLD: [number, number] = [60.6 - G0, 64.6 - G0];
 
 // ---------- small self-contained helpers ----------
 const rng = (seed: number) => () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
@@ -124,7 +127,7 @@ const World: React.FC<{t: number; k: number}> = ({t, k}) => {
     <directionalLight position={[2, 8, 10]} intensity={0.35} color="#9FB4E0" />{/* cool key from behind */}
     <directionalLight position={[0, -10, -5]} intensity={0.55} color="#FF9A50" />{/* bridge / chasm under-glow */}
 
-    <Figures t={t} k={k} streak={tex.streak} glow={tex.warm} />
+    {!(t >= HOLD[0] && t < HOLD[1]) && <Figures t={t} k={k} streak={tex.streak} glow={tex.warm} />}
   </>);
 };
 
@@ -133,9 +136,13 @@ export const S5Sirat: React.FC<{dur: number}> = ({dur}) => {
   const t = frame / fps; const k = Math.min(1, Math.max(0, frame / Math.max(1, dur - 1)));
   // slow crane: starts high behind the crossers, descends and tracks forward along the bridge
   const c = ramp(k, 0, 1);
-  const pos = [Math.sin(k * Math.PI) * 0.15, lerp(9.0, 4.4, c), lerp(13, 5, c)];
-  const look = [0, lerp(-2.6, -1.6, c), lerp(-12, -44, c)];
-  const fov = lerp(42, 36, c);
+  let pos = [Math.sin(k * Math.PI) * 0.15, lerp(9.0, 4.4, c), lerp(13, 5, c)];
+  let look = [0, lerp(-2.6, -1.6, c), lerp(-12, -44, c)];
+  let fov = lerp(42, 36, c);
+  if (t >= HOLD[0] && t < HOLD[1]) { // wide empty view over the chasm: bridge and light only
+    const h = (t - HOLD[0]) / (HOLD[1] - HOLD[0]);
+    pos = [lerp(9, 7, h), lerp(30, 27, h), lerp(-20, -34, h)]; look = [0, -10, lerp(-150, -170, h)]; fov = 50;
+  }
   return (
     <AbsoluteFill style={{background: '#06080D'}}>
       <ThreeCanvas width={1080} height={1920} gl={{antialias: true, preserveDrawingBuffer: true}} camera={{fov: 44, position: [0, 7, 9.5], near: 0.05, far: 3000}}>
@@ -198,23 +205,27 @@ const StandIn: React.FC<{c: Crosser; t: number; lean: number; stride: number; am
 
 export const Figures: React.FC<{t: number; k: number; streak: THREE.Texture; glow: THREE.Texture}> = ({t, streak, glow}) => {
   const cs = useCrossers();
+  const lz = cs.filter((c) => c.kind === 'light').map((c) => zOf(c, t)).filter((q) => q > BRIDGE_FAR + 30 && q < 18);
   return (<>{cs.map((c, i) => {
     const z = zOf(c, t);
     if (z < BRIDGE_FAR + 30 || z > 18) return null;
     const near = z > -110;
     if (c.kind === 'light') {
-      const L = 46; /* LIGHT_BOOST */ const fade = Math.max(0, Math.min(1, (z - BRIDGE_FAR - 30) / 60)); const fo = Math.min(1, fade * 1.6); const big = Math.max(1, (12 - z) / 25);
+      // LIGHTNING_V2: a flat streak of light running along the bridge surface; no round glows, no figure inside it
+      const L = 46; const fade = Math.max(0, Math.min(1, (z - BRIDGE_FAR - 30) / 60)); const fo = Math.min(1, fade * 1.6); const big = Math.max(1, (12 - z) / 25);
       return (<group key={i}>
-        <group position={[c.x, 0.9, z + L / 2]} rotation={[-Math.PI / 2, 0, 0]}>
-          <mesh><planeGeometry args={[1.7 * Math.sqrt(big), L]} /><meshBasicMaterial map={streak} color="#BCD6FF" transparent opacity={fo} depthWrite={false} fog={false} side={THREE.DoubleSide} blending={ADD} /></mesh>
-          <mesh rotation={[0, Math.PI / 2, 0]}><planeGeometry args={[2.8 * Math.sqrt(big), L]} /><meshBasicMaterial map={streak} color="#9EC5FF" transparent opacity={fo} depthWrite={false} fog={false} side={THREE.DoubleSide} blending={ADD} /></mesh>
+        <group position={[c.x, 0.12, z + L / 2]} rotation={[-Math.PI / 2, 0, 0]}>
+          <mesh><planeGeometry args={[1.4 * Math.sqrt(big), L]} /><meshBasicMaterial map={streak} color="#BCD6FF" transparent opacity={fo} depthWrite={false} fog={false} side={THREE.DoubleSide} blending={ADD} /></mesh>
         </group>
-        {[0, 1, 2, 3, 4, 5, 6, 7].map((j) => <sprite key={j} position={[c.x * 0.5, 0.5, z + j * 2.2]} scale={[3.6 * (1 - j * 0.08), 2.4, 1]}><spriteMaterial map={glow} color="#8FB8FF" transparent opacity={fo * (1 - j / 8)} depthWrite={false} fog={false} blending={ADD} /></sprite>)}
-        <mesh position={[c.x, 0.9, z + L * 0.35]}><boxGeometry args={[0.09, 0.09, L * 0.75]} /><meshBasicMaterial color="#E6F0FF" transparent opacity={fo} fog={false} /></mesh>
-        <sprite position={[c.x, 0.9, z]} scale={[2.0 * Math.sqrt(big), 2.0 * Math.sqrt(big), 1]}><spriteMaterial map={glow} color="#DDEBFF" transparent opacity={fo} depthWrite={false} fog={false} blending={ADD} /></sprite>
-        <sprite position={[0, 0.05, z + 3]} scale={[4.2, 1.5, 1]}><spriteMaterial map={glow} color="#CFE0FF" transparent opacity={0.9 * fo} depthWrite={false} fog={false} blending={ADD} /></sprite>
+        <group position={[c.x, 0.3, z + L / 2]} rotation={[-Math.PI / 2, 0, 0]}>
+          <mesh rotation={[0, Math.PI / 2, 0]}><planeGeometry args={[0.6, L]} /><meshBasicMaterial map={streak} color="#9EC5FF" transparent opacity={0.8 * fo} depthWrite={false} fog={false} side={THREE.DoubleSide} blending={ADD} /></mesh>
+        </group>
+        <mesh position={[c.x, 0.1, z + L * 0.35]}><boxGeometry args={[0.06, 0.04, L * 0.75]} /><meshBasicMaterial color="#E6F0FF" transparent opacity={fo} fog={false} /></mesh>
+        <mesh position={[0, 0.03, z + 6]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[2.2, 14]} /><meshBasicMaterial map={streak} color="#CFE0FF" transparent opacity={0.7 * fo} depthWrite={false} fog={false} blending={ADD} /></mesh>
       </group>);
     }
+    // hide any crosser while a lightning streak is passing over their spot
+    if (lz.some((q) => z > q - 6 && z < q + 52)) return null;
     const P = c.kind === 'walk' ? {lean: 0.04, stride: 3.6, amp: 0.025} : c.kind === 'run' ? {lean: 0.2, stride: 9, amp: 0.06} : c.kind === 'bird' ? {lean: 0.32, stride: 12, amp: 0.05} : {lean: 0.4, stride: 14, amp: 0.04};
     const trail = c.kind === 'wind' ? 7 : c.kind === 'bird' ? 3.5 : 0;
     return (<group key={i} position={[c.x, 0, z]}>
