@@ -1,838 +1,778 @@
 [
  {
   "start": 0.12,
-  "end": 1.171,
+  "end": 1.06,
   "words": [
    {
     "t": "Squats",
     "s": 0.12,
-    "e": 0.747,
+    "e": 0.74,
     "hl": true,
     "emoji": null
    },
    {
     "t": "or",
-    "s": 0.747,
-    "e": 0.951,
+    "s": 0.74,
+    "e": 0.88,
     "hl": false,
     "emoji": null
    },
    {
     "t": "leg",
-    "s": 0.951,
-    "e": 1.171,
+    "s": 0.88,
+    "e": 1.06,
     "hl": false,
     "emoji": null
    }
   ]
  },
  {
-  "start": 1.171,
-  "end": 2.205,
+  "start": 1.06,
+  "end": 2.12,
   "words": [
    {
     "t": "press:",
-    "s": 1.171,
-    "e": 1.459,
+    "s": 1.06,
+    "e": 1.34,
     "hl": true,
     "emoji": null
    },
    {
     "t": "which",
-    "s": 1.798,
-    "e": 1.917,
+    "s": 1.76,
+    "e": 1.84,
     "hl": false,
     "emoji": null
    },
    {
     "t": "builds",
-    "s": 1.917,
-    "e": 2.205,
+    "s": 1.84,
+    "e": 2.12,
     "hl": false,
     "emoji": null
    }
   ]
  },
  {
-  "start": 2.205,
-  "end": 2.934,
+  "start": 2.12,
+  "end": 2.72,
   "words": [
    {
     "t": "bigger",
-    "s": 2.205,
-    "e": 2.544,
+    "s": 2.12,
+    "e": 2.38,
     "hl": false,
     "emoji": null
    },
    {
     "t": "legs?",
-    "s": 2.544,
-    "e": 2.934,
+    "s": 2.38,
+    "e": 2.72,
     "hl": true,
     "emoji": null
    }
   ]
  },
  {
-  "start": 3.205,
-  "end": 3.951,
-  "words": [
-   {
-    "t": "Wait",
-    "s": 3.205,
-    "e": 3.442,
-    "hl": false,
-    "emoji": null
-   },
-   {
-    "t": "for",
-    "s": 3.442,
-    "e": 3.764,
-    "hl": false,
-    "emoji": null
-   },
-   {
-    "t": "the",
-    "s": 3.764,
-    "e": 3.951,
-    "hl": false,
-    "emoji": null
-   }
-  ]
- },
- {
-  "start": 3.951,
-  "end": 4.273,
-  "words": [
-   {
-    "t": "[???]",
-    "s": 3.951,
-    "e": 4.273,
-    "hl": true,
-    "emoji": null
-   }
-  ]
- },
- {
-  "start": 4.713,
-  "end": 5.612,
+  "start": 3.22,
+  "end": 4.16,
   "words": [
    {
     "t": "For",
-    "s": 4.713,
-    "e": 4.832,
+    "s": 3.22,
+    "e": 3.34,
     "hl": false,
     "emoji": null
    },
    {
     "t": "quads,",
-    "s": 4.832,
-    "e": 5.205,
+    "s": 3.34,
+    "e": 3.7,
     "hl": true,
     "emoji": null
    },
    {
     "t": "muscle",
-    "s": 5.493,
-    "e": 5.612,
+    "s": 4.02,
+    "e": 4.16,
     "hl": false,
     "emoji": null
    }
   ]
  },
  {
-  "start": 5.612,
-  "end": 6.561,
+  "start": 4.16,
+  "end": 5.22,
   "words": [
    {
     "t": "activity",
-    "s": 5.612,
-    "e": 5.984,
+    "s": 4.16,
+    "e": 4.56,
     "hl": false,
     "emoji": null
    },
    {
     "t": "is",
-    "s": 5.984,
-    "e": 6.222,
+    "s": 4.56,
+    "e": 4.82,
     "hl": false,
     "emoji": null
    },
    {
     "t": "nearly",
-    "s": 6.222,
-    "e": 6.561,
+    "s": 4.82,
+    "e": 5.22,
     "hl": false,
     "emoji": null
    }
   ]
  },
  {
-  "start": 6.561,
-  "end": 6.917,
+  "start": 5.22,
+  "end": 5.62,
   "words": [
    {
     "t": "tied.",
-    "s": 6.561,
-    "e": 6.917,
+    "s": 5.22,
+    "e": 5.62,
     "hl": true,
     "emoji": null
    }
   ]
  },
  {
-  "start": 7.171,
-  "end": 8.052,
+  "start": 6.08,
+  "end": 6.8,
   "words": [
    {
     "t": "But",
-    "s": 7.171,
-    "e": 7.34,
+    "s": 6.08,
+    "e": 6.26,
     "hl": false,
     "emoji": null
    },
    {
     "t": "squats",
-    "s": 7.34,
-    "e": 7.764,
+    "s": 6.26,
+    "e": 6.6,
     "hl": false,
     "emoji": null
    },
    {
-    "t": "fire",
-    "s": 7.764,
-    "e": 8.052,
+    "t": "hit",
+    "s": 6.6,
+    "e": 6.8,
     "hl": false,
     "emoji": null
    }
   ]
  },
  {
-  "start": 8.052,
-  "end": 9.018,
+  "start": 6.8,
+  "end": 7.74,
   "words": [
    {
     "t": "your",
-    "s": 8.052,
-    "e": 8.222,
+    "s": 6.8,
+    "e": 6.94,
     "hl": false,
     "emoji": null
    },
    {
     "t": "hamstrings",
-    "s": 8.222,
-    "e": 8.645,
+    "s": 6.94,
+    "e": 7.44,
     "hl": true,
     "emoji": null
    },
    {
     "t": "about",
-    "s": 8.832,
-    "e": 9.018,
+    "s": 7.44,
+    "e": 7.74,
     "hl": false,
     "emoji": null
    }
   ]
  },
  {
-  "start": 9.018,
-  "end": 9.798,
+  "start": 7.74,
+  "end": 8.52,
   "words": [
    {
     "t": "twice",
-    "s": 9.018,
-    "e": 9.323,
+    "s": 7.74,
+    "e": 8.04,
     "hl": true,
     "emoji": null
    },
    {
     "t": "as",
-    "s": 9.323,
-    "e": 9.493,
+    "s": 8.04,
+    "e": 8.22,
     "hl": false,
     "emoji": null
    },
    {
     "t": "hard,",
-    "s": 9.493,
-    "e": 9.798,
+    "s": 8.22,
+    "e": 8.52,
     "hl": false,
     "emoji": null
    }
   ]
  },
  {
-  "start": 9.951,
-  "end": 10.51,
+  "start": 8.92,
+  "end": 9.5,
   "words": [
    {
     "t": "and",
-    "s": 9.951,
-    "e": 10.154,
+    "s": 8.92,
+    "e": 9.12,
     "hl": false,
     "emoji": null
    },
    {
     "t": "your",
-    "s": 10.154,
-    "e": 10.273,
+    "s": 9.12,
+    "e": 9.28,
     "hl": false,
     "emoji": null
    },
    {
     "t": "whole",
-    "s": 10.273,
-    "e": 10.51,
+    "s": 9.28,
+    "e": 9.5,
     "hl": false,
     "emoji": null
    }
   ]
  },
  {
-  "start": 10.51,
-  "end": 11.289,
+  "start": 9.5,
+  "end": 10.36,
   "words": [
    {
     "t": "body",
-    "s": 10.51,
-    "e": 10.781,
+    "s": 9.5,
+    "e": 9.78,
     "hl": false,
     "emoji": null
    },
    {
-    "t": "must",
-    "s": 10.781,
-    "e": 10.951,
-    "hl": false,
-    "emoji": null
-   },
-   {
-    "t": "balance",
-    "s": 10.951,
-    "e": 11.289,
+    "t": "balances",
+    "s": 9.78,
+    "e": 10.16,
     "hl": true,
+    "emoji": null
+   },
+   {
+    "t": "the",
+    "s": 10.16,
+    "e": 10.36,
+    "hl": false,
     "emoji": null
    }
   ]
  },
  {
-  "start": 11.289,
-  "end": 11.696,
+  "start": 10.36,
+  "end": 10.58,
   "words": [
-   {
-    "t": "the",
-    "s": 11.289,
-    "e": 11.476,
-    "hl": false,
-    "emoji": null
-   },
    {
     "t": "bar.",
-    "s": 11.476,
-    "e": 11.696,
+    "s": 10.36,
+    "e": 10.58,
     "hl": true,
     "emoji": null
    }
   ]
  },
  {
-  "start": 12.035,
-  "end": 12.679,
+  "start": 11.08,
+  "end": 11.66,
   "words": [
    {
-    "t": "But",
-    "s": 12.035,
-    "e": 12.154,
-    "hl": false,
-    "emoji": null
-   },
-   {
-    "t": "here's",
-    "s": 12.154,
-    "e": 12.561,
+    "t": "Here's",
+    "s": 11.08,
+    "e": 11.28,
     "hl": false,
     "emoji": null
    },
    {
     "t": "the",
-    "s": 12.561,
-    "e": 12.679,
+    "s": 11.28,
+    "e": 11.4,
     "hl": false,
     "emoji": null
-   }
-  ]
- },
- {
-  "start": 12.679,
-  "end": 12.984,
-  "words": [
+   },
    {
-    "t": "twist.",
-    "s": 12.679,
-    "e": 12.984,
+    "t": "catch.",
+    "s": 11.4,
+    "e": 11.66,
     "hl": true,
     "emoji": null
    }
   ]
  },
  {
-  "start": 13.459,
-  "end": 14.154,
+  "start": 12.24,
+  "end": 12.98,
   "words": [
    {
     "t": "Knee",
-    "s": 13.459,
-    "e": 13.595,
+    "s": 12.24,
+    "e": 12.38,
     "hl": true,
     "emoji": null
    },
    {
     "t": "forces",
-    "s": 13.595,
-    "e": 13.9,
+    "s": 12.38,
+    "e": 12.74,
     "hl": false,
     "emoji": null
    },
    {
     "t": "run",
-    "s": 13.9,
-    "e": 14.154,
+    "s": 12.74,
+    "e": 12.98,
     "hl": false,
     "emoji": null
    }
   ]
  },
  {
-  "start": 14.154,
-  "end": 14.798,
+  "start": 12.98,
+  "end": 13.64,
   "words": [
    {
     "t": "higher",
-    "s": 14.154,
-    "e": 14.476,
+    "s": 12.98,
+    "e": 13.3,
     "hl": true,
     "emoji": null
    },
    {
     "t": "in",
-    "s": 14.476,
-    "e": 14.679,
+    "s": 13.3,
+    "e": 13.52,
     "hl": false,
     "emoji": null
    },
    {
     "t": "the",
-    "s": 14.679,
-    "e": 14.798,
+    "s": 13.52,
+    "e": 13.64,
     "hl": false,
     "emoji": null
    }
   ]
  },
  {
-  "start": 14.798,
-  "end": 15.035,
+  "start": 13.64,
+  "end": 13.88,
   "words": [
    {
     "t": "squat.",
-    "s": 14.798,
-    "e": 15.035,
+    "s": 13.64,
+    "e": 13.88,
     "hl": true,
     "emoji": null
    }
   ]
  },
  {
-  "start": 15.493,
-  "end": 16.171,
+  "start": 14.52,
+  "end": 15.22,
   "words": [
    {
     "t": "In",
-    "s": 15.493,
-    "e": 15.628,
+    "s": 14.52,
+    "e": 14.66,
     "hl": false,
     "emoji": null
    },
    {
     "t": "10",
-    "s": 15.628,
-    "e": 15.866,
+    "s": 14.66,
+    "e": 14.86,
     "hl": true,
     "emoji": null
    },
    {
     "t": "weeks,",
-    "s": 15.866,
-    "e": 16.171,
+    "s": 14.86,
+    "e": 15.22,
     "hl": true,
     "emoji": null
    }
   ]
  },
  {
-  "start": 16.476,
-  "end": 17.171,
+  "start": 15.72,
+  "end": 16.46,
   "words": [
    {
     "t": "squat",
-    "s": 16.476,
-    "e": 16.628,
+    "s": 15.72,
+    "e": 15.82,
     "hl": false,
     "emoji": null
    },
    {
     "t": "strength",
-    "s": 16.628,
-    "e": 16.917,
+    "s": 15.82,
+    "e": 16.14,
     "hl": false,
     "emoji": null
    },
    {
-    "t": "rose",
-    "s": 16.917,
-    "e": 17.171,
+    "t": "jumped",
+    "s": 16.14,
+    "e": 16.46,
     "hl": false,
     "emoji": null
    }
   ]
  },
  {
-  "start": 17.171,
-  "end": 18.052,
+  "start": 16.46,
+  "end": 17.36,
   "words": [
    {
-    "t": "+31.5%",
-    "s": 17.171,
-    "e": 18.052,
+    "t": "+31%",
+    "s": 16.46,
+    "e": 17.36,
     "hl": true,
     "emoji": null
    }
   ]
  },
  {
-  "start": 18.052,
-  "end": 18.662,
+  "start": 17.36,
+  "end": 18.0,
   "words": [
    {
     "t": "from",
-    "s": 18.052,
-    "e": 18.239,
+    "s": 17.36,
+    "e": 17.58,
     "hl": false,
     "emoji": null
    },
    {
-    "t": "squatting,",
-    "s": 18.239,
-    "e": 18.662,
+    "t": "squatting.",
+    "s": 17.58,
+    "e": 18.0,
     "hl": true,
     "emoji": null
    }
   ]
  },
  {
-  "start": 18.815,
-  "end": 19.459,
+  "start": 18.2,
+  "end": 18.78,
   "words": [
    {
-    "t": "only",
-    "s": 18.815,
-    "e": 19.086,
-    "hl": false,
-    "emoji": null
-   },
-   {
-    "t": "+7.9%",
-    "s": 19.086,
-    "e": 19.459,
-    "hl": true,
-    "emoji": null
-   }
-  ]
- },
- {
-  "start": 19.459,
-  "end": 19.967,
-  "words": [
-   {
-    "t": "from",
-    "s": 19.459,
-    "e": 19.544,
+    "t": "From",
+    "s": 18.2,
+    "e": 18.38,
     "hl": false,
     "emoji": null
    },
    {
     "t": "leg",
-    "s": 19.544,
-    "e": 19.73,
+    "s": 18.38,
+    "e": 18.56,
     "hl": false,
     "emoji": null
    },
    {
-    "t": "press,",
-    "s": 19.73,
-    "e": 19.967,
+    "t": "press?",
+    "s": 18.56,
+    "e": 18.78,
     "hl": false,
     "emoji": null
    }
   ]
  },
  {
-  "start": 20.205,
-  "end": 20.984,
+  "start": 19.32,
+  "end": 19.7,
+  "words": [
+   {
+    "t": "Only",
+    "s": 19.32,
+    "e": 19.42,
+    "hl": true,
+    "emoji": null
+   },
+   {
+    "t": "+8%.",
+    "s": 19.42,
+    "e": 19.7,
+    "hl": true,
+    "emoji": null
+   }
+  ]
+ },
+ {
+  "start": 20.12,
+  "end": 20.84,
   "words": [
    {
     "t": "Yet",
-    "s": 20.205,
-    "e": 20.357,
+    "s": 20.12,
+    "e": 20.32,
     "hl": false,
     "emoji": null
    },
    {
     "t": "muscle",
-    "s": 20.357,
-    "e": 20.679,
+    "s": 20.32,
+    "e": 20.62,
     "hl": false,
     "emoji": null
    },
    {
-    "t": "growth?",
-    "s": 20.679,
-    "e": 20.984,
+    "t": "growth",
+    "s": 20.62,
+    "e": 20.84,
     "hl": true,
     "emoji": null
    }
   ]
  },
  {
-  "start": 21.273,
-  "end": 21.917,
+  "start": 20.84,
+  "end": 21.84,
   "words": [
    {
-    "t": "Basically",
-    "s": 21.273,
-    "e": 21.595,
+    "t": "stayed",
+    "s": 20.84,
+    "e": 21.1,
+    "hl": false,
+    "emoji": null
+   },
+   {
+    "t": "basically",
+    "s": 21.1,
+    "e": 21.54,
     "hl": false,
     "emoji": null
    },
    {
     "t": "tied.",
-    "s": 21.595,
-    "e": 21.917,
+    "s": 21.54,
+    "e": 21.84,
     "hl": true,
     "emoji": null
    }
   ]
  },
  {
-  "start": 22.306,
-  "end": 23.103,
+  "start": 22.42,
+  "end": 23.32,
   "words": [
    {
-    "t": "So:",
-    "s": 22.306,
-    "e": 22.51,
+    "t": "So,",
+    "s": 22.42,
+    "e": 22.6,
     "hl": false,
     "emoji": null
    },
    {
     "t": "strength",
-    "s": 22.866,
-    "e": 22.917,
+    "s": 23.04,
+    "e": 23.14,
     "hl": false,
     "emoji": null
    },
    {
     "t": "and",
-    "s": 22.917,
-    "e": 23.103,
+    "s": 23.14,
+    "e": 23.32,
     "hl": false,
     "emoji": null
    }
   ]
  },
  {
-  "start": 23.103,
-  "end": 23.798,
+  "start": 23.32,
+  "end": 24.32,
   "words": [
    {
-    "t": "skill,",
-    "s": 23.103,
-    "e": 23.34,
+    "t": "skill?",
+    "s": 23.32,
+    "e": 23.56,
     "hl": true,
     "emoji": null
    },
    {
-    "t": "squat.",
-    "s": 23.696,
-    "e": 23.798,
-    "hl": false,
+    "t": "Squat.",
+    "s": 24.22,
+    "e": 24.32,
+    "hl": true,
     "emoji": null
    }
   ]
  },
  {
-  "start": 23.798,
-  "end": 24.967,
+  "start": 24.9,
+  "end": 25.66,
   "words": [
    {
     "t": "Quad",
-    "s": 23.798,
-    "e": 24.459,
+    "s": 24.9,
+    "e": 24.94,
     "hl": false,
     "emoji": null
    },
    {
-    "t": "volume",
-    "s": 24.459,
-    "e": 24.798,
+    "t": "volume,",
+    "s": 24.94,
+    "e": 25.32,
     "hl": true,
     "emoji": null
    },
-   {
-    "t": "with",
-    "s": 24.798,
-    "e": 24.967,
-    "hl": false,
-    "emoji": null
-   }
-  ]
- },
- {
-  "start": 24.967,
-  "end": 25.595,
-  "words": [
    {
     "t": "less",
-    "s": 24.967,
-    "e": 25.171,
+    "s": 25.6,
+    "e": 25.66,
     "hl": false,
     "emoji": null
-   },
+   }
+  ]
+ },
+ {
+  "start": 25.66,
+  "end": 26.06,
+  "words": [
    {
     "t": "knee",
-    "s": 25.171,
-    "e": 25.391,
+    "s": 25.66,
+    "e": 25.86,
     "hl": false,
     "emoji": null
    },
    {
-    "t": "load,",
-    "s": 25.391,
-    "e": 25.595,
+    "t": "load?",
+    "s": 25.86,
+    "e": 26.06,
     "hl": true,
     "emoji": null
    }
   ]
  },
  {
-  "start": 25.866,
-  "end": 26.171,
+  "start": 26.56,
+  "end": 26.9,
   "words": [
    {
-    "t": "leg",
-    "s": 25.866,
-    "e": 25.917,
+    "t": "Leg",
+    "s": 26.56,
+    "e": 26.64,
     "hl": true,
     "emoji": null
    },
    {
     "t": "press.",
-    "s": 25.917,
-    "e": 26.171,
+    "s": 26.64,
+    "e": 26.9,
     "hl": true,
     "emoji": null
    }
   ]
  },
  {
-  "start": 26.612,
-  "end": 26.967,
+  "start": 27.52,
+  "end": 28.0,
   "words": [
    {
     "t": "Send",
-    "s": 26.612,
-    "e": 26.662,
+    "s": 27.52,
+    "e": 27.7,
     "hl": false,
     "emoji": null
    },
    {
     "t": "this",
-    "s": 26.662,
-    "e": 26.832,
+    "s": 27.7,
+    "e": 27.86,
     "hl": false,
     "emoji": null
    },
    {
     "t": "to",
-    "s": 26.832,
-    "e": 26.967,
+    "s": 27.86,
+    "e": 28.0,
     "hl": false,
     "emoji": null
    }
   ]
  },
  {
-  "start": 26.967,
-  "end": 27.578,
+  "start": 28.0,
+  "end": 28.7,
   "words": [
    {
     "t": "your",
-    "s": 26.967,
-    "e": 27.069,
+    "s": 28.0,
+    "e": 28.1,
     "hl": false,
     "emoji": null
    },
    {
     "t": "leg-day",
-    "s": 27.069,
-    "e": 27.205,
+    "s": 28.1,
+    "e": 28.28,
     "hl": true,
     "emoji": null
    },
    {
     "t": "partner.",
-    "s": 27.205,
-    "e": 27.578,
+    "s": 28.28,
+    "e": 28.7,
     "hl": false,
     "emoji": null
    }
   ]
  },
  {
-  "start": 27.959,
-  "end": 28.806,
+  "start": 28.7,
+  "end": 29.64,
   "words": [
    {
     "t": "Squats",
-    "s": 27.959,
-    "e": 28.442,
+    "s": 28.7,
+    "e": 29.4,
     "hl": true,
     "emoji": null
    },
    {
     "t": "or",
-    "s": 28.442,
-    "e": 28.612,
+    "s": 29.4,
+    "e": 29.5,
     "hl": false,
     "emoji": null
    },
    {
     "t": "leg",
-    "s": 28.612,
-    "e": 28.806,
+    "s": 29.5,
+    "e": 29.64,
     "hl": false,
     "emoji": null
    }
   ]
  },
  {
-  "start": 28.806,
-  "end": 29.289,
+  "start": 29.64,
+  "end": 29.86,
   "words": [
    {
     "t": "press?",
-    "s": 28.806,
-    "e": 29.289,
+    "s": 29.64,
+    "e": 29.86,
     "hl": true,
     "emoji": null
    }

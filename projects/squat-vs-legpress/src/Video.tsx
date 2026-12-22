@@ -241,7 +241,7 @@ const Hook: React.FC<{t: number; loop?: boolean}> = ({t, loop}) => {
 };
 
 const AnchorScene: React.FC<{t: number}> = ({t}) => {
-  const inK = ss(4.65, 5.15, t);
+  const inK = ss(3.1, 3.6, t);
   const cardK = pop(t, T.quads - 0.25);
   const hamBar = ss(T.twice - 0.15, T.twice + 0.85, t);
   const wob = ss(T.balance - 0.3, T.balance + 0.3, t);
@@ -252,7 +252,7 @@ const AnchorScene: React.FC<{t: number}> = ({t}) => {
       </div>
       <Leader x={548} y={760} tx={852} ty={640} text="QUADRICEPS" sub="front thigh" color={C.cyan} k={ss(T.quads - 0.2, T.quads + 0.4, t)} />
       <Leader x={392} y={842} tx={196} ty={1080} text="HAMSTRINGS" sub="back thigh" color={C.amber} k={ss(T.ham - 0.3, T.ham + 0.3, t)} />
-      <Leader x={330} y={660} tx={196} ty={560} text="GLUTE" sub="hip" color={C.orange} k={ss(5.0, 5.6, t)} />
+      <Leader x={330} y={660} tx={196} ty={560} text="GLUTE" sub="hip" color={C.orange} k={ss(3.6, 4.2, t)} />
       {/* balance mini-squat */}
       <div style={{position: 'absolute', right: 36, top: 780, width: 300, opacity: wob, transform: `scale(${0.72 + 0.28 * wob})`}}>
         <div style={{transform: 'scale(0.52)', transformOrigin: 'top left', width: 540, height: 760}}>
@@ -274,21 +274,21 @@ const AnchorScene: React.FC<{t: number}> = ({t}) => {
 };
 
 const DiveScene: React.FC<{t: number}> = ({t}) => {
-  const dur = Math.round((18.9 - 12.0) * 60);
-  const cardK = pop(t, 15.35);
-  const barK = ss(16.9, 18.0, t);
+  const dur = Math.round((19.75 - 10.7) * 60);
+  const cardK = pop(t, 14.7);
+  const barK = ss(16.3, 17.3, t);
   return (
     <AbsoluteFill>
-      <Sequence from={Math.round(12.0 * 60)} durationInFrames={dur}>
+      <Sequence from={Math.round(10.7 * 60)} durationInFrames={dur}>
         <Dive dur={dur} />
       </Sequence>
-      <Leader x={560} y={820} tx={820} ty={620} text="QUADRICEPS" sub="fibers firing" color={C.cyan} k={ss(12.7, 13.3, t)} />
+      <Leader x={560} y={820} tx={820} ty={620} text="QUADRICEPS" sub="fibers firing" color={C.cyan} k={ss(11.4, 12.0, t)} />
       <Leader x={520} y={1010} tx={250} ty={1180} text="KNEE JOINT" sub="load runs higher" color={C.red} k={ss(T.knee, T.higher + 0.3, t)} />
       <Glass x={110} y={1410} w={860} h={342} o={clamp(cardK * 1.5)} style={{transform: `translateY(${(1 - cardK) * 60}px)`}}>
         <div style={{padding: '34px 44px'}}>
           <Kicker text="10 weeks · squat strength" color={C.amber} />
           <BarRow label="Squat training" val={31.5} max={36} color={C.blue} k={barK} suffix="%" />
-          <BarRow label="Leg-press only" val={7.9} max={36} color={C.amber} k={ss(18.7, 19.5, t)} suffix="%" />
+          <BarRow label="Leg-press only" val={7.9} max={36} color={C.amber} k={ss(18.9, 19.6, t)} suffix="%" />
           <Source text="Rossi et al. 2018 · strength is specific" />
         </div>
       </Glass>
@@ -297,7 +297,7 @@ const DiveScene: React.FC<{t: number}> = ({t}) => {
 };
 
 const GrowthScene: React.FC<{t: number}> = ({t}) => {
-  const inK = ss(18.9, 19.35, t);
+  const inK = ss(19.8, 20.25, t);
   const cardK = pop(t, T.growth - 0.3);
   const barK = ss(T.tied2 - 0.2, T.tied2 + 0.9, t);
   return (
@@ -322,7 +322,7 @@ const GrowthScene: React.FC<{t: number}> = ({t}) => {
 };
 
 const VerdictScene: React.FC<{t: number}> = ({t}) => {
-  const k1 = pop(t, 22.45), k2 = pop(t, 23.65);
+  const k1 = pop(t, 22.5), k2 = pop(t, 24.7);
   return (
     <AbsoluteFill>
       <div style={{position: 'absolute', left: -30, top: 455, transform: 'scale(0.94)', transformOrigin: 'top left', opacity: clamp(k1 * 1.5)}}><SquatFigure t={t} /></div>
@@ -354,34 +354,34 @@ const VerdictScene: React.FC<{t: number}> = ({t}) => {
 
 export const Video: React.FC = () => {
   const f = useCurrentFrame(); const t = f / 60;
-  const whip = Math.exp(-Math.pow((t - 12.02) / 0.11, 2));
-  const sweep = ss(22.05, 22.55, t) * (1 - ss(22.55, 23.0, t));
-  const flash = Math.exp(-Math.pow((t - 18.92) / 0.09, 2)) * 0.55;
-  const fig = t < 4.65 ? 'FIG.01 · THE MATCHUP' : t < 12 ? 'FIG.02 · MUSCLES' : t < 18.9 ? 'FIG.03 · INSIDE THE KNEE' : t < 22.25 ? 'FIG.04 · GROWTH' : t < 26.55 ? 'FIG.05 · VERDICT' : 'FIG.01 · THE MATCHUP';
+  const whip = Math.exp(-Math.pow((t - 10.75) / 0.11, 2));
+  const sweep = ss(22.25, 22.75, t) * (1 - ss(22.75, 23.2, t));
+  const flash = Math.exp(-Math.pow((t - 19.82) / 0.09, 2)) * 0.55;
+  const fig = t < 3.1 ? 'FIG.01 · THE MATCHUP' : t < 10.7 ? 'FIG.02 · MUSCLES' : t < 19.8 ? 'FIG.03 · INSIDE THE KNEE' : t < 22.3 ? 'FIG.04 · GROWTH' : t < 27.45 ? 'FIG.05 · VERDICT' : 'FIG.01 · THE MATCHUP';
   return (
     <AbsoluteFill style={{background: C.bg, overflow: 'hidden'}}>
-      <Bg warm={t > 22.25 ? 1 : 0} />
-      <div style={{position: 'absolute', inset: 0, opacity: win(t, -1, 4.85, 0.01, 0.4),
-        transform: `translateX(${-90 * ss(4.45, 4.9, t)}px)`}}>
+      <Bg warm={t > 22.3 ? 1 : 0} />
+      <div style={{position: 'absolute', inset: 0, opacity: win(t, -1, 3.35, 0.01, 0.4),
+        transform: `translateX(${-90 * ss(2.95, 3.4, t)}px)`}}>
         <Hook t={t} />
       </div>
-      <div style={{position: 'absolute', inset: 0, opacity: win(t, 4.55, 12.15, 0.4, 0.3),
+      <div style={{position: 'absolute', inset: 0, opacity: win(t, 3.05, 10.9, 0.4, 0.3),
         filter: whip > 0.03 ? `blur(${whip * 14}px)` : undefined,
         transform: `translateX(${-160 * whip}px) scaleX(${1 + whip * 0.12})`}}>
         <AnchorScene t={t} />
       </div>
-      <div style={{position: 'absolute', inset: 0, opacity: win(t, 11.95, 19.05, 0.3, 0.3),
+      <div style={{position: 'absolute', inset: 0, opacity: win(t, 10.65, 19.9, 0.3, 0.3),
         filter: whip > 0.03 ? `blur(${whip * 10}px)` : undefined,
-        transform: `translateX(${140 * whip}px) scale(${1.06 - 0.06 * ss(12.0, 12.5, t)})`}}>
+        transform: `translateX(${140 * whip}px) scale(${1.06 - 0.06 * ss(10.7, 11.2, t)})`}}>
         <DiveScene t={t} />
       </div>
-      <div style={{position: 'absolute', inset: 0, opacity: win(t, 18.85, 22.45, 0.35, 0.4)}}>
+      <div style={{position: 'absolute', inset: 0, opacity: win(t, 19.75, 22.45, 0.35, 0.4)}}>
         <GrowthScene t={t} />
       </div>
-      <div style={{position: 'absolute', inset: 0, opacity: win(t, 22.2, 26.75, 0.4, 0.4)}}>
+      <div style={{position: 'absolute', inset: 0, opacity: win(t, 22.2, 27.65, 0.4, 0.4)}}>
         <VerdictScene t={t} />
       </div>
-      <div style={{position: 'absolute', inset: 0, opacity: win(t, 26.5, 30.2, 0.45, 0.01)}}>
+      <div style={{position: 'absolute', inset: 0, opacity: win(t, 27.4, 30.2, 0.45, 0.01)}}>
         <Hook t={t} loop />
         <div style={{position: 'absolute', left: 540, top: 1540, transform: `translate(-50%,0) scale(${pop(t, T.send)})`, opacity: clamp(pop(t, T.send) * 1.5),
           background: 'rgba(10,15,26,0.92)', border: `2px solid ${C.blue}`, borderRadius: 24, padding: '22px 40px',
