@@ -15,7 +15,9 @@ import {Captions} from './c/Captions';
 const LIST: [SK, React.FC<{dur: number}>][] = [['s1', S1Hook], ['s2', S2Scale], ['s3', S3Canyon], ['s4', S4Focus], ['s5', S5TowIn], ['s6', S6Cliff]];
 // motivated transitions at each boundary (PLAN): whip pan blur, fly-through into the water, light sweep, match cut on the peak, golden light sweep
 type TK = 'whip' | 'dive' | 'sweep' | 'match' | 'gold';
-const TR: {type: TK; h: number}[] = [{type: 'whip', h: 0.24}, {type: 'dive', h: 0.35}, {type: 'sweep', h: 0.4}, {type: 'match', h: 0.1}, {type: 'gold', h: 0.5}];
+const TR: {type: TK; h: number}[] = [{type: 'whip', h: 0.02}, {type: 'dive', h: 0.2}, {type: 'sweep', h: 0.4}, {type: 'match', h: 0.1}, {type: 'gold', h: 0.5}];
+// lead-in skip per scene (fraction of the scene's own dur that is cut from its start)
+const SKIP: Partial<Record<SK, number>> = {s3: 0.165};
 const B = (i: number) => S[LIST[i][0]][1]; // boundary after scene i
 const io = Easing.bezier(0.65, 0, 0.35, 1);
 const k01 = (t: number, a: number, b: number, e = io) => interpolate(t, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: e});
@@ -24,14 +26,15 @@ const sceneStyle = (i: number, t: number): {style: React.CSSProperties; blur: nu
   let style: React.CSSProperties = {}; let blur = 0; const tr: string[] = [];
   if (i > 0) { // incoming
     const {type, h} = TR[i - 1]; const b = B(i - 1); const k = k01(t, b - h, b + h);
-    if (type === 'whip') { tr.push(`translateX(${(1 - k) * 1080}px)`); blur = Math.sin(Math.PI * k) * 60; }
+    if (type === 'whip') { // S1 whips right with its own blur; S2 opens mid-whip: blurred, sliding in and settling
+      const kk = k01(t, b, b + 0.4, Easing.out(Easing.cubic)); style.opacity = t >= b ? 1 : 0; tr.push(`translateX(${(1 - kk) * 260}px) scale(${1 + 0.06 * (1 - kk)})`); blur = (1 - kk) * 80; }
     if (type === 'dive') { style.opacity = k01(t, b - h, b + h * 0.6); tr.push(`scale(${1.12 - 0.12 * k})`); }
     if (type === 'sweep' || type === 'gold') style.opacity = k;
     if (type === 'match') { style.opacity = t >= b ? 1 : 0; tr.push(`scale(${1.05 - 0.05 * k01(t, b, b + 0.5, Easing.out(Easing.cubic))})`); }
   }
   if (i < LIST.length - 1) { // outgoing
     const {type, h} = TR[i]; const b = B(i); const k = k01(t, b - h, b + h);
-    if (type === 'whip') { tr.push(`translateX(${-k * 1080}px)`); blur = Math.max(blur, Math.sin(Math.PI * k) * 60); }
+    
     if (type === 'dive') tr.push(`scale(${1 + 0.25 * k})`);
   }
   if (tr.length) style.transform = tr.join(' ');
@@ -55,7 +58,7 @@ const TransFX: React.FC = () => {
       {TR.map(({type, h}, i) => {
         const b = B(i);
         if (t < b - h - 0.1 || t > b + h + 0.6) return null;
-        if (type === 'dive') { // breaking the surface: bright aqua wash + bubbles rising
+        if (type === 'dive' && false) { // breaking the surface (disabled: S3 has its own entry wash): bright aqua wash + bubbles rising
           const o = Math.sin(Math.PI * k01(t, b - h, b + h + 0.3, Easing.linear)) * 0.85;
           return (
             <AbsoluteFill key={i} style={{opacity: o, background: 'radial-gradient(ellipse 80% 55% at 50% 40%, rgba(190,240,255,0.95), rgba(40,140,190,0.55) 55%, rgba(5,30,50,0.2) 100%)'}}>
@@ -88,7 +91,8 @@ export const Video: React.FC = () => (
       const from = Math.round(a * 60), dur = Math.round(b * 60) - from;
       return (
         <Sequence key={k} from={from} durationInFrames={dur} layout="none">
-          <Wrap i={i} from={from}><Comp dur={dur} /></Wrap>
+          <Wrap i={i} from={from}>{SKIP[k] ? (() => { const D = Math.round(dur / (1 - SKIP[k]!)); const X = D - dur;
+            return <Sequence from={-X} durationInFrames={D} layout="none"><Comp dur={D} /></Sequence>; })() : <Comp dur={dur} />}</Wrap>
         </Sequence>
       );
     })}
