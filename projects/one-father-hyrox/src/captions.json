@@ -1,0 +1,1348 @@
+[
+{
+"start": 0.0,
+"end": 1.04,
+"words": [
+{
+"t": "Every",
+"s": 0.0,
+"e": 0.46,
+"hl": false,
+"emoji": null
+},
+{
+"t": "man",
+"s": 0.46,
+"e": 0.66,
+"hl": false,
+"emoji": null
+},
+{
+"t": "alive",
+"s": 0.66,
+"e": 1.04,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 1.04,
+"end": 2.16,
+"words": [
+{
+"t": "carries",
+"s": 1.04,
+"e": 1.36,
+"hl": false,
+"emoji": null
+},
+{
+"t": "a",
+"s": 1.36,
+"e": 1.56,
+"hl": false,
+"emoji": null
+},
+{
+"t": "Y",
+"s": 1.56,
+"e": 1.78,
+"hl": false,
+"emoji": null
+},
+{
+"t": "chromosome",
+"s": 1.78,
+"e": 2.16,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 2.16,
+"end": 3.54,
+"words": [
+{
+"t": "from",
+"s": 2.16,
+"e": 2.48,
+"hl": false,
+"emoji": null
+},
+{
+"t": "one",
+"s": 2.48,
+"e": 2.78,
+"hl": false,
+"emoji": null
+},
+{
+"t": "father",
+"s": 2.78,
+"e": 3.1,
+"hl": false,
+"emoji": null
+},
+{
+"t": "Not",
+"s": 3.4,
+"e": 3.54,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 3.54,
+"end": 4.66,
+"words": [
+{
+"t": "a",
+"s": 3.54,
+"e": 3.68,
+"hl": false,
+"emoji": null
+},
+{
+"t": "metaphor",
+"s": 3.68,
+"e": 4.0,
+"hl": false,
+"emoji": null
+},
+{
+"t": "A",
+"s": 4.3,
+"e": 4.42,
+"hl": false,
+"emoji": null
+},
+{
+"t": "real",
+"s": 4.42,
+"e": 4.66,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 4.66,
+"end": 6.28,
+"words": [
+{
+"t": "man",
+"s": 4.66,
+"e": 4.98,
+"hl": false,
+"emoji": null
+},
+{
+"t": "in",
+"s": 5.22,
+"e": 5.38,
+"hl": false,
+"emoji": null
+},
+{
+"t": "Africa",
+"s": 5.38,
+"e": 5.8,
+"hl": false,
+"emoji": null
+},
+{
+"t": "roughly",
+"s": 6.06,
+"e": 6.28,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 6.28,
+"end": 7.16,
+"words": [
+{
+"t": "two",
+"s": 6.28,
+"e": 6.52,
+"hl": false,
+"emoji": null
+},
+{
+"t": "to",
+"s": 6.52,
+"e": 6.7,
+"hl": false,
+"emoji": null
+},
+{
+"t": "three",
+"s": 6.7,
+"e": 6.92,
+"hl": false,
+"emoji": null
+},
+{
+"t": "hundred",
+"s": 6.92,
+"e": 7.16,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 7.16,
+"end": 8.88,
+"words": [
+{
+"t": "thousand",
+"s": 7.16,
+"e": 7.46,
+"hl": false,
+"emoji": null
+},
+{
+"t": "years",
+"s": 7.46,
+"e": 7.74,
+"hl": false,
+"emoji": null
+},
+{
+"t": "ago",
+"s": 7.74,
+"e": 8.08,
+"hl": false,
+"emoji": null
+},
+{
+"t": "Follow",
+"s": 8.88,
+"e": 8.88,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 8.88,
+"end": 10.26,
+"words": [
+{
+"t": "father",
+"s": 8.88,
+"e": 9.18,
+"hl": true,
+"emoji": null
+},
+{
+"t": "to",
+"s": 9.18,
+"e": 9.5,
+"hl": false,
+"emoji": null
+},
+{
+"t": "son",
+"s": 9.5,
+"e": 9.82,
+"hl": false,
+"emoji": null
+},
+{
+"t": "father",
+"s": 10.16,
+"e": 10.26,
+"hl": true,
+"emoji": null
+}
+]
+},
+{
+"start": 10.26,
+"end": 12.02,
+"words": [
+{
+"t": "to",
+"s": 10.26,
+"e": 10.5,
+"hl": false,
+"emoji": null
+},
+{
+"t": "son",
+"s": 10.5,
+"e": 10.82,
+"hl": false,
+"emoji": null
+},
+{
+"t": "backwards",
+"s": 11.08,
+"e": 11.38,
+"hl": false,
+"emoji": null
+},
+{
+"t": "Branches",
+"s": 11.8,
+"e": 12.02,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 12.02,
+"end": 13.76,
+"words": [
+{
+"t": "merge",
+"s": 12.02,
+"e": 12.38,
+"hl": false,
+"emoji": null
+},
+{
+"t": "Lines",
+"s": 12.76,
+"e": 12.86,
+"hl": false,
+"emoji": null
+},
+{
+"t": "end",
+"s": 12.86,
+"e": 13.28,
+"hl": false,
+"emoji": null
+},
+{
+"t": "Until",
+"s": 13.52,
+"e": 13.76,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 13.76,
+"end": 15.18,
+"words": [
+{
+"t": "every",
+"s": 13.76,
+"e": 14.14,
+"hl": false,
+"emoji": null
+},
+{
+"t": "surviving",
+"s": 14.14,
+"e": 14.6,
+"hl": false,
+"emoji": null
+},
+{
+"t": "line",
+"s": 14.6,
+"e": 14.94,
+"hl": false,
+"emoji": null
+},
+{
+"t": "meets",
+"s": 14.94,
+"e": 15.18,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 15.18,
+"end": 17.46,
+"words": [
+{
+"t": "in",
+"s": 15.18,
+"e": 15.34,
+"hl": false,
+"emoji": null
+},
+{
+"t": "him",
+"s": 15.34,
+"e": 15.58,
+"hl": false,
+"emoji": null
+},
+{
+"t": "Y-chromosomal",
+"s": 15.94,
+"e": 16.43,
+"hl": false,
+"emoji": null
+},
+{
+"t": "Adam",
+"s": 16.43,
+"e": 16.92,
+"hl": true,
+"emoji": null
+}
+]
+},
+{
+"start": 17.46,
+"end": 18.68,
+"words": [
+{
+"t": "Tiny",
+"s": 17.46,
+"e": 17.8,
+"hl": false,
+"emoji": null
+},
+{
+"t": "mutations",
+"s": 17.8,
+"e": 18.34,
+"hl": true,
+"emoji": null
+},
+{
+"t": "in",
+"s": 18.34,
+"e": 18.54,
+"hl": false,
+"emoji": null
+},
+{
+"t": "each",
+"s": 18.54,
+"e": 18.68,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 18.68,
+"end": 20.2,
+"words": [
+{
+"t": "copy",
+"s": 18.68,
+"e": 19.04,
+"hl": false,
+"emoji": null
+},
+{
+"t": "let",
+"s": 19.04,
+"e": 19.38,
+"hl": false,
+"emoji": null
+},
+{
+"t": "scientists",
+"s": 19.38,
+"e": 19.84,
+"hl": false,
+"emoji": null
+},
+{
+"t": "rebuild",
+"s": 19.84,
+"e": 20.2,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 20.2,
+"end": 21.8,
+"words": [
+{
+"t": "that",
+"s": 20.2,
+"e": 20.44,
+"hl": false,
+"emoji": null
+},
+{
+"t": "tree",
+"s": 20.44,
+"e": 20.68,
+"hl": true,
+"emoji": null
+},
+{
+"t": "Follow",
+"s": 21.22,
+"e": 21.52,
+"hl": false,
+"emoji": null
+},
+{
+"t": "mother",
+"s": 21.52,
+"e": 21.8,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 21.8,
+"end": 23.18,
+"words": [
+{
+"t": "to",
+"s": 21.8,
+"e": 22.0,
+"hl": false,
+"emoji": null
+},
+{
+"t": "child",
+"s": 22.0,
+"e": 22.36,
+"hl": false,
+"emoji": null
+},
+{
+"t": "instead",
+"s": 22.36,
+"e": 22.74,
+"hl": false,
+"emoji": null
+},
+{
+"t": "and",
+"s": 23.06,
+"e": 23.18,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 23.18,
+"end": 24.72,
+"words": [
+{
+"t": "you",
+"s": 23.18,
+"e": 23.3,
+"hl": false,
+"emoji": null
+},
+{
+"t": "meet",
+"s": 23.3,
+"e": 23.48,
+"hl": false,
+"emoji": null
+},
+{
+"t": "Mitochondrial",
+"s": 23.48,
+"e": 24.24,
+"hl": false,
+"emoji": null
+},
+{
+"t": "Eve",
+"s": 24.24,
+"e": 24.48,
+"hl": true,
+"emoji": null
+}
+]
+},
+{
+"start": 24.72,
+"end": 25.56,
+"words": [
+{
+"t": "about",
+"s": 24.72,
+"e": 24.96,
+"hl": false,
+"emoji": null
+},
+{
+"t": "one",
+"s": 24.96,
+"e": 25.16,
+"hl": false,
+"emoji": null
+},
+{
+"t": "hundred",
+"s": 25.16,
+"e": 25.36,
+"hl": false,
+"emoji": null
+},
+{
+"t": "fifty",
+"s": 25.36,
+"e": 25.56,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 25.56,
+"end": 26.62,
+"words": [
+{
+"t": "to",
+"s": 25.56,
+"e": 25.9,
+"hl": false,
+"emoji": null
+},
+{
+"t": "two",
+"s": 25.9,
+"e": 26.08,
+"hl": false,
+"emoji": null
+},
+{
+"t": "hundred",
+"s": 26.08,
+"e": 26.26,
+"hl": false,
+"emoji": null
+},
+{
+"t": "thousand",
+"s": 26.26,
+"e": 26.62,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 26.62,
+"end": 27.74,
+"words": [
+{
+"t": "years",
+"s": 26.62,
+"e": 26.84,
+"hl": false,
+"emoji": null
+},
+{
+"t": "ago",
+"s": 26.84,
+"e": 27.12,
+"hl": false,
+"emoji": null
+},
+{
+"t": "They",
+"s": 27.12,
+"e": 27.64,
+"hl": false,
+"emoji": null
+},
+{
+"t": "were",
+"s": 27.64,
+"e": 27.74,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 27.74,
+"end": 28.6,
+"words": [
+{
+"t": "not",
+"s": 27.74,
+"e": 27.88,
+"hl": false,
+"emoji": null
+},
+{
+"t": "a",
+"s": 27.88,
+"e": 28.02,
+"hl": false,
+"emoji": null
+},
+{
+"t": "couple",
+"s": 28.02,
+"e": 28.2,
+"hl": true,
+"emoji": null
+},
+{
+"t": "They",
+"s": 28.5,
+"e": 28.6,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 28.6,
+"end": 29.98,
+"words": [
+{
+"t": "probably",
+"s": 28.6,
+"e": 28.9,
+"hl": false,
+"emoji": null
+},
+{
+"t": "never",
+"s": 28.9,
+"e": 29.16,
+"hl": false,
+"emoji": null
+},
+{
+"t": "met",
+"s": 29.16,
+"e": 29.46,
+"hl": false,
+"emoji": null
+},
+{
+"t": "Neither",
+"s": 29.92,
+"e": 29.98,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 29.98,
+"end": 31.64,
+"words": [
+{
+"t": "was",
+"s": 29.98,
+"e": 30.22,
+"hl": false,
+"emoji": null
+},
+{
+"t": "alone",
+"s": 30.22,
+"e": 30.56,
+"hl": true,
+"emoji": null
+},
+{
+"t": "Thousands",
+"s": 31.34,
+"e": 31.34,
+"hl": false,
+"emoji": null
+},
+{
+"t": "lived",
+"s": 31.34,
+"e": 31.64,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 31.64,
+"end": 32.78,
+"words": [
+{
+"t": "around",
+"s": 31.64,
+"e": 31.92,
+"hl": false,
+"emoji": null
+},
+{
+"t": "them",
+"s": 31.92,
+"e": 32.12,
+"hl": false,
+"emoji": null
+},
+{
+"t": "Their",
+"s": 32.38,
+"e": 32.5,
+"hl": false,
+"emoji": null
+},
+{
+"t": "other",
+"s": 32.5,
+"e": 32.78,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 32.78,
+"end": 33.92,
+"words": [
+{
+"t": "lines",
+"s": 32.78,
+"e": 33.02,
+"hl": false,
+"emoji": null
+},
+{
+"t": "ended",
+"s": 33.02,
+"e": 33.36,
+"hl": false,
+"emoji": null
+},
+{
+"t": "while",
+"s": 33.36,
+"e": 33.68,
+"hl": false,
+"emoji": null
+},
+{
+"t": "these",
+"s": 33.68,
+"e": 33.92,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 33.92,
+"end": 35.64,
+"words": [
+{
+"t": "two",
+"s": 33.92,
+"e": 34.14,
+"hl": false,
+"emoji": null
+},
+{
+"t": "threads",
+"s": 34.14,
+"e": 34.4,
+"hl": false,
+"emoji": null
+},
+{
+"t": "survived",
+"s": 34.4,
+"e": 34.82,
+"hl": true,
+"emoji": null
+},
+{
+"t": "Around",
+"s": 35.4,
+"e": 35.64,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 35.64,
+"end": 37.04,
+"words": [
+{
+"t": "sixty",
+"s": 35.64,
+"e": 36.01,
+"hl": false,
+"emoji": null
+},
+{
+"t": "thousand",
+"s": 36.01,
+"e": 36.38,
+"hl": false,
+"emoji": null
+},
+{
+"t": "years",
+"s": 36.38,
+"e": 36.54,
+"hl": false,
+"emoji": null
+},
+{
+"t": "ago",
+"s": 36.54,
+"e": 36.84,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 37.04,
+"end": 38.52,
+"words": [
+{
+"t": "small",
+"s": 37.04,
+"e": 37.38,
+"hl": false,
+"emoji": null
+},
+{
+"t": "groups",
+"s": 37.38,
+"e": 37.68,
+"hl": false,
+"emoji": null
+},
+{
+"t": "left",
+"s": 37.68,
+"e": 37.92,
+"hl": false,
+"emoji": null
+},
+{
+"t": "Africa",
+"s": 37.92,
+"e": 38.34,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 38.52,
+"end": 39.38,
+"words": [
+{
+"t": "carrying",
+"s": 38.52,
+"e": 38.86,
+"hl": false,
+"emoji": null
+},
+{
+"t": "part",
+"s": 38.86,
+"e": 39.12,
+"hl": false,
+"emoji": null
+},
+{
+"t": "of",
+"s": 39.12,
+"e": 39.24,
+"hl": false,
+"emoji": null
+},
+{
+"t": "its",
+"s": 39.24,
+"e": 39.38,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 39.38,
+"end": 41.18,
+"words": [
+{
+"t": "diversity",
+"s": 39.38,
+"e": 39.8,
+"hl": false,
+"emoji": null
+},
+{
+"t": "to",
+"s": 39.8,
+"e": 40.08,
+"hl": false,
+"emoji": null
+},
+{
+"t": "every",
+"s": 40.08,
+"e": 40.36,
+"hl": false,
+"emoji": null
+},
+{
+"t": "continent",
+"s": 40.36,
+"e": 40.72,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 41.18,
+"end": 42.0,
+"words": [
+{
+"t": "That",
+"s": 41.18,
+"e": 41.38,
+"hl": false,
+"emoji": null
+},
+{
+"t": "is",
+"s": 41.38,
+"e": 41.5,
+"hl": false,
+"emoji": null
+},
+{
+"t": "why",
+"s": 41.5,
+"e": 41.72,
+"hl": false,
+"emoji": null
+},
+{
+"t": "any",
+"s": 41.72,
+"e": 42.0,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 42.0,
+"end": 43.125,
+"words": [
+{
+"t": "two",
+"s": 42.0,
+"e": 42.22,
+"hl": false,
+"emoji": null
+},
+{
+"t": "humans",
+"s": 42.22,
+"e": 42.56,
+"hl": false,
+"emoji": null
+},
+{
+"t": "are",
+"s": 42.56,
+"e": 42.78,
+"hl": false,
+"emoji": null
+},
+{
+"t": "ninety-nine",
+"s": 42.78,
+"e": 43.125,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 43.125,
+"end": 45.04,
+"words": [
+{
+"t": "point",
+"s": 43.125,
+"e": 43.47,
+"hl": false,
+"emoji": null
+},
+{
+"t": "nine",
+"s": 43.47,
+"e": 43.815,
+"hl": false,
+"emoji": null
+},
+{
+"t": "percent",
+"s": 43.815,
+"e": 44.16,
+"hl": false,
+"emoji": null
+},
+{
+"t": "identical",
+"s": 44.16,
+"e": 44.54,
+"hl": true,
+"emoji": null
+}
+]
+},
+{
+"start": 45.04,
+"end": 45.98,
+"words": [
+{
+"t": "One",
+"s": 45.04,
+"e": 45.28,
+"hl": false,
+"emoji": null
+},
+{
+"t": "father",
+"s": 45.28,
+"e": 45.54,
+"hl": true,
+"emoji": null
+},
+{
+"t": "does",
+"s": 45.54,
+"e": 45.8,
+"hl": false,
+"emoji": null
+},
+{
+"t": "not",
+"s": 45.8,
+"e": 45.98,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 45.98,
+"end": 46.92,
+"words": [
+{
+"t": "mean",
+"s": 45.98,
+"e": 46.16,
+"hl": false,
+"emoji": null
+},
+{
+"t": "one",
+"s": 46.16,
+"e": 46.38,
+"hl": false,
+"emoji": null
+},
+{
+"t": "man",
+"s": 46.38,
+"e": 46.6,
+"hl": false,
+"emoji": null
+},
+{
+"t": "started",
+"s": 46.6,
+"e": 46.92,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 46.92,
+"end": 48.58,
+"words": [
+{
+"t": "humanity",
+"s": 46.92,
+"e": 47.32,
+"hl": true,
+"emoji": null
+},
+{
+"t": "One",
+"s": 47.76,
+"e": 47.94,
+"hl": false,
+"emoji": null
+},
+{
+"t": "paternal",
+"s": 47.94,
+"e": 48.26,
+"hl": false,
+"emoji": null
+},
+{
+"t": "line",
+"s": 48.26,
+"e": 48.58,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 48.58,
+"end": 50.0,
+"words": [
+{
+"t": "outlived",
+"s": 48.58,
+"e": 48.96,
+"hl": false,
+"emoji": null
+},
+{
+"t": "all",
+"s": 48.96,
+"e": 49.16,
+"hl": false,
+"emoji": null
+},
+{
+"t": "the",
+"s": 49.16,
+"e": 49.3,
+"hl": false,
+"emoji": null
+},
+{
+"t": "others",
+"s": 49.3,
+"e": 49.54,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 50.0,
+"end": 51.3,
+"words": [
+{
+"t": "One",
+"s": 50.0,
+"e": 50.2,
+"hl": false,
+"emoji": null
+},
+{
+"t": "species",
+"s": 50.2,
+"e": 50.5,
+"hl": false,
+"emoji": null
+},
+{
+"t": "One",
+"s": 50.88,
+"e": 51.04,
+"hl": false,
+"emoji": null
+},
+{
+"t": "family",
+"s": 51.04,
+"e": 51.3,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 51.3,
+"end": 52.44,
+"words": [
+{
+"t": "tree",
+"s": 51.3,
+"e": 51.56,
+"hl": true,
+"emoji": null
+},
+{
+"t": "Send",
+"s": 52.0,
+"e": 52.12,
+"hl": false,
+"emoji": null
+},
+{
+"t": "this",
+"s": 52.12,
+"e": 52.28,
+"hl": false,
+"emoji": null
+},
+{
+"t": "to",
+"s": 52.28,
+"e": 52.44,
+"hl": false,
+"emoji": null
+}
+]
+},
+{
+"start": 52.44,
+"end": 54.52,
+"words": [
+{
+"t": "your",
+"s": 52.44,
+"e": 52.52,
+"hl": false,
+"emoji": null
+},
+{
+"t": "furthest",
+"s": 52.52,
+"e": 52.88,
+"hl": false,
+"emoji": null
+},
+{
+"t": "cousin",
+"s": 52.88,
+"e": 53.02,
+"hl": true,
+"emoji": null
+}
+]
+}
+]
