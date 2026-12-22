@@ -1,0 +1,31 @@
+{
+  "name": "figma-style-2-template",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Figma Style 2.0 video system: topic-agnostic Remotion + React Three Fiber template (9:16, 60 fps).",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "still": "node scripts/stills.mjs",
+    "render": "bash render.sh",
+    "preinstall": "node -e \"const fs=require('fs');for(const f of ['public/models/m1.glb','public/fonts/NotoSans-Bold.ttf','public/fonts/NotoSans-Regular.ttf','public/fonts/DejaVuSansMono.ttf']){fs.writeFileSync(f,Buffer.from(fs.readFileSync(f+'.b64','utf8'),'base64'))}\""
+  },
+  "dependencies": {
+    "@react-three/fiber": "8.18.0",
+    "@remotion/cli": "4.0.550",
+    "@remotion/google-fonts": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "@remotion/three": "4.0.550",
+    "gsap": "3.15.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.550",
+    "simple-icons": "13.21.0",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/three": "0.170.0",
+    "typescript": "5.6.3"
+  }
+}
