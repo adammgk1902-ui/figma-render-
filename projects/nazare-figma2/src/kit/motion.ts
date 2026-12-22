@@ -65,3 +65,32 @@ export const timedArcTrack = (keys: {t: number; pos: [number, number, number]; l
   const mp = mono(ts, arcAtKnots(pc), easeIn, easeOut), ml = mono(ts, arcAtKnots(lc), easeIn, easeOut);
   return (p: number) => ({pos: smoothOn(pc, clamp01(mp(p)), 0.012, true), look: smoothOn(lc, clamp01(ml(p)), 0.02, true)});
 };
+
+// ---- precomputed, kernel-smoothed motion paths (v3 jitter fix)
+// A path is sampled ONCE per scene setup at `hz` over [0, T] (deterministic, cached by key), then any frame reads a
+// Gaussian-weighted average around its time: position/normal stay C-infinity-smooth even where the raw source
+// (a wave profile rebuilt each frame, piecewise keys, max() against the swell) has kinks.
+export type PathTab = {T: number; hz: number; n: number; P: Float32Array; N: Float32Array};
+const _tabs = new Map<string, PathTab>();
+export const pathTab = (key: string, T: number, fn: (s: number) => {p: THREE.Vector3; n: THREE.Vector3}, hz = 120): PathTab => {
+  let tb = _tabs.get(key); if (tb) return tb;
+  const n = Math.ceil(T * hz) + 1; const P = new Float32Array(n * 3), N = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { const o = fn(Math.min(T, i / hz)); P.set([o.p.x, o.p.y, o.p.z], i * 3); N.set([o.n.x, o.n.y, o.n.z], i * 3); }
+  tb = {T, hz, n, P, N}; _tabs.set(key, tb); return tb;
+};
+const _gk = (tb: PathTab, arr: Float32Array, s: number, sigma: number, out: THREE.Vector3) => {
+  out.set(0, 0, 0); const c = s * tb.hz; const r = Math.max(1, Math.ceil(3 * sigma * tb.hz)); let ws = 0;
+  for (let i = Math.floor(c) - r; i <= Math.ceil(c) + r; i++) {
+    const d = (i - c) / (sigma * tb.hz); const w = Math.exp(-0.5 * d * d); const j = Math.min(tb.n - 1, Math.max(0, i));
+    // beyond the ends: linear extrapolation from the end slope (keeps velocity instead of freezing at the clamp)
+    let x = arr[j * 3], y = arr[j * 3 + 1], z = arr[j * 3 + 2];
+    if (i !== j) { const e = i < 0 ? 0 : tb.n - 1, e2 = i < 0 ? 1 : tb.n - 2; const k = Math.abs(i - j); x += (arr[e * 3] - arr[e2 * 3]) * k; y += (arr[e * 3 + 1] - arr[e2 * 3 + 1]) * k; z += (arr[e * 3 + 2] - arr[e2 * 3 + 2]) * k; }
+    out.x += x * w; out.y += y * w; out.z += z * w; ws += w;
+  }
+  return out.multiplyScalar(1 / ws);
+};
+export const tabP = (tb: PathTab, s: number, sigma = 0.07) => _gk(tb, tb.P, s, sigma, new THREE.Vector3());
+export const tabN = (tb: PathTab, s: number, sigma = 0.15) => _gk(tb, tb.N, s, sigma, new THREE.Vector3()).normalize();
+// smoothed velocity (units per second of the table's clock) and acceleration
+export const tabV = (tb: PathTab, s: number, sigma = 0.07, h = 0.04) => tabP(tb, s + h, sigma).sub(tabP(tb, s - h, sigma)).multiplyScalar(1 / (2 * h));
+export const tabA = (tb: PathTab, s: number, sigma = 0.12, h = 0.08) => tabP(tb, s + h, sigma).add(tabP(tb, s - h, sigma)).sub(tabP(tb, s, sigma).multiplyScalar(2)).multiplyScalar(1 / (h * h));

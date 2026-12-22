@@ -95,7 +95,7 @@ const buildGear = (key: string, body: THREE.SkinnedMesh): Gear => {
 const M: Record<string, THREE.Material> = {};
 const mats = () => {
   if (!M.suit) {
-    M.suit = new THREE.MeshPhysicalMaterial({color: '#121418', roughness: 0.58, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.35, sheen: 0.4, sheenRoughness: 0.5, sheenColor: new THREE.Color('#5a6878')}); // wet neoprene
+    M.suit = new THREE.MeshPhysicalMaterial({color: '#14171c', roughness: 0.5, metalness: 0, clearcoat: 0.7, clearcoatRoughness: 0.18, sheen: 0.7, sheenRoughness: 0.35, sheenColor: new THREE.Color('#8aa2b8'), specularIntensity: 0.8}); // wet neoprene (v3: water film = sharp clearcoat + cool sheen at grazing angles)
     M.skin = new THREE.MeshPhysicalMaterial({color: '#9a7058', roughness: 0.5, clearcoat: 0.25, clearcoatRoughness: 0.4, sheen: 0.2, sheenColor: new THREE.Color('#ffb090')});
     M.vest = new THREE.MeshPhysicalMaterial({color: '#7a1712', roughness: 0.55, clearcoat: 0.5, clearcoatRoughness: 0.3, sheen: 0.5, sheenColor: new THREE.Color('#ff8060')});
     M.helmet = new THREE.MeshPhysicalMaterial({color: '#1b1e22', roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.15});
@@ -109,17 +109,18 @@ const nz = (s: number, a: number, b: number, c: number) => Math.sin(s * a) * 0.5
 const add = (v: V3, d: V3, k = 1): V3 => [v[0] + d[0] * k, v[1] + d[1] * k, v[2] + d[2] * k];
 
 // s = seconds, carve = -1..1 (backside/frontside lean into the turn), energy = 0..1 amplitude of balance motion
-export const surfPose = (pose: SurfPose, s: number, carve = 0, energy = 1, release = 1): PD => {
+export const surfPose = (pose: SurfPose, s: number, carve = 0, energy = 1, release = 1, lead = carve, absorb = 0): PD => {
   if (pose === 'ride') {
-    const b = nz(s, 3.1, 5.3, 8.7) * energy; // chop through the seat
+    const b = nz(s, 1.6, 2.7, 4.1) * energy * 0.8; // chop through the seat (lower frequency, v3)
     return {thighL: [0.22, -0.32, 1], shinL: [0.08, -1, -0.12], thighR: [-0.22, -0.32, 1], shinR: [-0.08, -1, -0.12],
       armL: [0.3, -0.7, 0.9], foreL: [0.1, -0.3, 1], armR: [-0.3, -0.7, 0.9], foreR: [-0.1, -0.3, 1],
       lean: 0.42 + 0.04 * b, twist: 0.0 + 0.05 * nz(s, 0.7, 1.3, 2.2) * energy, side: 0.03 * carve, neck: -0.32 - 0.03 * b, headYaw: 0.12 * nz(s, 0.4, 0.9, 1.7)};
   }
-  const w = nz(s, 1.1, 2.3, 3.7) * energy;    // weight shift front/back foot
-  const d = nz(s + 7, 1.7, 2.9, 5.1) * energy; // knee flex / absorb
-  const a = nz(s + 3, 1.3, 2.1, 4.3) * energy; // arm balance
-  const flex = 1.0 + 0.12 * d + 0.18 * Math.abs(carve); // knee bend amount
+  // v3: low-frequency balance only (<= ~0.5 Hz), no fast wobble; knees take the face pressure (absorb), arms counter it
+  const w = nz(s, 0.55, 1.1, 1.7) * energy * 0.8;    // weight shift front/back foot
+  const d = nz(s + 7, 0.8, 1.4, 2.3) * energy * 0.7; // knee flex
+  const a = nz(s + 3, 0.6, 1.2, 1.9) * energy * 0.8; // arm balance
+  const flex = 1.0 + 0.1 * d + 0.16 * Math.abs(carve) + 0.22 * Math.max(0, absorb) - 0.08 * Math.max(0, -absorb); // knee bend amount
   const thighL: V3 = [0.5 - 0.08 * w, -1 + flex * 0.45, 0.55 * flex];
   const shinL: V3 = [0.22, -1, -0.5 * flex];
   const thighR: V3 = [-0.42 - 0.08 * w, -1 + flex * 0.5, 0.6 * flex];
@@ -131,6 +132,7 @@ export const surfPose = (pose: SurfPose, s: number, carve = 0, energy = 1, relea
   // carve: frontside (+) opens the chest to the face, the trailing hand drops toward the water
   armL = add(armL, [0, 0.25, -0.2], Math.max(0, carve)); armR = add(armR, [0, -0.35, 0.1], Math.max(0, carve));
   armL = add(armL, [0, -0.2, 0.35], Math.max(0, -carve)); armR = add(armR, [0, 0.3, -0.2], Math.max(0, -carve));
+  armL = add(armL, [0, 0.18, 0], Math.max(0, absorb)); armR = add(armR, [0, 0.14, 0], Math.max(0, absorb)); // arms rise as the knees compress
   let lean = 0.5 + 0.08 * d + 0.06 * Math.abs(carve);
   if (pose === 'tow') {
     const hold = 1 - release; // both hands on the handle in front, leaning back against the rope
@@ -139,7 +141,7 @@ export const surfPose = (pose: SurfPose, s: number, carve = 0, energy = 1, relea
     armR = lv(armR, [0.55, -0.6, 0.6], hold); foreR = lv(foreR, [0.95, -0.15, 0.15], hold);
     lean = lean * (1 - hold) + (0.1 + 0.05 * d) * hold;
   }
-  return {thighL, shinL, thighR, shinR, armL, foreL, armR, foreR, lean, twist: 0.75 + 0.08 * w + 0.12 * carve, side: 0.1 * carve + 0.04 * w, neck: -0.12, headYaw: 0.75 + 0.05 * a};
+  return {thighL, shinL, thighR, shinR, armL, foreL, armR, foreR, lean, twist: 0.75 + 0.06 * w + 0.16 * lead, side: 0.1 * lead + 0.03 * w, neck: -0.12, headYaw: 0.75 + 0.05 * a};
 };
 const lv = (A: V3, B: V3, k: number): V3 => [A[0] + (B[0] - A[0]) * k, A[1] + (B[1] - A[1]) * k, A[2] + (B[2] - A[2]) * k];
 
@@ -181,8 +183,8 @@ const applyPose = (rig: Rig, p: PD, seated: boolean) => {
   obj.parent = par; obj.updateMatrixWorld(true);
 };
 
-export type SurferProps = {pose?: SurfPose; sec: number; carve?: number; energy?: number; release?: number; position?: V3; rotation?: V3; scale?: number; lod?: boolean; vest?: boolean; castShadow?: boolean; seed?: number};
-export const Surfer: React.FC<SurferProps> = ({pose = 'surf', sec, carve = 0, energy = 1, release = 1, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, lod = false, vest = true, castShadow = false, seed = 0}) => {
+export type SurferProps = {pose?: SurfPose; sec: number; carve?: number; energy?: number; release?: number; position?: V3; rotation?: V3; scale?: number; lod?: boolean; vest?: boolean; castShadow?: boolean; seed?: number; lead?: number; absorb?: number};
+export const Surfer: React.FC<SurferProps> = ({pose = 'surf', sec, carve = 0, lead, absorb = 0, energy = 1, release = 1, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, lod = false, vest = true, castShadow = false, seed = 0}) => {
   const file = 'm1' + (lod ? '_lod' : '');
   const gltf = useGltf(file);
   const rig = useMemo<Rig | null>(() => {
@@ -201,6 +203,6 @@ export const Surfer: React.FC<SurferProps> = ({pose = 'surf', sec, carve = 0, en
     return {obj, B, rest};
   }, [gltf, file, vest, castShadow]);
   if (!rig) return null;
-  applyPose(rig, surfPose(pose, sec + seed * 3.7, carve, energy, release), pose === 'ride');
+  applyPose(rig, surfPose(pose, sec + seed * 3.7, carve, energy, release, lead ?? carve, absorb), pose === 'ride');
   return <group position={position} rotation={rotation} scale={scale}><primitive object={rig.obj} /></group>;
 };

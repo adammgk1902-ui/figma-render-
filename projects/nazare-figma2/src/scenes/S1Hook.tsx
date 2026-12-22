@@ -10,7 +10,7 @@ import {Atmosphere, Ocean, CamRig, camAt, cl, sm, smoother, mix, rng, V3} from '
 import {BigWave, WaveProps, facePoint, Puffs, Puff} from '../kit/BigWave';
 import {Coast} from '../kit/Coast';
 import {Surfer} from '../kit/People';
-import {speedTimer, ramp} from '../kit/motion';
+import {speedTimer, ramp, pathTab, tabP, tabN} from '../kit/motion';
 
 const PRESET = 'storm' as const;
 const COAST: V3 = [-60, 0, 10];
@@ -35,14 +35,17 @@ export const S1Hook: React.FC<{dur: number}> = ({dur}) => {
   const blur = Math.min(90, (yawRate / hfov) * 1080 * 0.55);
 
   // tiny surfer riding right across the face, dropping slightly; spray trail from earlier positions
-  const ride = (uu: number) => { const w = waveS1(uu, uu * (dur - 1) / fps, dur); const x = mix(-22, 30, uu); const fp = facePoint(w, x, mix(0.62, 0.34, uu)); return fp; };
+  // v3: continuous facePoint sampled once into a Gaussian-smoothed path table (no per-frame snapping on the rebuilt mesh)
+  const Ts = Math.max(1, dur - 1) / fps;
+  const tb = pathTab('s1surf' + dur, Ts, (sc) => { const uu = sc / Ts; const w = waveS1(uu, sc, dur); return facePoint(w, mix(-22, 30, uu), mix(0.62, 0.34, uu)); });
+  const ride = (uu: number) => ({p: tabP(tb, uu * Ts, 0.08), n: tabN(tb, uu * Ts, 0.2)});
   const fp = ride(u);
   const tilt = Math.atan2(fp.n.z, fp.n.y);
   const trail = useMemo(() => { const r = rng(9); return Array.from({length: 26}, (_, i) => ({lag: (i + 1) * 0.0045, r1: r(), r2: r(), rot: r() * 6, tile: Math.floor(r() * 4)})); }, []);
   const sp: Puff[] = [];
   if (u > 0.04) for (const q of trail) {
     const uu = u - q.lag; if (uu < 0) continue; const p = ride(uu); const age = q.lag * (dur - 1) / fps;
-    sp.push({x: p.p.x + (q.r1 - 0.5) * 1.5, y: p.p.y + 0.6 + age * 3.5 * q.r2, z: p.p.z + p.n.z * 0.8, size: 0.5 + age * 2, a: 0.3 * (1 - q.lag / 0.12), rot: q.rot, tile: q.tile});
+    sp.push({x: p.p.x + (q.r1 - 0.5) * 1.5, y: p.p.y + 0.6 + age * 3.5 * q.r2, z: p.p.z + p.n.z * 0.8, size: 0.5 + age * 2, a: 0.3 * sm(0, 0.01, q.lag) * Math.pow(1 - q.lag / 0.12, 1.5), rot: q.rot + age * 0.4, tile: q.tile});
   }
   // low sea-spray haze over the water near the camera path (parallax depth while flying fast)
   const haze = useMemo(() => { const r = rng(31); return Array.from({length: 34}, () => ({x: -60 + r() * 120, z: 60 + r() * 360, y: 1.2 + r() * 4, s: 8 + r() * 16, a: 0.08 + r() * 0.12, rot: r() * 6, tile: Math.floor(r() * 4), v: 1 + r() * 2})); }, []);

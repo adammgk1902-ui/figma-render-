@@ -75,7 +75,7 @@ const SHAFTS = (() => { const r = rng(5); return Array.from({length: 16}, () => 
 const NSNOW = 1600, NBUB = 260;
 
 // camera path (p in 0..1): above water -> through the surface -> along the canyon -> orbit the head -> pull back to cutaway
-const TRACK = makeTrack([
+export const TRACK = makeTrack([
   {t: 0.0, pos: [40, 22, 188], look: [-4, -14, 112]},
   {t: 0.08, pos: [27, 9.5, 152], look: [-6, -22, 92]},
   {t: 0.155, pos: [14, -1.2, 126], look: [-8, -26, 80]},
@@ -185,7 +185,11 @@ const Inner: React.FC<{p: number; sec: number}> = ({p, sec}) => {
     const prof = new THREE.Shape(); const wsh = new THREE.Shape(); const N = 220; const xs0 = -125, xs1 = 125;
     prof.moveTo(xs0, -130);
     const pts: [number, number][] = [];
-    for (let i = 0; i <= N; i++) { const x = lerp(xs0, xs1, i / N); const y = seabedY(x, zcut); pts.push([x, y]); prof.lineTo(x, y); }
+    // v3: right after the cut plane overtakes the lens (~27.4 s) the shore rock at the section stands above the lens and filled the
+    // whole frame for ~10 frames (the dark pop). Keep the section below the lens while the plane is close, rising back as it recedes.
+    const dzc = zcut - cpos.z; const lim = cpos.y - 0.9 + Math.max(0, dzc) * 0.32;
+    const capLim = (x: number, y: number) => (dzc > -2 && dzc < 30 ? Math.min(y, lim + Math.abs(x - cpos.x) * 0.12) : y);
+    for (let i = 0; i <= N; i++) { const x = lerp(xs0, xs1, i / N); const y = capLim(x, seabedY(x, zcut)); pts.push([x, y]); prof.lineTo(x, y); }
     prof.lineTo(xs1, -130); prof.lineTo(xs0, -130);
     wsh.moveTo(xs0, 0); for (let i = 0; i <= N; i++) wsh.lineTo(pts[i][0], Math.min(0, pts[i][1])); wsh.lineTo(xs1, 0); wsh.lineTo(xs0, 0);
     capGeo.g.dispose(); capGeo.w.dispose(); capGeo.g = new THREE.ShapeGeometry(prof); capGeo.w = new THREE.ShapeGeometry(wsh);
@@ -193,7 +197,7 @@ const Inner: React.FC<{p: number; sec: number}> = ({p, sec}) => {
     const a = pg.attributes.position.array as Float32Array, sz = pg.attributes.aS.array as Float32Array, cc = pg.attributes.aC.array as Float32Array;
     const ko = ss(0.7, 0.86, p);
     for (let i = 0; i < 260; i++) {
-      const x = lerp(-110, 110, i / 259); const y = seabedY(x, zcut);
+      const x = lerp(-110, 110, i / 259); const y = capLim(x, seabedY(x, zcut));
       a[i * 3] = x; a[i * 3 + 1] = y + 0.15; a[i * 3 + 2] = zcut + 0.25; sz[i] = 0.9;
       const deep = ss(12, 30, -y); cc[i * 4] = lerp(1, 0.55, deep); cc[i * 4 + 1] = lerp(0.82, 0.95, deep); cc[i * 4 + 2] = lerp(0.5, 1, deep); cc[i * 4 + 3] = 0.7 * ko * (y < 0 ? 1 : 0.3);
     }

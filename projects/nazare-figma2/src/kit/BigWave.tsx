@@ -76,13 +76,21 @@ export const crestPoint = (pr: WaveProps, x: number): THREE.Vector3 => {
 };
 // f: 0 = base of the face, 1 = just under the lip. Returns world position and outward face normal.
 export const facePoint = (pr: WaveProps, x: number, f: number) => {
+  // CONTINUOUS version (v3): the old one snapped to the nearest of ~18 profile samples, so the surfer jumped ~0.7 m
+  // every time the nearest sample changed. Now: walk up from the toe to the first sample interval that brackets the target
+  // height and interpolate linearly inside it; the normal is the lerp of the two interval-end tangents (C0, smoothed later).
   const {pos} = waveDefaults(pr); const c = column(pr, x); sampleProfile(ctrlAt(c.px), _prof);
   const j0 = 10 * SEG, j1 = 12 * SEG; // barrel ceiling → toe
-  const yT = mix(_prof[j1 * 2 + 1], _prof[j0 * 2 + 1], cl(f)); let j = j0;
-  for (let k = j0; k < j1; k++) if (Math.abs(_prof[k * 2 + 1] - yT) < Math.abs(_prof[j * 2 + 1] - yT)) j = k;
-  const dz = (_prof[(j + 1) * 2] - _prof[(j - 1) * 2]) * c.Hz, dy = (_prof[(j + 1) * 2 + 1] - _prof[(j - 1) * 2 + 1]) * c.Hy;
+  const yT = mix(_prof[j1 * 2 + 1], _prof[j0 * 2 + 1], cl(f));
+  let ja = -1, u = 0;
+  for (let k = j1; k > j0; k--) { const ya = _prof[k * 2 + 1], yb = _prof[(k - 1) * 2 + 1]; if ((yT - ya) * (yT - yb) <= 0 && Math.abs(yb - ya) > 1e-9) { ja = k; u = (yT - ya) / (yb - ya); break; } }
+  if (ja < 0) { ja = j1; let best = 1e9; for (let k = j0 + 1; k <= j1; k++) { const d = Math.abs(_prof[k * 2 + 1] - yT); if (d < best) { best = d; ja = k; } } u = 0; }
+  const jb = Math.max(1, ja - 1);
+  const tan = (j: number) => { const jj = Math.min(NV - 2, Math.max(1, j)); return [(_prof[(jj + 1) * 2] - _prof[(jj - 1) * 2]) * c.Hz, (_prof[(jj + 1) * 2 + 1] - _prof[(jj - 1) * 2 + 1]) * c.Hy]; };
+  const ta = tan(ja), tb = tan(jb); const dz = mix(ta[0], tb[0], u), dy = mix(ta[1], tb[1], u);
+  const pz = mix(_prof[ja * 2], _prof[jb * 2], u), py = mix(_prof[ja * 2 + 1], _prof[jb * 2 + 1], u);
   const n = new THREE.Vector3(0, -dz, dy).normalize(); if (n.z < 0) n.negate();
-  return {p: new THREE.Vector3(pos[0] + x, pos[1] + _prof[j * 2 + 1] * c.Hy, originZ(pr) + c.zOff + _prof[j * 2] * c.Hz), n, slope: Math.atan2(Math.abs(dy), Math.abs(dz))};
+  return {p: new THREE.Vector3(pos[0] + x, pos[1] + py * c.Hy, originZ(pr) + c.zOff + pz * c.Hz), n, slope: Math.atan2(Math.abs(dy), Math.abs(dz))};
 };
 
 // ---------------------------------------------------------------- puff texture atlas (2x2 billowy cloud puffs, shade in rgb)

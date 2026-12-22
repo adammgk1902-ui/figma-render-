@@ -1,608 +1,608 @@
 [
 {
 "start": 0.0,
-"end": 1.22,
+"end": 1.8,
 "words": [
 {
 "t": "This",
 "s": 0.0,
-"e": 0.42,
+"e": 0.62,
 "hl": false,
 "emoji": null
 },
 {
 "t": "wave",
-"s": 0.42,
-"e": 0.7,
+"s": 0.62,
+"e": 1.08,
 "hl": false,
 "emoji": null
 },
 {
 "t": "is",
-"s": 0.7,
-"e": 0.94,
+"s": 1.08,
+"e": 1.38,
 "hl": false,
 "emoji": null
 },
 {
 "t": "taller",
-"s": 0.94,
-"e": 1.22,
+"s": 1.38,
+"e": 1.8,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 1.22,
-"end": 3.24,
+"start": 1.8,
+"end": 3.62,
 "words": [
 {
 "t": "than",
-"s": 1.22,
-"e": 1.48,
+"s": 1.8,
+"e": 2.26,
 "hl": false,
 "emoji": null
 },
 {
 "t": "an",
-"s": 1.48,
-"e": 1.64,
+"s": 2.26,
+"e": 2.42,
 "hl": false,
 "emoji": null
 },
 {
 "t": "8-story",
-"s": 1.64,
-"e": 2.2,
+"s": 2.42,
+"e": 3.04,
 "hl": true,
 "emoji": null
 },
 {
 "t": "building",
-"s": 2.2,
-"e": 2.72,
+"s": 3.04,
+"e": 3.62,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 3.24,
-"end": 4.38,
+"start": 3.62,
+"end": 5.34,
 "words": [
 {
 "t": "And",
-"s": 3.24,
-"e": 3.32,
+"s": 3.62,
+"e": 3.92,
 "hl": false,
 "emoji": null
 },
 {
 "t": "it",
-"s": 3.32,
-"e": 3.42,
+"s": 3.92,
+"e": 4.06,
 "hl": false,
 "emoji": null
 },
 {
 "t": "breaks",
-"s": 3.42,
-"e": 3.68,
+"s": 4.06,
+"e": 4.42,
 "hl": false,
 "emoji": null
 },
 {
 "t": "right",
-"s": 3.68,
-"e": 3.98,
+"s": 4.42,
+"e": 4.88,
 "hl": false,
 "emoji": null
 },
 {
 "t": "here",
-"s": 3.98,
-"e": 4.38,
+"s": 4.88,
+"e": 5.34,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 4.38,
-"end": 5.42,
+"start": 5.34,
+"end": 6.42,
 "words": [
 {
 "t": "on",
-"s": 4.38,
-"e": 4.76,
+"s": 5.34,
+"e": 5.58,
 "hl": false,
 "emoji": null
 },
 {
 "t": "a",
-"s": 4.76,
-"e": 4.9,
+"s": 5.58,
+"e": 5.78,
 "hl": false,
 "emoji": null
 },
 {
 "t": "quiet",
-"s": 4.9,
-"e": 5.14,
+"s": 5.78,
+"e": 6.08,
 "hl": false,
 "emoji": null
 },
 {
 "t": "beach",
-"s": 5.14,
-"e": 5.42,
+"s": 6.08,
+"e": 6.42,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 5.42,
-"end": 6.62,
+"start": 6.42,
+"end": 7.12,
 "words": [
 {
 "t": "in",
-"s": 5.42,
-"e": 5.74,
+"s": 6.42,
+"e": 6.76,
 "hl": false,
 "emoji": null
 },
 {
 "t": "Portugal",
-"s": 5.74,
-"e": 6.12,
+"s": 6.76,
+"e": 7.12,
 "hl": true,
 "emoji": "🇵🇹"
 }
 ]
 },
 {
-"start": 6.62,
-"end": 7.76,
+"start": 7.12,
+"end": 8.68,
 "words": [
 {
 "t": "So",
-"s": 6.62,
-"e": 6.8,
+"s": 7.12,
+"e": 7.7,
 "hl": false,
 "emoji": null
 },
 {
 "t": "why",
-"s": 6.8,
-"e": 7.08,
+"s": 7.7,
+"e": 7.92,
 "hl": true,
 "emoji": null
 },
 {
 "t": "here?",
-"s": 7.08,
-"e": 7.44,
+"s": 7.92,
+"e": 8.3,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 7.76,
-"end": 8.44,
+"start": 8.68,
+"end": 9.5,
 "words": [
 {
 "t": "At",
-"s": 7.76,
-"e": 7.88,
+"s": 8.68,
+"e": 8.82,
 "hl": false,
 "emoji": null
 },
 {
 "t": "Nazaré",
-"s": 7.88,
-"e": 8.34,
+"s": 8.82,
+"e": 9.36,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 8.44,
-"end": 9.52,
+"start": 9.5,
+"end": 10.44,
 "words": [
 {
 "t": "the",
-"s": 8.44,
-"e": 8.6,
+"s": 9.5,
+"e": 9.64,
 "hl": false,
 "emoji": null
 },
 {
 "t": "biggest",
-"s": 8.6,
-"e": 8.9,
+"s": 9.64,
+"e": 9.94,
 "hl": false,
 "emoji": null
 },
 {
 "t": "waves",
-"s": 8.9,
-"e": 9.52,
+"s": 9.94,
+"e": 10.44,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 9.52,
-"end": 11.26,
+"start": 10.44,
+"end": 11.86,
 "words": [
 {
 "t": "top",
-"s": 9.52,
-"e": 9.68,
+"s": 10.44,
+"e": 10.7,
 "hl": false,
 "emoji": null
 },
 {
 "t": "26",
-"s": 9.68,
-"e": 10.32,
+"s": 10.7,
+"e": 11.44,
 "hl": true,
 "emoji": null
 },
 {
 "t": "meters",
-"s": 10.32,
-"e": 10.68,
+"s": 11.44,
+"e": 11.86,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 11.26,
-"end": 12.36,
+"start": 11.86,
+"end": 13.48,
 "words": [
 {
 "t": "That's",
-"s": 11.26,
-"e": 11.52,
+"s": 11.86,
+"e": 12.46,
 "hl": false,
 "emoji": null
 },
 {
 "t": "86",
-"s": 11.52,
-"e": 12.12,
+"s": 12.46,
+"e": 12.98,
 "hl": true,
 "emoji": null
 },
 {
 "t": "feet",
-"s": 12.12,
-"e": 12.36,
+"s": 12.98,
+"e": 13.48,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 12.36,
-"end": 13.72,
+"start": 13.48,
+"end": 14.42,
 "words": [
 {
 "t": "of",
-"s": 12.36,
-"e": 12.6,
+"s": 13.48,
+"e": 13.76,
 "hl": false,
 "emoji": null
 },
 {
 "t": "moving",
-"s": 12.6,
-"e": 12.9,
+"s": 13.76,
+"e": 14.04,
 "hl": false,
 "emoji": null
 },
 {
 "t": "water",
-"s": 12.9,
-"e": 13.34,
+"s": 14.04,
+"e": 14.42,
 "hl": false,
 "emoji": "🌊"
 }
 ]
 },
 {
-"start": 13.72,
-"end": 14.4,
+"start": 14.42,
+"end": 15.3,
 "words": [
 {
 "t": "But",
-"s": 13.72,
-"e": 13.9,
+"s": 14.42,
+"e": 14.78,
 "hl": false,
 "emoji": null
 },
 {
 "t": "the",
-"s": 13.9,
-"e": 14.02,
+"s": 14.78,
+"e": 14.92,
 "hl": false,
 "emoji": null
 },
 {
 "t": "secret",
-"s": 14.02,
-"e": 14.4,
+"s": 14.92,
+"e": 15.3,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 14.4,
-"end": 15.98,
+"start": 15.3,
+"end": 16.7,
 "words": [
 {
 "t": "isn't",
-"s": 14.4,
-"e": 14.94,
+"s": 15.3,
+"e": 15.72,
 "hl": false,
 "emoji": null
 },
 {
 "t": "on",
-"s": 14.94,
-"e": 15.14,
+"s": 15.72,
+"e": 15.9,
 "hl": false,
 "emoji": null
 },
 {
 "t": "the",
-"s": 15.14,
-"e": 15.3,
+"s": 15.9,
+"e": 16.04,
 "hl": false,
 "emoji": null
 },
 {
 "t": "surface",
-"s": 15.3,
-"e": 15.68,
+"s": 16.04,
+"e": 16.4,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 15.98,
-"end": 17.34,
+"start": 16.7,
+"end": 18.0,
 "words": [
 {
 "t": "It's",
-"s": 15.98,
-"e": 16.46,
+"s": 16.7,
+"e": 16.98,
 "hl": false,
 "emoji": null
 },
 {
 "t": "underneath",
-"s": 16.46,
-"e": 16.9,
+"s": 16.98,
+"e": 17.4,
 "hl": true,
 "emoji": null
 }
 ]
 },
 {
-"start": 17.34,
-"end": 18.36,
+"start": 18.0,
+"end": 19.2,
 "words": [
 {
 "t": "Just",
-"s": 17.34,
-"e": 17.64,
+"s": 18.0,
+"e": 18.5,
 "hl": false,
 "emoji": null
 },
 {
 "t": "offshore",
-"s": 17.64,
-"e": 18.06,
+"s": 18.5,
+"e": 18.98,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 18.36,
-"end": 19.08,
+"start": 19.2,
+"end": 20.12,
 "words": [
 {
 "t": "the",
-"s": 18.36,
-"e": 18.4,
+"s": 19.2,
+"e": 19.34,
 "hl": false,
 "emoji": null
 },
 {
 "t": "Nazaré",
-"s": 18.4,
-"e": 18.8,
+"s": 19.34,
+"e": 19.84,
 "hl": false,
 "emoji": null
 },
 {
 "t": "Canyon",
-"s": 18.8,
-"e": 19.08,
+"s": 19.84,
+"e": 20.12,
 "hl": true,
 "emoji": null
 }
 ]
 },
 {
-"start": 19.08,
-"end": 20.92,
+"start": 20.12,
+"end": 21.48,
 "words": [
 {
 "t": "cuts",
-"s": 19.08,
-"e": 19.5,
+"s": 20.12,
+"e": 20.52,
 "hl": false,
 "emoji": null
 },
 {
 "t": "into",
-"s": 19.5,
-"e": 19.78,
+"s": 20.52,
+"e": 20.86,
 "hl": false,
 "emoji": null
 },
 {
 "t": "the",
-"s": 19.78,
-"e": 19.94,
+"s": 20.86,
+"e": 21.04,
 "hl": false,
 "emoji": null
 },
 {
 "t": "seafloor",
-"s": 19.94,
-"e": 20.44,
+"s": 21.04,
+"e": 21.48,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 20.92,
-"end": 22.58,
+"start": 21.48,
+"end": 23.44,
 "words": [
 {
 "t": "over",
-"s": 20.92,
-"e": 21.06,
+"s": 21.48,
+"e": 21.78,
 "hl": false,
 "emoji": null
 },
 {
 "t": "200",
-"s": 21.06,
-"e": 21.66,
+"s": 21.78,
+"e": 22.6,
 "hl": true,
 "emoji": null
 },
 {
 "t": "km",
-"s": 21.66,
-"e": 22.1,
+"s": 22.6,
+"e": 23.0,
 "hl": false,
 "emoji": null
 },
 {
 "t": "long",
-"s": 22.1,
-"e": 22.58,
+"s": 23.0,
+"e": 23.44,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 22.58,
-"end": 25.1,
+"start": 23.44,
+"end": 26.0,
 "words": [
 {
 "t": "and",
-"s": 22.58,
-"e": 23.12,
+"s": 23.44,
+"e": 23.72,
 "hl": false,
 "emoji": null
 },
 {
 "t": "about",
-"s": 23.12,
-"e": 23.38,
+"s": 23.72,
+"e": 23.94,
 "hl": false,
 "emoji": null
 },
 {
 "t": "5,000",
-"s": 23.38,
-"e": 24.14,
+"s": 23.94,
+"e": 24.88,
 "hl": true,
 "emoji": null
 },
 {
 "t": "meters",
-"s": 24.14,
-"e": 24.58,
+"s": 24.88,
+"e": 25.1,
 "hl": false,
 "emoji": null
 },
 {
 "t": "deep",
-"s": 24.58,
-"e": 25.1,
+"s": 25.1,
+"e": 25.5,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 25.1,
-"end": 26.24,
+"start": 26.0,
+"end": 26.68,
 "words": [
 {
 "t": "Swell",
-"s": 25.1,
-"e": 25.9,
+"s": 26.0,
+"e": 26.16,
 "hl": false,
 "emoji": null
 },
 {
 "t": "races",
-"s": 25.9,
-"e": 26.24,
+"s": 26.16,
+"e": 26.68,
 "hl": true,
 "emoji": null
 }
 ]
 },
 {
-"start": 26.24,
+"start": 26.68,
 "end": 27.78,
 "words": [
 {
 "t": "over",
-"s": 26.24,
-"e": 26.64,
+"s": 26.68,
+"e": 27.02,
 "hl": false,
 "emoji": null
 },
 {
 "t": "the",
-"s": 26.64,
-"e": 26.78,
+"s": 27.02,
+"e": 27.18,
 "hl": false,
 "emoji": null
 },
 {
 "t": "deep",
-"s": 26.78,
-"e": 27.0,
+"s": 27.18,
+"e": 27.32,
 "hl": false,
 "emoji": null
 },
 {
 "t": "canyon",
-"s": 27.0,
-"e": 27.4,
+"s": 27.32,
+"e": 27.66,
 "hl": false,
 "emoji": null
 }
@@ -610,680 +610,680 @@
 },
 {
 "start": 27.78,
-"end": 28.76,
+"end": 28.6,
 "words": [
 {
 "t": "but",
 "s": 27.78,
-"e": 27.98,
+"e": 27.9,
 "hl": false,
 "emoji": null
 },
 {
 "t": "slows",
-"s": 27.98,
-"e": 28.3,
+"s": 27.9,
+"e": 28.16,
 "hl": true,
 "emoji": null
 },
 {
 "t": "down",
-"s": 28.3,
-"e": 28.76,
+"s": 28.16,
+"e": 28.6,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 28.76,
-"end": 29.76,
+"start": 28.6,
+"end": 29.52,
 "words": [
 {
 "t": "on",
-"s": 28.76,
-"e": 29.02,
+"s": 28.6,
+"e": 28.84,
 "hl": false,
 "emoji": null
 },
 {
 "t": "the",
-"s": 29.02,
-"e": 29.16,
+"s": 28.84,
+"e": 28.94,
 "hl": false,
 "emoji": null
 },
 {
 "t": "shallow",
-"s": 29.16,
-"e": 29.46,
+"s": 28.94,
+"e": 29.24,
 "hl": false,
 "emoji": null
 },
 {
 "t": "shelf",
-"s": 29.46,
-"e": 29.76,
+"s": 29.24,
+"e": 29.52,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 29.76,
-"end": 30.7,
+"start": 29.52,
+"end": 30.38,
 "words": [
 {
 "t": "beside",
-"s": 29.76,
-"e": 30.2,
+"s": 29.52,
+"e": 29.88,
 "hl": false,
 "emoji": null
 },
 {
 "t": "it",
-"s": 30.2,
-"e": 30.62,
+"s": 29.88,
+"e": 30.38,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 30.7,
-"end": 31.66,
+"start": 30.38,
+"end": 32.18,
 "words": [
 {
 "t": "That",
-"s": 30.7,
-"e": 30.88,
+"s": 30.38,
+"e": 31.4,
 "hl": false,
 "emoji": null
 },
 {
 "t": "speed",
-"s": 30.88,
-"e": 31.24,
+"s": 31.4,
+"e": 31.74,
 "hl": false,
 "emoji": null
 },
 {
 "t": "difference",
-"s": 31.24,
-"e": 31.66,
+"s": 31.74,
+"e": 32.18,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 31.66,
-"end": 33.06,
+"start": 32.18,
+"end": 33.24,
 "words": [
 {
 "t": "bends",
-"s": 31.66,
-"e": 32.0,
+"s": 32.18,
+"e": 32.62,
 "hl": true,
 "emoji": null
 },
 {
 "t": "the",
-"s": 32.0,
-"e": 32.26,
+"s": 32.62,
+"e": 32.88,
 "hl": false,
 "emoji": null
 },
 {
 "t": "waves",
-"s": 32.26,
-"e": 32.68,
+"s": 32.88,
+"e": 33.24,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 33.06,
-"end": 34.1,
+"start": 33.24,
+"end": 34.28,
 "words": [
 {
 "t": "focusing",
-"s": 33.06,
-"e": 33.4,
+"s": 33.24,
+"e": 33.66,
 "hl": true,
 "emoji": null
 },
 {
 "t": "their",
-"s": 33.4,
-"e": 33.74,
+"s": 33.66,
+"e": 33.98,
 "hl": false,
 "emoji": null
 },
 {
 "t": "energy",
-"s": 33.74,
-"e": 34.1,
+"s": 33.98,
+"e": 34.28,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 34.1,
-"end": 35.68,
+"start": 34.28,
+"end": 35.26,
 "words": [
 {
 "t": "on",
-"s": 34.1,
-"e": 34.48,
+"s": 34.28,
+"e": 34.56,
 "hl": false,
 "emoji": null
 },
 {
 "t": "one",
-"s": 34.48,
-"e": 34.72,
+"s": 34.56,
+"e": 34.88,
 "hl": false,
 "emoji": null
 },
 {
 "t": "spot",
-"s": 34.72,
-"e": 35.12,
+"s": 34.88,
+"e": 35.26,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 35.68,
-"end": 36.52,
+"start": 35.26,
+"end": 36.32,
 "words": [
 {
 "t": "The",
-"s": 35.68,
-"e": 35.88,
+"s": 35.26,
+"e": 35.68,
 "hl": false,
 "emoji": null
 },
 {
 "t": "canyon",
-"s": 35.88,
-"e": 36.14,
+"s": 35.68,
+"e": 35.98,
 "hl": false,
 "emoji": null
 },
 {
 "t": "wave",
-"s": 36.14,
-"e": 36.52,
+"s": 35.98,
+"e": 36.32,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 36.52,
-"end": 37.78,
+"start": 36.32,
+"end": 37.16,
 "words": [
 {
 "t": "and",
-"s": 36.52,
-"e": 36.8,
+"s": 36.32,
+"e": 36.5,
 "hl": false,
 "emoji": null
 },
 {
 "t": "the",
-"s": 36.8,
-"e": 36.94,
+"s": 36.5,
+"e": 36.66,
 "hl": false,
 "emoji": null
 },
 {
 "t": "shelf",
-"s": 36.94,
-"e": 37.24,
+"s": 36.66,
+"e": 36.86,
 "hl": false,
 "emoji": null
 },
 {
 "t": "wave",
-"s": 37.24,
-"e": 37.78,
+"s": 36.86,
+"e": 37.16,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 37.78,
-"end": 38.88,
+"start": 37.16,
+"end": 38.52,
 "words": [
 {
 "t": "collide",
-"s": 37.78,
-"e": 38.22,
+"s": 37.16,
+"e": 37.62,
 "hl": true,
 "emoji": null
 },
 {
 "t": "and",
-"s": 38.22,
-"e": 38.54,
+"s": 37.62,
+"e": 38.12,
 "hl": false,
 "emoji": null
 },
 {
 "t": "stack",
-"s": 38.54,
-"e": 38.88,
+"s": 38.12,
+"e": 38.52,
 "hl": true,
 "emoji": null
 }
 ]
 },
 {
-"start": 38.88,
-"end": 40.5,
+"start": 38.52,
+"end": 39.88,
 "words": [
 {
 "t": "into",
-"s": 38.88,
-"e": 39.16,
+"s": 38.52,
+"e": 38.82,
 "hl": false,
 "emoji": null
 },
 {
 "t": "one",
-"s": 39.16,
-"e": 39.42,
+"s": 38.82,
+"e": 39.18,
 "hl": false,
 "emoji": null
 },
 {
 "t": "giant",
-"s": 39.42,
-"e": 39.78,
+"s": 39.18,
+"e": 39.58,
 "hl": true,
 "emoji": null
 },
 {
 "t": "peak",
-"s": 39.78,
-"e": 40.14,
+"s": 39.58,
+"e": 39.88,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 40.5,
-"end": 41.14,
+"start": 39.88,
+"end": 40.54,
 "words": [
 {
 "t": "while",
-"s": 40.5,
-"e": 40.72,
+"s": 39.88,
+"e": 40.14,
 "hl": false,
 "emoji": null
 },
 {
 "t": "a",
-"s": 40.72,
-"e": 40.84,
+"s": 40.14,
+"e": 40.3,
 "hl": false,
 "emoji": null
 },
 {
 "t": "current",
-"s": 40.84,
-"e": 41.14,
+"s": 40.3,
+"e": 40.54,
 "hl": true,
 "emoji": null
 }
 ]
 },
 {
-"start": 41.14,
-"end": 41.9,
+"start": 40.54,
+"end": 41.22,
 "words": [
 {
 "t": "pushes",
-"s": 41.14,
-"e": 41.56,
+"s": 40.54,
+"e": 40.9,
 "hl": false,
 "emoji": null
 },
 {
 "t": "back",
-"s": 41.56,
-"e": 41.9,
+"s": 40.9,
+"e": 41.22,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 41.9,
-"end": 43.12,
+"start": 41.22,
+"end": 42.74,
 "words": [
 {
 "t": "and",
-"s": 41.9,
-"e": 42.12,
+"s": 41.22,
+"e": 41.46,
 "hl": false,
 "emoji": null
 },
 {
 "t": "steepens",
-"s": 42.12,
-"e": 42.56,
+"s": 41.46,
+"e": 41.82,
 "hl": true,
 "emoji": null
 },
 {
 "t": "it",
-"s": 42.56,
-"e": 42.88,
+"s": 41.82,
+"e": 42.14,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 43.12,
-"end": 44.56,
+"start": 43.1,
+"end": 44.86,
 "words": [
 {
 "t": "Too",
-"s": 43.12,
-"e": 43.3,
+"s": 43.1,
+"e": 43.74,
 "hl": false,
 "emoji": null
 },
 {
 "t": "big",
-"s": 43.3,
-"e": 43.5,
+"s": 43.74,
+"e": 43.98,
 "hl": false,
 "emoji": null
 },
 {
 "t": "to",
-"s": 43.5,
-"e": 43.7,
+"s": 43.98,
+"e": 44.18,
 "hl": false,
 "emoji": null
 },
 {
 "t": "paddle",
-"s": 43.7,
-"e": 43.94,
+"s": 44.18,
+"e": 44.48,
 "hl": false,
 "emoji": null
 },
 {
 "t": "into",
-"s": 43.94,
-"e": 44.32,
+"s": 44.48,
+"e": 44.86,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 44.56,
-"end": 46.06,
+"start": 44.86,
+"end": 46.5,
 "words": [
 {
 "t": "so",
-"s": 44.56,
-"e": 44.84,
-"hl": false,
-"emoji": null
-},
-{
-"t": "surfers",
-"s": 44.84,
+"s": 44.86,
 "e": 45.32,
 "hl": false,
 "emoji": null
 },
 {
-"t": "get",
+"t": "surfers",
 "s": 45.32,
-"e": 45.5,
+"e": 45.8,
+"hl": false,
+"emoji": null
+},
+{
+"t": "get",
+"s": 45.8,
+"e": 45.96,
 "hl": false,
 "emoji": null
 },
 {
 "t": "towed",
-"s": 45.5,
-"e": 45.78,
+"s": 45.96,
+"e": 46.24,
 "hl": true,
 "emoji": null
 },
 {
 "t": "in",
-"s": 45.78,
-"e": 46.06,
+"s": 46.24,
+"e": 46.5,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 46.06,
-"end": 47.44,
+"start": 46.5,
+"end": 47.62,
 "words": [
 {
 "t": "by",
-"s": 46.06,
-"e": 46.32,
+"s": 46.5,
+"e": 46.7,
 "hl": false,
 "emoji": null
 },
 {
 "t": "jet",
-"s": 46.32,
-"e": 46.56,
+"s": 46.7,
+"e": 46.88,
 "hl": false,
 "emoji": null
 },
 {
 "t": "ski",
-"s": 46.56,
-"e": 46.84,
+"s": 46.88,
+"e": 47.16,
 "hl": false,
 "emoji": "🚤"
 }
 ]
 },
 {
-"start": 47.52,
-"end": 50.26,
+"start": 47.62,
+"end": 49.56,
 "words": [
 {
 "t": "On",
-"s": 47.52,
-"e": 47.66,
+"s": 47.62,
+"e": 47.82,
 "hl": false,
 "emoji": null
 },
 {
 "t": "Oct 29, 2020",
-"s": 47.66,
-"e": 49.66,
+"s": 47.82,
+"e": 49.56,
 "hl": true,
 "emoji": null
 }
 ]
 },
 {
-"start": 50.4,
-"end": 51.56,
+"start": 49.56,
+"end": 50.88,
 "words": [
 {
 "t": "Sebastian",
-"s": 50.4,
-"e": 50.54,
+"s": 49.56,
+"e": 50.3,
 "hl": false,
 "emoji": null
 },
 {
 "t": "Steudtner",
-"s": 51.34,
-"e": 51.56,
+"s": 50.3,
+"e": 50.88,
 "hl": true,
 "emoji": null
 }
 ]
 },
 {
-"start": 51.56,
-"end": 52.56,
+"start": 50.88,
+"end": 51.58,
 "words": [
 {
 "t": "rode",
-"s": 51.56,
-"e": 52.08,
+"s": 50.88,
+"e": 51.2,
 "hl": false,
 "emoji": null
 },
 {
 "t": "a",
-"s": 52.08,
-"e": 52.26,
+"s": 51.2,
+"e": 51.34,
 "hl": false,
 "emoji": null
 },
 {
 "t": "record",
-"s": 52.26,
-"e": 52.56,
+"s": 51.34,
+"e": 51.58,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 52.56,
-"end": 54.54,
+"start": 51.58,
+"end": 54.28,
 "words": [
 {
 "t": "26.21 m",
-"s": 52.56,
-"e": 54.54,
+"s": 51.58,
+"e": 53.68,
 "hl": true,
 "emoji": "🏆"
 }
 ]
 },
 {
-"start": 54.54,
-"end": 55.98,
+"start": 54.4,
+"end": 55.8,
 "words": [
 {
 "t": "Every",
-"s": 54.54,
-"e": 55.28,
+"s": 54.4,
+"e": 54.92,
 "hl": false,
 "emoji": null
 },
 {
 "t": "winter",
-"s": 55.28,
-"e": 55.66,
+"s": 54.92,
+"e": 55.34,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 55.98,
-"end": 56.82,
+"start": 55.8,
+"end": 56.66,
 "words": [
 {
 "t": "northwest",
-"s": 55.98,
-"e": 56.3,
+"s": 55.8,
+"e": 56.18,
 "hl": true,
 "emoji": null
 },
 {
 "t": "swells",
-"s": 56.3,
-"e": 56.82,
+"s": 56.18,
+"e": 56.66,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 56.82,
-"end": 58.16,
+"start": 56.66,
+"end": 58.24,
 "words": [
 {
 "t": "wake",
-"s": 56.82,
-"e": 57.08,
+"s": 56.66,
+"e": 56.92,
 "hl": false,
 "emoji": null
 },
 {
 "t": "the",
-"s": 57.08,
-"e": 57.26,
+"s": 56.92,
+"e": 57.1,
 "hl": false,
 "emoji": null
 },
 {
 "t": "canyon",
-"s": 57.26,
-"e": 57.54,
+"s": 57.1,
+"e": 57.34,
 "hl": false,
 "emoji": null
 },
 {
 "t": "up",
-"s": 57.54,
-"e": 57.94,
+"s": 57.34,
+"e": 57.76,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 58.16,
+"start": 58.24,
 "end": 59.12,
 "words": [
 {
 "t": "So",
-"s": 58.16,
-"e": 58.54,
+"s": 58.24,
+"e": 58.32,
 "hl": false,
 "emoji": null
 },
 {
 "t": "would",
-"s": 58.54,
-"e": 58.82,
+"s": 58.32,
+"e": 58.76,
 "hl": false,
 "emoji": null
 },
 {
 "t": "you",
-"s": 58.82,
-"e": 58.94,
+"s": 58.76,
+"e": 58.9,
 "hl": false,
 "emoji": null
 },
 {
 "t": "watch",
-"s": 58.94,
+"s": 58.9,
 "e": 59.12,
 "hl": false,
 "emoji": null
@@ -1292,53 +1292,53 @@
 },
 {
 "start": 59.12,
-"end": 59.76,
+"end": 59.62,
 "words": [
 {
 "t": "from",
 "s": 59.12,
-"e": 59.38,
+"e": 59.3,
 "hl": false,
 "emoji": null
 },
 {
 "t": "the",
-"s": 59.38,
-"e": 59.54,
+"s": 59.3,
+"e": 59.44,
 "hl": false,
 "emoji": null
 },
 {
 "t": "cliff",
-"s": 59.54,
-"e": 59.76,
+"s": 59.44,
+"e": 59.62,
 "hl": false,
 "emoji": null
 }
 ]
 },
 {
-"start": 59.76,
+"start": 59.62,
 "end": 99,
 "words": [
 {
 "t": "or",
-"s": 59.76,
-"e": 60.24,
+"s": 59.62,
+"e": 60.16,
 "hl": false,
 "emoji": null
 },
 {
 "t": "ride",
-"s": 60.24,
-"e": 60.52,
+"s": 60.16,
+"e": 60.38,
 "hl": true,
 "emoji": null
 },
 {
 "t": "it?",
-"s": 60.52,
-"e": 60.76,
+"s": 60.38,
+"e": 60.6,
 "hl": false,
 "emoji": "🤔"
 }
