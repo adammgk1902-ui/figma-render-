@@ -25,7 +25,7 @@ K.setup_render(sc, a, FRAMES, FPS, motion_blur=0.5)
 hdri = sorted(glob.glob(os.path.join(a.assets, "hdri", "*.hdr")) + glob.glob(os.path.join(a.assets, "hdri", "*.exr")))
 if not hdri:
     raise SystemExit("no HDRI in %s/hdri - run pro/fetch_assets.py first" % a.assets)
-K.world_hdri_gradient(sc, hdri[0], strength=0.9, rot_z=1.2, top=(0.16, 0.19, 0.24), horizon=(0.50, 0.55, 0.62))
+K.world_hdri_gradient(sc, hdri[0], strength=0.45, rot_z=1.2, top=(0.05, 0.06, 0.08), horizon=(0.20, 0.23, 0.27))
 
 # ---------------------------------------------------------------- the field: hex-packed copper spheres
 rnd = random.Random(7)
@@ -48,9 +48,11 @@ field = K.point_cloud("Field", pts)
 K.instance_on_points(field, proto, 0.97, 1.02, seed=3)
 
 # ---------------------------------------------------------------- lights: warm key, blue rim, soft top fill
-K.area_light("Key", (5.0, -3.0, 7.0), (0, 8, 0), power=2600, size=6, color=(1.0, 0.86, 0.72))
-K.area_light("Rim", (-6.0, 40.0, 5.0), (0, 6, 0), power=9000, size=10, color=(0.55, 0.70, 1.0))
-K.area_light("Top", (0.0, 10.0, 12.0), (0, 10, 0), power=1800, size=14, color=(0.85, 0.90, 1.0), shape="SQUARE")
+K.area_light("Key", (5.0, -3.0, 7.0), (0, 8, 0), power=700, size=6, color=(1.0, 0.86, 0.72))
+K.area_light("Rim", (-6.0, 40.0, 5.0), (0, 6, 0), power=2500, size=10, color=(0.55, 0.70, 1.0))
+# dark oxidised-copper underlay: the gaps between packed spheres read as depth, not as sky
+under = K.principled("Underlay", (0.08, 0.035, 0.02), metal=0.6, rough=0.6)
+bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 40, -0.32)); bpy.context.active_object.data.materials.append(under)
 
 # ---------------------------------------------------------------- camera: high wide plain -> dive to macro (one eased move)
 cam, tgt, foc = K.camera(sc, lens=32, fstop=1.4)
@@ -74,10 +76,10 @@ K.key_path(foc, FRAMES, lambda f: Vector(K.lerp3((0.0, 16.0, 0.0), HERO, K.ease_
 # lens breathes from 32 mm to 50 mm during the dive (feels like the macro push in the reference)
 for f in range(1, FRAMES + 1):
     cam.data.lens = K.lerp(32, 50, prog(f)); cam.data.keyframe_insert("lens", frame=f)
-    cam.data.dof.aperture_fstop = K.lerp(2.8, 1.2, prog(f)); cam.data.keyframe_insert("dof.aperture_fstop", frame=f)
+    cam.data.dof.aperture_fstop = K.lerp(2.8, 1.6, prog(f)); cam.data.keyframe_insert("dof.aperture_fstop", frame=f)
 
 # ---------------------------------------------------------------- red sparks: heat leaving the spheres
-spark_mat = K.emissive("Spark", (1.0, 0.16, 0.06), 60.0)
+spark_mat = K.emissive("Spark", (1.0, 0.16, 0.06), 25.0)
 rs = random.Random(11)
 SPARKS = 36
 for s in range(SPARKS):
@@ -98,7 +100,7 @@ for s in range(SPARKS):
     K.key_path(sp, FRAMES, scl, data_path="scale")
 
 # ---------------------------------------------------------------- compositor + render
-K.compositor(sc, mist=(6.0, 70.0), haze_color=(0.50, 0.55, 0.62), haze_amount=0.9, bloom=0.55, dispersion=0.01)
+K.compositor(sc, mist=(14.0, 80.0), haze_color=(0.20, 0.23, 0.27), haze_amount=0.75, bloom=0.5, bloom_threshold=3.0, dispersion=0.01)
 if a.track:
     hero = bpy.data.objects.new("HeroAnchor", None); sc.collection.objects.link(hero); hero.location = HERO
     K.write_track(sc, {"hero": hero, "spark_zone": (0.0, 9.0, 1.6)}, a.track, FPS)

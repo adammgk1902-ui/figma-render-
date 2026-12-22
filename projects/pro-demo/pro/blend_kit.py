@@ -19,6 +19,7 @@ from mathutils import Vector
 
 # ---------------------------------------------------------------- args
 def args():
+    """--still N renders one frame; the workflow's frame_list mode passes --start N --end N per runner."""
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     p = argparse.ArgumentParser()
     p.add_argument("--out", default="frames")
@@ -219,7 +220,9 @@ def key_path(ob, frames, fn, data_path="location"):
             for k in fc.keyframe_points: k.interpolation = "LINEAR"   # values are already eased per frame
 
 # ---------------------------------------------------------------- compositor: bloom + mist haze + lens dispersion
-def compositor(sc, mist=(4.0, 60.0), haze_color=(0.55, 0.60, 0.66), haze_amount=0.85, bloom=0.6, dispersion=0.012):
+def compositor(sc, mist=(4.0, 60.0), haze_color=(0.55, 0.60, 0.66), haze_amount=0.85, bloom=0.6, bloom_threshold=3.0, dispersion=0.012):
+    """bloom_threshold is in scene-linear units: keep it ABOVE the brightest metal highlight (3+) so only emitters
+    (sparks, LEDs) bloom. A threshold of 1 blooms every lit surface and washes the whole frame milky (demo v1 bug)."""
     vl = sc.view_layers[0]; vl.use_pass_mist = True
     sc.world.mist_settings.start, sc.world.mist_settings.depth = mist; sc.world.mist_settings.falloff = "QUADRATIC"
     sc.use_nodes = True; nt = sc.node_tree; nt.nodes.clear(); N, L = nt.nodes, nt.links
@@ -234,7 +237,7 @@ def compositor(sc, mist=(4.0, 60.0), haze_color=(0.55, 0.60, 0.66), haze_amount=
             g.glare_type = "BLOOM"          # Blender 4.2+
         except TypeError:
             g.glare_type = "FOG_GLOW"
-        g.quality = "HIGH"; g.threshold = 1.0; g.mix = bloom - 1.0     # mix -1..1 (0 = 50/50)
+        g.quality = "HIGH"; g.threshold = bloom_threshold; g.mix = bloom - 1.0     # mix -1..1 (0 = 50/50)
         try: g.size = 8
         except Exception: pass
         L.new(last, g.inputs["Image"]); last = g.outputs["Image"]

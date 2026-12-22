@@ -15,6 +15,7 @@ on:
       fps: {description: "output fps", required: true, default: "60"}
       pct: {description: "resolution % (50 = fast look-dev)", required: true, default: "100"}
       blender: {description: "Blender version (4.2 LTS line)", required: true, default: "4.2.5"}
+      frame_list: {description: "look-dev: only these frames, e.g. 20,80,140 (one runner each, no mp4)", required: false, default: ""}
 env:
   BL_DIR: /home/runner/blender
 jobs:
@@ -26,8 +27,9 @@ jobs:
         run: |
           python3 - <<'PY' >> $GITHUB_OUTPUT
           import json
-          F=int("${{ inputs.frames }}"); N=int("${{ inputs.chunks }}"); s=-(-F//N)
-          r=[{"i":i,"a":i*s+1,"b":min(F,(i+1)*s)} for i in range(N) if i*s<F]
+          F=int("${{ inputs.frames }}"); N=int("${{ inputs.chunks }}"); s=-(-F//N); L="${{ inputs.frame_list }}".strip()
+          if L: r=[{"i":i,"a":int(f),"b":int(f)} for i,f in enumerate(L.split(","))]
+          else: r=[{"i":i,"a":i*s+1,"b":min(F,(i+1)*s)} for i in range(N) if i*s<F]
           print("matrix="+json.dumps({"include":r}))
           PY
   render:
@@ -77,16 +79,20 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           ls parts/frames | head -3; ls parts/frames | wc -l
-          ffmpeg -y -loglevel error -framerate ${{ inputs.fps }} -start_number 1 -i parts/frames/%04d.png \
-            -c:v libx264 -preset slow -crf 12 -pix_fmt yuv420p -movflags +faststart shot.mp4
+          if [ -z "${{ inputs.frame_list }}" ]; then
+            ffmpeg -y -loglevel error -framerate ${{ inputs.fps }} -start_number 1 -i parts/frames/%04d.png \
+              -c:v libx264 -preset slow -crf 12 -pix_fmt yuv420p -movflags +faststart shot.mp4
+          else
+            cp "$(ls parts/frames/*.png | head -1)" shot.png; echo "look-dev frames only" > shot.mp4.txt
+          fi
           (cd parts && zip -qr ../frames_png.zip frames)
           cp parts/track.json . 2>/dev/null || echo '{}' > track.json
           cp parts/LICENSES.md . 2>/dev/null || true
           ls -la
       - uses: actions/upload-artifact@v4
-        with: {name: shot, path: "shot.mp4\ntrack.json\nLICENSES.md", retention-days: 7}
+        with: {name: shot, path: "shot.mp4\ntrack.json\nLICENSES.md\nframes_png.zip", retention-days: 7, if-no-files-found: warn}
       - name: publish release (public download)
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          F="shot.mp4 track.json frames_png.zip"; [ -f LICENSES.md ] && F="$F LICENSES.md"
+          F="track.json frames_png.zip"; [ -f shot.mp4 ] && F="$F shot.mp4"; [ -f LICENSES.md ] && F="$F LICENSES.md"
           gh release create "blender-${{ github.run_id }}" $F -R "${{ github.repository }}" -t "blender ${{ inputs.script }} ${{ github.run_id }}" -n "Pro-tier shot"
