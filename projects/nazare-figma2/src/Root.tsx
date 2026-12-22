@@ -9,5 +9,6 @@ const Win: React.FC<{a: number}> = ({a}) => <Sequence from={-a} layout="none"><V
 const Test: React.FC = () => (<Series>{TEST_WIN.map(([a, n], i) => <Series.Sequence key={i} durationInFrames={n}><Win a={a} /></Series.Sequence>)}</Series>);
 export const Root: React.FC = () => (<>
   <Composition id="NazareFigma2" component={Video} durationInFrames={NFRAMES} fps={60} width={1080} height={1920} />
+  <Composition id="NazTest3" component={() => <Win a={1626} />} durationInFrames={60} fps={60} width={1080} height={1920} />
   <Composition id="NazTest" component={Test} durationInFrames={TEST_WIN.reduce((s, w) => s + w[1], 0)} fps={60} width={1080} height={1920} />
 </>);

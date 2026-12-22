@@ -180,6 +180,9 @@ const Inner: React.FC<{p: number; sec: number}> = ({p, sec}) => {
   }
   // ---- cutaway cap: section profile at zcut ----
   const showCap = zcut > -125;
+  // v3: when the cut plane has just overtaken the lens, the rock section sits a metre in front of it and filled the frame
+  // (the dark pop at ~27.42 s). Fade the section cap in as the plane recedes instead of slamming it into the lens.
+  { const dz0 = zcut - cpos.z; const capVis = dz0 < -1 ? 1 : ss(3, 16, dz0); capMat.transparent = capVis < 0.999; capMat.opacity = capVis; capMat.depthWrite = capVis > 0.5; }
   const capGeo = useMemo(() => ({g: new THREE.BufferGeometry(), w: new THREE.BufferGeometry()}), []);
   if (showCap) {
     const prof = new THREE.Shape(); const wsh = new THREE.Shape(); const N = 220; const xs0 = -125, xs1 = 125;

@@ -106,7 +106,7 @@ export const s5Rig = (p: number, sec: number, spr: number, qa = 0) => {
   const hands = new THREE.Vector3(0.78, 1.02, 0.28).applyQuaternion(qS).add(posS);
   const dRel = Math.max(0, s - REL);
   const trail = posK.clone().add(fwdK.clone().normalize().multiplyScalar(-ROPE * 0.92)); trail.y = Math.max(trail.y, 0.05);
-  const handle = towed ? hands : hands.clone().lerp(trail, ease('power2.out')(cl(dRel / 0.9))); // the released handle swings back on the rope
+  const handle = towed ? hands : hands.clone().lerp(trail, ease('power1.inOut')(cl(dRel / 1.2))); // the released handle swings back on the rope
 
   // ---- camera: opening on the peak → chase behind the surfer → 90° orbit out to the side → tracking down the face
   // (tracks the SMOOTHED rider tables, wider kernel: the camera operator follows the line, not every wobble)
