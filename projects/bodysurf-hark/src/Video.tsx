@@ -225,8 +225,8 @@ const Anchor: React.FC<AnchorProps> = ({t, inv, labels, gravity, mystery, slope,
       </g>
 
       {/* labels */}
-      {leader(300, 486, 528, 372, labels.wave)}
-      {labelCard(36, 486, 'WAVE FACE', 'moving slope', labels.wave)}
+      {leader(330, 486, 528, 372, labels.wave)}
+      {labelCard(74, 486, 'WAVE FACE', 'moving slope', labels.wave)}
       {leader(742, 238, 648, 352, labels.hull)}
       {labelCard(742, 212, 'BODY = HULL', 'stiff, planing', labels.hull, true)}
       {leader(726, 648, 792, 520, labels.arm)}
@@ -508,10 +508,14 @@ export const Video: React.FC = () => {
           <MonoLabel>θ ≈ 25° illustrative</MonoLabel>
         </div>
         <div style={{color: WHITE, fontSize: 52, fontWeight: 800, marginTop: 12, letterSpacing: -1}}>
-          Gravity, along the slope: <span style={{color: ORANGE}}>g·sinθ</span>
+          {t < T.gravity - 0.15 ? (
+            <>That something is <span style={{color: ORANGE}}>[???]</span></>
+          ) : (
+            <>Gravity, along the slope: <span style={{color: ORANGE}}>g·sinθ</span></>
+          )}
         </div>
-        <Bar label="g (full gravity)" value="9.8 m/s²" frac={1} color={GREY} k={ss(15.6, 16.5, t)} />
-        <Bar label="g·sin25° downslope" value="4.1 m/s²" frac={Math.sin((25 * Math.PI) / 180)} color={ORANGE} k={ss(T.gravity - 0.3, T.gravity + 0.6, t)} />
+        <Bar label={t < T.gravity - 0.15 ? '[???] (full pull)' : 'g (full gravity)'} value={t < T.gravity - 0.15 ? '[???]' : '9.8 m/s²'} frac={1} color={GREY} k={ss(15.6, 16.5, t)} />
+        <Bar label={t < T.gravity - 0.15 ? '[???] downslope' : 'g·sin25° downslope'} value={t < T.gravity - 0.15 ? '[???]' : '4.1 m/s²'} frac={Math.sin((25 * Math.PI) / 180)} color={ORANGE} k={ss(15.9, 16.8, t)} />
       </Card>
 
       {/* S7 proof + safety */}
