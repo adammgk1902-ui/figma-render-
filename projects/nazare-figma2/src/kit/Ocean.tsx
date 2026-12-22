@@ -6,6 +6,7 @@
 // Shared GLSL (WATER_GLSL) is also used by BigWave so the wave and the sea shade identically (no seams).
 import React, {useLayoutEffect, useMemo} from 'react';
 import * as THREE from 'three';
+import {smoothOn} from './motion';
 import {useThree} from '@react-three/fiber';
 
 export type V3 = [number, number, number];
@@ -220,7 +221,7 @@ export const Ocean: React.FC<{preset?: keyof typeof SKY | SkyPreset; t: number; 
   setPresetUniforms(mat.uniforms, p);
   const u = mat.uniforms; u.uTime.value = t; u.uAmp.value = amp; u.uCam.value.copy(camera.position); u.uFoamK.value = foam;
   if (hole) { u.uHole.value.set(hole.x, hole.z0, hole.z1, hole.halfW); u.uHoleOn.value = 1; } else u.uHoleOn.value = 0;
-  const snap = 8; const cx = Math.round(center[0] / snap) * snap, cz = Math.round(center[1] / snap) * snap;
+  const cx = center[0], cz = center[1]; // continuous recentre: an 8 m snap re-sampled the whole non-uniform grid and popped the sea
   return <mesh geometry={geo} material={mat} position={[cx, 0, cz]} frustumCulled={false} renderOrder={-5} />;
 };
 
@@ -229,7 +230,7 @@ export const Ocean: React.FC<{preset?: keyof typeof SKY | SkyPreset; t: number; 
 const _c = new Map<string, THREE.CatmullRomCurve3>();
 const curve = (pts: V3[]) => { const k = JSON.stringify(pts); let c = _c.get(k); if (!c) { c = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)), false, 'centripetal'); _c.set(k, c); } return c; };
 export const camAt = (pos: V3[], look: V3[], s: number, t: number, shake = 0.15) => {
-  const P = curve(pos).getPoint(Math.min(1, Math.max(0, s))); const L = curve(look).getPoint(Math.min(1, Math.max(0, s)));
+  const sc = Math.min(1, Math.max(0, s)); const P = smoothOn(curve(pos), sc, 0.06); const L = smoothOn(curve(look), sc, 0.08); shake *= 0.7; // kernel-smoothed through the control points
   const n = (a: number, b: number, c: number) => Math.sin(t * a + c) * 0.6 + Math.sin(t * b + c * 2.3) * 0.4;
   P.x += n(0.71, 1.93, 0.3) * shake; P.y += n(0.83, 2.21, 1.1) * shake * 0.7; P.z += n(0.57, 1.67, 2.2) * shake * 0.5;
   L.x += n(0.63, 1.41, 3.1) * shake * 1.4; L.y += n(0.77, 1.79, 4.2) * shake;

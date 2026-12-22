@@ -12,6 +12,7 @@ import {Atmosphere, Ocean, CamRig, SKY, SkyPreset} from '../kit/Ocean';
 const PRE: SkyPreset = {...SKY.storm, deep: '#06222a', scatter: '#147466'};
 import {BigWave, waveHole, facePoint, WaveProps, Puffs, Puff} from '../kit/BigWave';
 import {Surfer} from '../naz/Surfer';
+import {smoothOn} from '../kit/motion';
 import {Surfboard, Building} from '../naz/Props';
 import {cl, sm, mix, rng, basisQuat, pathTimer, curve, handheld, PresetEnv, Underwater, V3, springK} from '../naz/util';
 
@@ -22,8 +23,8 @@ const BLD: V3 = [-24, 0, 36]; // building footprint centre (it stands in the wat
 const CPOS: V3[] = [[42, 3, 106], [36, 8, 92], [27, 17, 76], [17, 27, 60], [10, 32, 47], [6, 22, 43], [3, 7.5, 47], [1.5, -0.8, 50.5], [0.5, -6, 53]];
 const CLOOK: V3[] = [[-13, 12, 30], [-10, 14, 26], [-5, 19, 18], [-1, 25, 8], [0, 23, 16], [2, 9, 72], [1, 1, 84], [0, -3.5, 82], [0, -8, 80]];
 // p at which the lens breaks the surface (measured from the path; keep in sync if the spline changes)
-const PCROSS = 0.94;
 const timer = pathTimer((p) => 0.32 + 0.68 * sm(0, 0.12, p) - 0.5 * Math.exp(-(((p - 0.6) / 0.07) ** 2)) + 1.7 * Math.pow(sm(0.6, 1, p), 1.4));
+const PCROSS = (() => { for (let i = 0; i <= 2000; i++) { const q = i / 2000; if (smoothOn(curve(CPOS), timer(q), 0.045).y < 0) return q; } return 0.94; })(); // measured on the smoothed path
 
 const surferPath = (sec: number) => ({x: -8 + 3.6 * sec, f: 0.42 + 0.3 * Math.cos(0.9 * sec + 0.4), carve: -Math.cos(0.9 * sec + 0.4) * 0.85});
 
@@ -35,7 +36,7 @@ const Inner: React.FC<{p: number; sec: number; fps: number; durSec: number}> = (
 
   // ---- camera: eased spline + whip-pan settle (yaw spring) + handheld drift that calms underwater
   const s = timer(p);
-  const P = curve(CPOS).getPoint(s); const L = curve(CLOOK).getPoint(s);
+  const P = smoothOn(curve(CPOS), s, 0.045); const L = smoothOn(curve(CLOOK), s, 0.06);
   P.z += zw; L.z += zw;
   const shake = 0.22 * (1 - sm(0.85, 0.95, p)) + 0.05;
   P.add(handheld(sec, shake)); L.add(handheld(sec + 3.3, shake * 1.4));
@@ -43,7 +44,7 @@ const Inner: React.FC<{p: number; sec: number; fps: number; durSec: number}> = (
   const roll = -0.05 * Math.sin(sm(0.55, 0.9, p) * Math.PI) + 0.03 * (1 - springK(sec, 1.1, 0.55));
   const fov = mix(46, 52, sm(0.6, 0.9, p));
   const under = cl(-P.y / 1.2);
-  console.error('CAM', p.toFixed(3), s.toFixed(3), P.toArray().map((v) => v.toFixed(1)).join(','), L.toArray().map((v) => v.toFixed(1)).join(','));
+  if (0) console.error('CAM', p.toFixed(3), s.toFixed(3), P.toArray().map((v) => v.toFixed(1)).join(','), L.toArray().map((v) => v.toFixed(1)).join(','));
 
   // ---- surfer on the face
   const sp = surferPath(sec), sp2 = surferPath(sec + 0.05);

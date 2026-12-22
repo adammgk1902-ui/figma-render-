@@ -3,6 +3,7 @@
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {useThree} from '@react-three/fiber';
+import {timedArcTrack} from '../kit/motion';
 
 export type V3 = [number, number, number];
 export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -287,18 +288,12 @@ export const monotone = (ts: number[], vs: number[], z0 = false, z1 = false) => 
   };
 };
 // camera track: positions + targets on CatmullRom splines, timed by keys with (optional) zero end-velocity
-export const makeTrack = (keys: {t: number; pos: V3; look: V3}[], easeIn = false, easeOut = true) => {
-  const pc = new THREE.CatmullRomCurve3(keys.map((k) => new THREE.Vector3(...k.pos)), false, 'centripetal');
-  const lc = new THREE.CatmullRomCurve3(keys.map((k) => new THREE.Vector3(...k.look)), false, 'centripetal');
-  const n = keys.length; const ts = keys.map((k) => k.t), us = keys.map((_, i) => i / (n - 1));
-  const mono = monotone(ts, us, easeIn, easeOut);
-  return (p: number) => { const u = clamp(mono(clamp(p, ts[0], ts[n - 1]))); return {pos: pc.getPoint(u), look: lc.getPoint(u)}; };
-};
-export const handheld = (t: number, amp = 0.25, seed = 0): V3 => [
+export const makeTrack = (keys: {t: number; pos: V3; look: V3}[], easeIn = false, easeOut = true) => timedArcTrack(keys, easeIn, easeOut);
+export const handheld = (t: number, amp0 = 0.25, seed = 0): V3 => { const amp = amp0 * 0.7; return [
   amp * (Math.sin(t * 0.71 + seed) * 0.6 + Math.sin(t * 1.93 + seed * 2.1) * 0.3 + Math.sin(t * 3.7 + seed) * 0.1),
   amp * (Math.sin(t * 0.53 + seed * 1.3) * 0.6 + Math.sin(t * 2.31 + seed) * 0.3 + Math.sin(t * 4.1) * 0.1),
   amp * (Math.sin(t * 0.61 + seed * 0.7) * 0.6 + Math.sin(t * 1.47 + seed) * 0.4),
-];
+]; };
 // sets camera; up vector; shifts the image down by `shiftPx` (keeps caption band clear)
 export const Cam: React.FC<{pos: THREE.Vector3; look: THREE.Vector3; up?: V3; fov: number; shiftPx?: number; roll?: number}> = ({pos, look, up = [0, 1, 0], fov, shiftPx = 0, roll = 0}) => {
   const {camera} = useThree(); const c = camera as THREE.PerspectiveCamera;

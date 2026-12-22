@@ -10,6 +10,7 @@ import {Atmosphere, Ocean, CamRig, camAt, cl, sm, smoother, mix, rng, V3} from '
 import {BigWave, WaveProps, facePoint, Puffs, Puff} from '../kit/BigWave';
 import {Coast} from '../kit/Coast';
 import {Surfer} from '../kit/People';
+import {speedTimer, ramp} from '../kit/motion';
 
 const PRESET = 'storm' as const;
 const COAST: V3 = [-60, 0, 10];
@@ -17,7 +18,7 @@ const POS: V3[] = [[-44, 3.4, 330], [-26, 3.6, 240], [4, 4.3, 160], [50, 6.5, 12
 const LOOK: V3[] = [[-30, 15, -60], [-8, 16, -60], [10, 18, -58], [14, 21, -52], [8, 21, -50]];
 const WHIP0 = 0.86; // whip pan starts here (fraction of dur)
 const yawAt = (u: number) => 1.3 * Math.pow(cl((u - WHIP0) / (1 - WHIP0)), 2.6);
-const pathS = (u: number) => 1 - Math.pow(1 - cl(u / 0.9), 2.1); // fast start, decelerating into the crane (inertia)
+const pathS = speedTimer((u) => (0.3 + 0.7 * ramp(0, 0.08, u, 'sine.out')) * Math.pow(1 - cl(u / 0.9), 1.1)); // GSAP-eased launch, inertial deceleration into the crane
 
 export const waveS1 = (u: number, sec: number, dur: number): WaveProps => ({
   preset: PRESET, t: 30 + sec, height: 26, width: 230, progress: 0.18 + 0.5 * smoother(cl(u / 0.97)), position: [25, 0, -80], travel: 55, rate: 0.6 / (dur / 60), sprayBright: 0.62,

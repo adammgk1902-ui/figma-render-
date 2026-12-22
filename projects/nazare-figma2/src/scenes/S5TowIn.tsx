@@ -12,6 +12,7 @@ import {BigWave, waveHole, facePoint, WaveProps, Puffs, Puff} from '../kit/BigWa
 import {Surfer} from '../naz/Surfer';
 import {Surfboard, JetSki, SKI_SEAT, SKI_TOW} from '../naz/Props';
 import {cl, sm, mix, rng, basisQuat, handheld, PresetEnv, gerstJS, springK, V3} from '../naz/util';
+import {mono, smoothT, ease} from '../kit/motion';
 
 const PRE: SkyPreset = {...SKY.storm, deep: '#06222a', scatter: '#147466'};
 const H = 26, W = 300, TRAVEL = 30, P0 = 0.18, P1 = 0.66;
@@ -21,11 +22,11 @@ const ROPE = 12;
 const AMP = 0.55; // calmer swell in the trough in front of the wave
 
 // smooth keyframe interpolation (cosine between keys: zero velocity at keys → weighty, never linear)
-const keys = (k: [number, number][], x: number) => {
-  if (x <= k[0][0]) return k[0][1];
-  for (let i = 0; i < k.length - 1; i++) if (x <= k[i + 1][0]) { const a = (x - k[i][0]) / (k[i + 1][0] - k[i][0]); const e = 0.5 - 0.5 * Math.cos(a * Math.PI); return mix(k[i][1], k[i + 1][1], e); }
-  return k[k.length - 1][1];
-};
+// keyframe interpolation: monotone C1 cubic through the keys (velocity carries through each key, eases to rest only at
+// turning points), replacing the cosine-per-segment keys that stopped the riders dead at every key (stop-go stutter)
+const _mk = new Map<[number, number][], (x: number) => number>();
+const keys = (k: [number, number][], x: number) => { let f = _mk.get(k); if (!f) { f = mono(k.map((q) => q[0]), k.map((q) => q[1]), true, true); _mk.set(k, f); } return f(x); };
+const smax = (a: number, b: number, w = 0.8) => 0.5 * (a + b + Math.sqrt((a - b) * (a - b) + w * w)); // soft max: no kink when the camera meets the swell
 // Catmull-Rom through keys (keeps velocity through the keys: for paths that must not stop)
 const crKeys = (k: [number, number][], x: number) => {
   if (x <= k[0][0]) return k[0][1]; if (x >= k[k.length - 1][0]) return k[k.length - 1][1];
@@ -56,7 +57,7 @@ const Rope: React.FC<{a: THREE.Vector3; b: THREE.Vector3; sag: number}> = ({a, b
   return <mesh geometry={geo}><meshPhysicalMaterial color="#E6C02A" roughness={0.6} sheen={0.5} /></mesh>;
 };
 
-const Inner: React.FC<{p: number; sec: number; qa?: number}> = ({p, sec, qa = 0}) => {
+const Inner: React.FC<{p: number; sec: number; spr: number; qa?: number}> = ({p, sec, spr, qa = 0}) => {
   const s = p * T; // choreography time
   const t = 40 + sec;
   const prog = mix(P0, P1, sm(0, 1, p) * 0.35 + p * 0.65);
@@ -111,17 +112,21 @@ const Inner: React.FC<{p: number; sec: number; qa?: number}> = ({p, sec, qa = 0}
     puffs.push({x: posS.x - fwdS.x * 7 * age, y: posS.y + 0.5 + 2.6 * age * Math.abs(carve) - 2.2 * age * age, z: posS.z + ss.n.z * (0.5 + 2.2 * age), size: 0.6 + 2.4 * age, a: 0.5 * (1 - age) * Math.abs(carve), rot: sd[2] * 6, tile: i % 4}); }
 
   // ---- camera: opening on the peak → chase behind the surfer → 90° orbit out to the side → tracking down the face
-  const target = posS.clone().lerp(posK, towed ? 0.45 : 0.1 * (1 - sm(REL, REL + 1.5, s)));
+  const wpAt = (s2: number): WaveProps => { const p2 = cl(s2 / T); return {...wp, t: t + (s2 - s) * spr, progress: mix(P0, P1, sm(0, 1, p2) * 0.35 + p2 * 0.65)}; };
+  const surfA = (s2: number) => { const w2 = wpAt(s2); const o = surfaceAt(w2, xSurf(s2), keys(F_SURF, s2), w2.t); return o.p.clone().add(o.n.clone().multiplyScalar(0.28)); };
+  const skiA = (s2: number) => { const w2 = wpAt(s2); const o = surfaceAt(w2, xSki(s2), keys(F_SKI, s2), w2.t); return o.p.clone().setY(o.p.y + 0.12); };
+  const posSc = smoothT(surfA, s, 0.45, 0, T), posKc = smoothT(skiA, s, 0.45, 0, T);
+  const target = posSc.clone().lerp(posKc, towed ? 0.45 : 0.1 * (1 - sm(REL, REL + 1.5, s)));
   const wOpen = 1 - sm(0.2, 1.8, s); // first moments: wider, higher, looking at the rising peak
   const wOrbit = sm(REL - 0.6, REL + 2.2, s); // chase → side
-  const ang = wOrbit * Math.PI * 0.74;
+  const ang = ease('sine.inOut')(cl((s - (REL - 0.6)) / 2.8)) * Math.PI * 0.74; // GSAP sine.inOut swing out to the side
   const wPull = sm(0.72 * T, T, s); // closing pull-back for the record beat
   const R = mix(9.5, 16, wOrbit) + 9 * wPull, hgt = mix(3.0, 6.5, wOrbit) + 3.5 * wPull;
   const camOff = new THREE.Vector3(-Math.cos(ang) * R, hgt, Math.sin(ang) * R + 2.2 * (1 - wOrbit));
   camOff.lerp(new THREE.Vector3(-16, 7, 8), wOpen);
-  const Pc = posS.clone().add(camOff);
-  Pc.y = Math.max(Pc.y, gerstJS(Pc.x, Pc.z, t, AMP).y + 1.6);
-  const lookSide = posS.clone().add(new THREE.Vector3(-7.5 - 3 * wPull, 2.8 + 4 * wPull, -4));
+  const Pc = posSc.clone().add(camOff);
+  Pc.y = smax(Pc.y, gerstJS(Pc.x, Pc.z, t, AMP).y + 1.6);
+  const lookSide = posSc.clone().add(new THREE.Vector3(-7.5 - 3 * wPull, 2.8 + 4 * wPull, -4));
   const Lc = target.clone().add(new THREE.Vector3(5, 1.6, -1.5)).lerp(lookSide, wOrbit).lerp(new THREE.Vector3(0, 14, TRAVEL * prog), wOpen * 0.6);
   Pc.add(handheld(sec, 0.12 + 0.18 * (1 - wOrbit))); Lc.add(handheld(sec + 2.1, 0.18));
   if (qa === 1) { Pc.copy(posS).add(new THREE.Vector3(2.2, 1.6, 3.6).applyQuaternion(qS)); Lc.copy(posS).add(new THREE.Vector3(0, 1.0, 0).applyQuaternion(qS)); } // QA only: surfer close-up
@@ -155,7 +160,7 @@ export const S5TowIn: React.FC<{dur: number; qa?: number}> = ({dur, qa = 0}) => 
   return (
     <AbsoluteFill style={{background: '#0B0E14'}}>
       <ThreeCanvas width={1080} height={1920} gl={{antialias: true, preserveDrawingBuffer: true}} camera={{fov: 54, near: 0.3, far: 6000, position: [-120, 6, 40]}}>
-        <Inner p={p} sec={sec} qa={qa} />
+        <Inner p={p} sec={sec} spr={(Math.max(1, dur - 1) / fps) / T} qa={qa} />
       </ThreeCanvas>
       <AbsoluteFill style={{pointerEvents: 'none', background: 'radial-gradient(ellipse 90% 75% at 50% 50%, rgba(0,0,0,0) 58%, rgba(5,7,12,0.55) 100%)'}} />
     </AbsoluteFill>

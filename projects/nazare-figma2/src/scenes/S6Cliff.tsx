@@ -10,13 +10,14 @@ import {Atmosphere, Ocean, CamRig, camAt, cl, sm, smoother, mix, rng, V3} from '
 import {BigWave, WaveProps, Puffs, Puff} from '../kit/BigWave';
 import {Coast, FORT_Y} from '../kit/Coast';
 import {Spectator} from '../kit/People';
+import {speedTimer, ramp} from '../kit/motion';
 
 const PRESET = 'golden' as const;
 const COAST: V3 = [-45, 0, 40];
 const WAVE: V3 = [25, 0, -80];
 const POS: V3[] = [[58, 9, 10], [30, 24, 62], [-30, 50, 110], [-100, 80, 124], [-144, 95, 118]];
 const LOOK: V3[] = [[24, 15, -56], [18, 13, -58], [10, 11, -50], [3, 10, -36], [0, 10, -30]];
-const pathS = (u: number) => smoother(cl(u / 0.82)) * 0.92 + cl(u / 0.82) * 0.08; // slow in, long glide, settle (no hard stop)
+const pathS = speedTimer((u) => ramp(0, 0.3, u, 'sine.inOut') * (1 - ramp(0.4, 0.86, u, 'sine.inOut')) + 0.015 * (1 - ramp(0.8, 1, u, 'sine.inOut'))); // GSAP sine.inOut: slow in, long glide, soft settle
 
 type Spec = {p: V3; r: number; m: 'm1' | 'f1'; pose: 'stand' | 'point' | 'phone' | 'armsCrossed'; s: number; ph: number};
 export const S6Cliff: React.FC<{dur: number}> = ({dur}) => {

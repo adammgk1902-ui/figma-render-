@@ -39,7 +39,7 @@ export const pathTimer = (v: (p: number) => number, n = 400) => {
 };
 const CURVES = new Map<string, THREE.CatmullRomCurve3>();
 export const curve = (pts: V3[]) => { const k = JSON.stringify(pts); let c = CURVES.get(k); if (!c) { c = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)), false, 'centripetal'); CURVES.set(k, c); } return c; };
-export const handheld = (t: number, amt: number) => { const n = (a: number, b: number, c: number) => Math.sin(t * a + c) * 0.6 + Math.sin(t * b + c * 2.3) * 0.4; return new THREE.Vector3(n(0.71, 1.93, 0.3) * amt, n(0.83, 2.21, 1.1) * amt * 0.7, n(0.57, 1.67, 2.2) * amt * 0.5); };
+export const handheld = (t: number, amt0: number) => { const amt = amt0 * 0.7; const n = (a: number, b: number, c: number) => Math.sin(t * a + c) * 0.6 + Math.sin(t * b + c * 2.3) * 0.4; return new THREE.Vector3(n(0.71, 1.93, 0.3) * amt, n(0.83, 2.21, 1.1) * amt * 0.7, n(0.57, 1.67, 2.2) * amt * 0.5); };
 
 // PMREM environment from the kit's sky preset (so the PBR wetsuits, hull and glass reflect the same sky). No dome drawn.
 export const PresetEnv: React.FC<{preset: keyof typeof SKY | SkyPreset; intensity?: number}> = ({preset, intensity = 0.8}) => {
