@@ -1,0 +1,692 @@
+[
+ {
+  "start": 0.12,
+  "end": 1.459,
+  "words": [
+   {
+    "text": "Why",
+    "s": 0.12,
+    "e": 0.597,
+    "hl": false
+   },
+   {
+    "text": "is",
+    "s": 0.597,
+    "e": 0.891,
+    "hl": false
+   },
+   {
+    "text": "bodysurfing",
+    "s": 0.891,
+    "e": 1.459,
+    "hl": true
+   }
+  ]
+ },
+ {
+  "start": 1.459,
+  "end": 2.487,
+  "words": [
+   {
+    "text": "better",
+    "s": 1.459,
+    "e": 1.9,
+    "hl": true
+   },
+   {
+    "text": "than",
+    "s": 1.9,
+    "e": 2.212,
+    "hl": false
+   },
+   {
+    "text": "swimming?",
+    "s": 2.212,
+    "e": 2.487,
+    "hl": false
+   }
+  ]
+ },
+ {
+  "start": 2.982,
+  "end": 3.57,
+  "words": [
+   {
+    "text": "Wait",
+    "s": 2.982,
+    "e": 3.184,
+    "hl": false
+   },
+   {
+    "text": "for",
+    "s": 3.184,
+    "e": 3.404,
+    "hl": false
+   },
+   {
+    "text": "its",
+    "s": 3.404,
+    "e": 3.57,
+    "hl": false
+   }
+  ]
+ },
+ {
+  "start": 3.57,
+  "end": 4.377,
+  "words": [
+   {
+    "text": "hidden",
+    "s": 3.57,
+    "e": 3.9,
+    "hl": false
+   },
+   {
+    "text": "engine.",
+    "s": 3.9,
+    "e": 4.377,
+    "hl": true
+   }
+  ]
+ },
+ {
+  "start": 4.982,
+  "end": 5.68,
+  "words": [
+   {
+    "text": "Swimming,",
+    "s": 4.982,
+    "e": 5.111,
+    "hl": false
+   },
+   {
+    "text": "you",
+    "s": 5.294,
+    "e": 5.441,
+    "hl": false
+   },
+   {
+    "text": "fight",
+    "s": 5.441,
+    "e": 5.68,
+    "hl": false
+   }
+  ]
+ },
+ {
+  "start": 5.68,
+  "end": 6.744,
+  "words": [
+   {
+    "text": "drag",
+    "s": 5.68,
+    "e": 5.992,
+    "hl": true
+   },
+   {
+    "text": "every",
+    "s": 5.992,
+    "e": 6.414,
+    "hl": false
+   },
+   {
+    "text": "stroke.",
+    "s": 6.414,
+    "e": 6.744,
+    "hl": false
+   }
+  ]
+ },
+ {
+  "start": 7.166,
+  "end": 7.735,
+  "words": [
+   {
+    "text": "Catch",
+    "s": 7.166,
+    "e": 7.349,
+    "hl": false
+   },
+   {
+    "text": "a",
+    "s": 7.349,
+    "e": 7.514,
+    "hl": false
+   },
+   {
+    "text": "wave,",
+    "s": 7.514,
+    "e": 7.735,
+    "hl": true
+   }
+  ]
+ },
+ {
+  "start": 7.973,
+  "end": 8.872,
+  "words": [
+   {
+    "text": "stiffen",
+    "s": 7.973,
+    "e": 8.267,
+    "hl": false
+   },
+   {
+    "text": "up,",
+    "s": 8.267,
+    "e": 8.469,
+    "hl": false
+   },
+   {
+    "text": "arm",
+    "s": 8.707,
+    "e": 8.872,
+    "hl": false
+   }
+  ]
+ },
+ {
+  "start": 8.872,
+  "end": 10.028,
+  "words": [
+   {
+    "text": "forward:",
+    "s": 8.872,
+    "e": 9.184,
+    "hl": false
+   },
+   {
+    "text": "your",
+    "s": 9.496,
+    "e": 9.68,
+    "hl": false
+   },
+   {
+    "text": "body",
+    "s": 9.68,
+    "e": 10.028,
+    "hl": false
+   }
+  ]
+ },
+ {
+  "start": 10.028,
+  "end": 10.726,
+  "words": [
+   {
+    "text": "becomes",
+    "s": 10.028,
+    "e": 10.359,
+    "hl": false
+   },
+   {
+    "text": "a",
+    "s": 10.359,
+    "e": 10.542,
+    "hl": false
+   },
+   {
+    "text": "hull.",
+    "s": 10.542,
+    "e": 10.726,
+    "hl": true
+   }
+  ]
+ },
+ {
+  "start": 11.111,
+  "end": 11.881,
+  "words": [
+   {
+    "text": "Its",
+    "s": 11.111,
+    "e": 11.331,
+    "hl": false
+   },
+   {
+    "text": "face",
+    "s": 11.331,
+    "e": 11.625,
+    "hl": false
+   },
+   {
+    "text": "is",
+    "s": 11.625,
+    "e": 11.881,
+    "hl": false
+   }
+  ]
+ },
+ {
+  "start": 11.881,
+  "end": 12.689,
+  "words": [
+   {
+    "text": "a",
+    "s": 11.881,
+    "e": 12.047,
+    "hl": false
+   },
+   {
+    "text": "moving",
+    "s": 12.047,
+    "e": 12.34,
+    "hl": false
+   },
+   {
+    "text": "slope,",
+    "s": 12.34,
+    "e": 12.689,
+    "hl": true
+   }
+  ]
+ },
+ {
+  "start": 12.891,
+  "end": 13.937,
+  "words": [
+   {
+    "text": "and",
+    "s": 12.891,
+    "e": 13.111,
+    "hl": false
+   },
+   {
+    "text": "[???]",
+    "s": 13.111,
+    "e": 13.496,
+    "hl": true
+   },
+   {
+    "text": "pulls",
+    "s": 13.496,
+    "e": 13.937,
+    "hl": false
+   }
+  ]
+ },
+ {
+  "start": 13.937,
+  "end": 14.707,
+  "words": [
+   {
+    "text": "you",
+    "s": 13.937,
+    "e": 14.175,
+    "hl": false
+   },
+   {
+    "text": "down",
+    "s": 14.175,
+    "e": 14.395,
+    "hl": false
+   },
+   {
+    "text": "it.",
+    "s": 14.395,
+    "e": 14.707,
+    "hl": false
+   }
+  ]
+ },
+ {
+  "start": 14.982,
+  "end": 15.533,
+  "words": [
+   {
+    "text": "But",
+    "s": 14.982,
+    "e": 15.148,
+    "hl": false
+   },
+   {
+    "text": "here's",
+    "s": 15.148,
+    "e": 15.404,
+    "hl": false
+   },
+   {
+    "text": "the",
+    "s": 15.404,
+    "e": 15.533,
+    "hl": false
+   }
+  ]
+ },
+ {
+  "start": 15.533,
+  "end": 16.707,
+  "words": [
+   {
+    "text": "twist.",
+    "s": 15.533,
+    "e": 15.808,
+    "hl": true
+   },
+   {
+    "text": "That",
+    "s": 16.175,
+    "e": 16.322,
+    "hl": false
+   },
+   {
+    "text": "something",
+    "s": 16.322,
+    "e": 16.707,
+    "hl": false
+   }
+  ]
+ },
+ {
+  "start": 16.707,
+  "end": 17.643,
+  "words": [
+   {
+    "text": "is",
+    "s": 16.707,
+    "e": 17.258,
+    "hl": false
+   },
+   {
+    "text": "gravity.",
+    "s": 17.258,
+    "e": 17.643,
+    "hl": true
+   }
+  ]
+ },
+ {
+  "start": 18.212,
+  "end": 18.891,
+  "words": [
+   {
+    "text": "Drop",
+    "s": 18.212,
+    "e": 18.414,
+    "hl": false
+   },
+   {
+    "text": "one",
+    "s": 18.414,
+    "e": 18.634,
+    "hl": true
+   },
+   {
+    "text": "metre:",
+    "s": 18.634,
+    "e": 18.891,
+    "hl": true
+   }
+  ]
+ },
+ {
+  "start": 19.276,
+  "end": 19.955,
+  "words": [
+   {
+    "text": "physics",
+    "s": 19.276,
+    "e": 19.404,
+    "hl": false
+   },
+   {
+    "text": "gives",
+    "s": 19.404,
+    "e": 19.698,
+    "hl": false
+   },
+   {
+    "text": "about",
+    "s": 19.698,
+    "e": 19.955,
+    "hl": false
+   }
+  ]
+ },
+ {
+  "start": 19.955,
+  "end": 21.331,
+  "words": [
+   {
+    "text": "16",
+    "s": 19.955,
+    "e": 20.469,
+    "hl": true
+   },
+   {
+    "text": "km/h,",
+    "s": 20.469,
+    "e": 21.331,
+    "hl": true
+   }
+  ]
+ },
+ {
+  "start": 21.331,
+  "end": 22.083,
+  "words": [
+   {
+    "text": "before",
+    "s": 21.331,
+    "e": 21.753,
+    "hl": false
+   },
+   {
+    "text": "drag.",
+    "s": 21.753,
+    "e": 22.083,
+    "hl": false
+   }
+  ]
+ },
+ {
+  "start": 22.67,
+  "end": 23.441,
+  "words": [
+   {
+    "text": "Planing",
+    "s": 22.67,
+    "e": 22.817,
+    "hl": false
+   },
+   {
+    "text": "lift",
+    "s": 22.817,
+    "e": 23.092,
+    "hl": true
+   },
+   {
+    "text": "holds",
+    "s": 23.092,
+    "e": 23.441,
+    "hl": false
+   }
+  ]
+ },
+ {
+  "start": 23.441,
+  "end": 24.303,
+  "words": [
+   {
+    "text": "you",
+    "s": 23.441,
+    "e": 23.625,
+    "hl": false
+   },
+   {
+    "text": "up.",
+    "s": 23.625,
+    "e": 23.826,
+    "hl": false
+   },
+   {
+    "text": "The",
+    "s": 24.157,
+    "e": 24.303,
+    "hl": false
+   }
+  ]
+ },
+ {
+  "start": 24.303,
+  "end": 25.092,
+  "words": [
+   {
+    "text": "wave",
+    "s": 24.303,
+    "e": 24.634,
+    "hl": false
+   },
+   {
+    "text": "does",
+    "s": 24.634,
+    "e": 24.909,
+    "hl": false
+   },
+   {
+    "text": "the",
+    "s": 24.909,
+    "e": 25.092,
+    "hl": false
+   }
+  ]
+ },
+ {
+  "start": 25.092,
+  "end": 26.23,
+  "words": [
+   {
+    "text": "work.",
+    "s": 25.092,
+    "e": 25.349,
+    "hl": true
+   },
+   {
+    "text": "Send",
+    "s": 25.349,
+    "e": 26.065,
+    "hl": false
+   },
+   {
+    "text": "this",
+    "s": 26.065,
+    "e": 26.23,
+    "hl": false
+   }
+  ]
+ },
+ {
+  "start": 26.23,
+  "end": 26.762,
+  "words": [
+   {
+    "text": "to",
+    "s": 26.23,
+    "e": 26.395,
+    "hl": false
+   },
+   {
+    "text": "a",
+    "s": 26.395,
+    "e": 26.487,
+    "hl": false
+   },
+   {
+    "text": "swimmer",
+    "s": 26.487,
+    "e": 26.762,
+    "hl": false
+   }
+  ]
+ },
+ {
+  "start": 26.762,
+  "end": 27.239,
+  "words": [
+   {
+    "text": "who",
+    "s": 26.762,
+    "e": 26.909,
+    "hl": false
+   },
+   {
+    "text": "needs",
+    "s": 26.909,
+    "e": 27.092,
+    "hl": false
+   },
+   {
+    "text": "a",
+    "s": 27.092,
+    "e": 27.239,
+    "hl": false
+   }
+  ]
+ },
+ {
+  "start": 27.239,
+  "end": 28.193,
+  "words": [
+   {
+    "text": "wave,",
+    "s": 27.239,
+    "e": 27.459,
+    "hl": true
+   },
+   {
+    "text": "because",
+    "s": 27.881,
+    "e": 27.955,
+    "hl": false
+   },
+   {
+    "text": "why",
+    "s": 27.955,
+    "e": 28.193,
+    "hl": false
+   }
+  ]
+ },
+ {
+  "start": 28.193,
+  "end": 29.074,
+  "words": [
+   {
+    "text": "is",
+    "s": 28.193,
+    "e": 28.377,
+    "hl": false
+   },
+   {
+    "text": "bodysurfing",
+    "s": 28.377,
+    "e": 28.781,
+    "hl": true
+   },
+   {
+    "text": "better",
+    "s": 28.781,
+    "e": 29.074,
+    "hl": false
+   }
+  ]
+ },
+ {
+  "start": 29.074,
+  "end": 29.496,
+  "words": [
+   {
+    "text": "than",
+    "s": 29.074,
+    "e": 29.294,
+    "hl": false
+   },
+   {
+    "text": "swimming?",
+    "s": 29.294,
+    "e": 29.496,
+    "hl": false
+   }
+  ]
+ }
+]
