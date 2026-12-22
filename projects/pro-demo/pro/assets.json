@@ -1,0 +1,6 @@
+{
+  "_comment": "Pro-tier asset manifest. Only sources with a site-wide CC0 licence are allowed (fetch_assets.py refuses anything else). Each entry is downloaded by the GitHub runner at render time and logged to assets/LICENSES.md.",
+  "assets": [
+    {"source": "polyhaven", "id": "studio_small_09", "kind": "hdri", "res": "2k", "fmt": "hdr"}
+  ]
+}

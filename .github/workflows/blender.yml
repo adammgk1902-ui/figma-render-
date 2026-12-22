@@ -1,0 +1,92 @@
+# Pro tier: render a code-built Blender shot (pro/scenes/<shot>.py) headless with Cycles on GitHub's x86_64 runners,
+# split into parallel frame chunks, then join the PNG sequence into an mp4 (+ track.json for Remotion overlays).
+# Generic: no account names. Trigger from the Actions tab or:
+#   gh workflow run blender.yml -f project=. -f script=pro/scenes/copper_field.py -f frames=150 -f chunks=15
+name: blender
+permissions: {contents: write, actions: read}
+on:
+  workflow_dispatch:
+    inputs:
+      project: {description: "folder holding pro/ (e.g. . or projects/my-film)", required: true, default: "."}
+      script: {description: "bpy script, relative to project", required: true, default: "pro/scenes/copper_field.py"}
+      frames: {description: "total frames in the shot", required: true, default: "150"}
+      chunks: {description: "parallel runners (<= 20 on free plans)", required: true, default: "15"}
+      samples: {description: "Cycles samples (adaptive + OIDN denoise)", required: true, default: "64"}
+      fps: {description: "output fps", required: true, default: "60"}
+      pct: {description: "resolution % (50 = fast look-dev)", required: true, default: "100"}
+      blender: {description: "Blender version (4.2 LTS line)", required: true, default: "4.2.5"}
+env:
+  BL_DIR: /home/runner/blender
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {matrix: "${{ steps.m.outputs.matrix }}"}
+    steps:
+      - id: m
+        run: |
+          python3 - <<'PY' >> $GITHUB_OUTPUT
+          import json
+          F=int("${{ inputs.frames }}"); N=int("${{ inputs.chunks }}"); s=-(-F//N)
+          r=[{"i":i,"a":i*s+1,"b":min(F,(i+1)*s)} for i in range(N) if i*s<F]
+          print("matrix="+json.dumps({"include":r}))
+          PY
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: {fail-fast: false, matrix: "${{ fromJson(needs.plan.outputs.matrix) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - name: cache blender
+        id: cache
+        uses: actions/cache@v4
+        with: {path: "${{ env.BL_DIR }}", key: "blender-${{ inputs.blender }}-linux-x64"}
+      - name: install blender
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          V="${{ inputs.blender }}"; MM="${V%.*}"
+          mkdir -p "$BL_DIR"
+          curl -fsSL "https://download.blender.org/release/Blender${MM}/blender-${V}-linux-x64.tar.xz" | tar -xJ -C "$BL_DIR" --strip-components=1
+      - name: system libs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 >/dev/null
+          "$BL_DIR/blender" --version | head -1
+      - name: fetch CC0 assets (licence-checked)
+        working-directory: ${{ inputs.project }}
+        run: python3 pro/fetch_assets.py --out pro/assets
+      - name: render frames ${{ matrix.a }}-${{ matrix.b }}
+        working-directory: ${{ inputs.project }}
+        run: |
+          TRACK=""; if [ "${{ matrix.i }}" = "0" ]; then TRACK="--track out/track.json"; fi
+          "$BL_DIR/blender" -b --factory-startup -noaudio --python-exit-code 1 -P "${{ inputs.script }}" -- \
+            --out out/frames --start ${{ matrix.a }} --end ${{ matrix.b }} --samples ${{ inputs.samples }} \
+            --pct ${{ inputs.pct }} --assets pro/assets $TRACK 2>&1 | grep -vE "^Fra:.*(Synchronizing|Updating|Loading|Sample [0-9]+/)" | tail -n 200
+          ls out/frames | wc -l
+          test "$(ls out/frames | wc -l)" -ge "$(( ${{ matrix.b }} - ${{ matrix.a }} + 1 ))"
+          cp pro/assets/LICENSES.md out/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        with: {name: "frames_${{ matrix.i }}", path: "${{ inputs.project }}/out", retention-days: 3}
+  join:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: parts, pattern: "frames_*", merge-multiple: true}
+      - name: encode
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          ls parts/frames | head -3; ls parts/frames | wc -l
+          ffmpeg -y -loglevel error -framerate ${{ inputs.fps }} -start_number 1 -i parts/frames/%04d.png \
+            -c:v libx264 -preset slow -crf 12 -pix_fmt yuv420p -movflags +faststart shot.mp4
+          (cd parts && zip -qr ../frames_png.zip frames)
+          cp parts/track.json . 2>/dev/null || echo '{}' > track.json
+          cp parts/LICENSES.md . 2>/dev/null || true
+          ls -la
+      - uses: actions/upload-artifact@v4
+        with: {name: shot, path: "shot.mp4\ntrack.json\nLICENSES.md", retention-days: 7}
+      - name: publish release (public download)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          F="shot.mp4 track.json frames_png.zip"; [ -f LICENSES.md ] && F="$F LICENSES.md"
+          gh release create "blender-${{ github.run_id }}" $F -R "${{ github.repository }}" -t "blender ${{ inputs.script }} ${{ github.run_id }}" -n "Pro-tier shot"
