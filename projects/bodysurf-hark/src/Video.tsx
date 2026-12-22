@@ -483,7 +483,7 @@ export const Video: React.FC = () => {
         <Bar label="Stroke effort" value="every stroke" frac={0.92} color={ORANGE} k={ss(T.drag1, T.drag1 + 0.9, t)} />
         <Bar label="Drag opposing you" value="always on" frac={0.78} color="#EF4444" k={ss(T.drag1 + 0.25, T.drag1 + 1.15, t)} />
         <div style={{borderTop: '1.5px solid #263048', marginTop: 20, paddingTop: 6}}>
-          <Bar label="Bodysurfing: wave supplies power" value="gravity" frac={0.85} color={CYAN} k={ss(T.drag1 + 0.5, T.drag1 + 1.4, t)} />
+          <Bar label="Bodysurfing: wave supplies power" value="[???]" frac={0.85} color={CYAN} k={ss(T.drag1 + 0.5, T.drag1 + 1.4, t)} />
         </div>
         <div style={{color: GREY, fontSize: 25, marginTop: 16}}>No slope. No engine. Just you against the water.</div>
       </Card>
