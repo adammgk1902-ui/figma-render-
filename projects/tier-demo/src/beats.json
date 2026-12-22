@@ -1,0 +1,25 @@
+{
+ "scenes": [
+  {
+   "id": "hero",
+   "start": 0,
+   "end": 5.0,
+   "sec": 5.0
+  },
+  {
+   "id": "human",
+   "start": 5.0,
+   "end": 12.0,
+   "sec": 7.0
+  },
+  {
+   "id": "cutaway",
+   "start": 12.0,
+   "end": 18.5,
+   "sec": 6.5
+  }
+ ],
+ "total": 18.5,
+ "nframes": 1110,
+ "T": {}
+}

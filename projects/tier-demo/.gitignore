@@ -1,0 +1,8 @@
+node_modules
+out
+*.mp4
+!public/**/*.mp4
+.env
+audio/*.wav
+audio/**/b_*.json
+audio/**/resp_*.json
