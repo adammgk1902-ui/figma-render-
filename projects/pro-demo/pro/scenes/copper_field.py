@@ -32,9 +32,9 @@ rnd = random.Random(7)
 R = 0.5
 pts = []
 row_h = 2 * R * math.sqrt(3) / 2
-for j in range(int(-16 / row_h), int(95 / row_h)):
+for j in range(int(-16 / row_h), int(140 / row_h)):
     y = j * row_h
-    half = 14 + max(0.0, y) * 0.55          # wider far away so the field fills the frame to the horizon
+    half = 14 + max(0.0, y) * 0.6          # wider far away so the field fills the frame to the horizon
     off = R if j % 2 else 0.0
     i0 = int(-half / (2 * R)); i1 = int(half / (2 * R))
     for i in range(i0, i1 + 1):
@@ -100,7 +100,7 @@ for s in range(SPARKS):
     K.key_path(sp, FRAMES, scl, data_path="scale")
 
 # ---------------------------------------------------------------- compositor + render
-K.compositor(sc, mist=(14.0, 80.0), haze_color=(0.20, 0.23, 0.27), haze_amount=0.75, bloom=0.5, bloom_threshold=3.0, dispersion=0.01)
+K.compositor(sc, mist=(14.0, 100.0), haze_color=(0.20, 0.23, 0.27), haze_amount=0.75, bloom=0.5, bloom_threshold=3.0, dispersion=0.01)
 if a.track:
     hero = bpy.data.objects.new("HeroAnchor", None); sc.collection.objects.link(hero); hero.location = HERO
     K.write_track(sc, {"hero": hero, "spark_zone": (0.0, 9.0, 1.6)}, a.track, FPS)
