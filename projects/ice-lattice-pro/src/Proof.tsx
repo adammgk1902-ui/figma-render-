@@ -4,6 +4,7 @@ import {Canvas} from '@react-three/fiber';
 import {Environment, Lightformer, ContactShadows, Sparkles, Float, PerspectiveCamera} from '@react-three/drei';
 import {EffectComposer, Bloom, N8AO, DepthOfField, Vignette, Noise} from '@react-three/postprocessing';
 import * as THREE from 'three';
+import {delayRender, continueRender} from 'remotion';
 import gsap from 'gsap';
 import {useThree} from '@react-three/fiber';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -84,6 +85,14 @@ const Bond: React.FC<{a: V3; b: V3; pro: boolean; hot: boolean}> = ({a, b, pro, 
   );
 };
 
+const Warmup: React.FC = () => {
+  React.useLayoutEffect(() => {
+    const h = delayRender('warmup');
+    let n = 0; const tick = () => { if (++n >= 4) continueRender(h); else requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }, []);
+  return null;
+};
 const EnvSetup: React.FC = () => {
   const {gl, scene, invalidate} = useThree();
   React.useLayoutEffect(() => {
@@ -109,12 +118,12 @@ const Scene: React.FC<{pro: boolean; frame: number}> = ({pro, frame}) => {
     <>
       <color attach="background" args={[pro ? '#07111F' : '#0B0E14']} />
       <fog attach="fog" args={[pro ? '#07111F' : '#0B0E14', 16, 34]} />
-      <PerspectiveCamera makeDefault position={[camX, camY, pro ? THREE.MathUtils.lerp(19,16.2,state.cam) : 17.5]} fov={38}
+      <PerspectiveCamera makeDefault position={[camX, camY, pro ? THREE.MathUtils.lerp(20.5,18.6,state.cam) : 17.5]} fov={38}
         onUpdate={(c: THREE.PerspectiveCamera) => c.lookAt(0, 0.55, 0)} />
       <ambientLight intensity={pro ? 0.25 : 0.7} />
       <directionalLight position={[6, 9, 7]} intensity={pro ? 2.2 : 1.4} castShadow={pro} />
       {pro && <pointLight position={[-7, 2, 5]} intensity={28} color="#38BDF8" />}
-      {pro && !noEnvS && <EnvSetup />}
+      {pro && !noEnvS && <><EnvSetup /><Warmup /></>}
       <group rotation={[Math.sin(t*0.4)*0.03, Math.sin(t*0.32)*0.09, 0]} position={[0, Math.sin(t*0.9)*0.08, 0]}>
         <group>
           {BONDS.map(([i, j], k) => {
