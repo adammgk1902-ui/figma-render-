@@ -15,8 +15,8 @@ const ss = (a: number, b: number, x: number) => {
 const eout = (k: number) => 1 - Math.pow(1 - clamp(k), 3);
 
 export const sched = (p: number) => ({
-  enter: ss(0.02, 0.22, p),          // slab peels / camera inside
-  field: ss(0.14, 0.34, p),          // molecule field density
+  enter: ss(0.05, 0.32, p),          // slab peels / camera inside
+  field: ss(0.02, 0.24, p),          // molecule field density
   hero: ss(0.3, 0.48, p),            // hero molecules resolve
   wave: ss(0.46, 0.58, p) * (1 - ss(0.64, 0.72, p)), // wavelength scale compare
   hit: ss(0.62, 0.72, p),            // blue beam hits
@@ -102,7 +102,7 @@ const Slab: React.FC<{p: number}> = ({p}) => {
   const glow = useMemo(() => radialTex([[0, 'rgba(255,240,190,1)'],
     [0.35, 'rgba(253,224,71,0.55)'], [1, 'rgba(253,224,71,0)']]), []);
   const edges = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(16, 27, 6)), []);
-  const slabOp = 0.2 * (1 - s.enter) + 0.03;
+  const slabOp = 0.27 * (1 - s.enter) + 0.03;
   return (<group>
     <mesh position={[0, 0.5, 0]}>
       <boxGeometry args={[16, 27, 6]} />

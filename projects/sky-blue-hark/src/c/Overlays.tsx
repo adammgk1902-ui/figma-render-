@@ -135,7 +135,7 @@ export const Proof: React.FC = () => {
   const t = useT(); const sp = useSp();
   const vis = win(t, S.proof[0] + 0.05, S.proof[1], 0.4, 0.4);
   if (vis <= 0.001) return null;
-  const cnt = ramp(t, T.six - 0.15, T.six + 1.0, (x) => 1 - Math.pow(1 - x, 3));
+  const cnt = ramp(t, 30.15, T.six + 0.12, (x) => x * x * (3 - 2 * x));
   const vio = ramp(t, T.violet - 0.1, T.violet + 0.9, (x) => 1 - Math.pow(1 - x, 3));
   const wins = sp(T.wins - 0.1, 200);
   const bar = (label: string, v: number, c: string, txt: string) => (
@@ -153,7 +153,7 @@ export const Proof: React.FC = () => {
     </div>);
   return (<AbsoluteFill style={{opacity: vis}}>
     <div style={{...card, left: 470, right: 70, top: 470, height: 540, padding: '22px 30px',
-      borderColor: cnt > 0.95 ? '#3B82F6' : '#263048', ...pop(sp(S.proof[0] + 0.15))}}>
+      borderColor: cnt > 0.95 ? '#3B82F6' : '#263048', ...pop(sp(S.proof[0] + 0.2))}}>
       <div style={lab}>Scattering strength · 1 / λ⁴</div>
       <div style={{fontFamily: INTER, fontWeight: 800, fontSize: 118, color: '#FFFFFF',
         letterSpacing: -4, lineHeight: 1, marginTop: 14, fontVariantNumeric: 'tabular-nums'}}>
@@ -191,7 +191,7 @@ export const Proof: React.FC = () => {
 // ---- sunset: path-length card under anchor ----
 export const SunsetCard: React.FC = () => {
   const t = useT(); const sp = useSp();
-  const vis = win(t, S.sunset[0] + 0.1, S.sunset[1], 0.4, 0.4);
+  const vis = win(t, S.sunset[0] + 0.1, T.catch + 0.05, 0.4, 0.5);
   if (vis <= 0.001) return null;
   const long = ramp(t, T.crosses - 0.1, T.moreair + 0.5, (x) => 1 - Math.pow(1 - x, 3));
   const away = ramp(t, T.away - 0.1, T.away + 0.7);
@@ -234,10 +234,10 @@ export const Moon: React.FC = () => {
   const t = useT(); const sp = useSp();
   const vis = win(t, S.moon[0], S.moon[1] + 0.2, 0.4, 0.45);
   if (vis <= 0.001) return null;
-  const myth = sp(T.catch - 0.1), moonK = sp(T.moon - 0.25, 120);
+  const myth = sp(T.catch - 0.46), moonK = sp(T.moon - 0.9, 120);
   const xK = ramp(t, T.ocean - 0.05, T.ocean + 0.35, (x) => 1 - Math.pow(1 - x, 3));
   return (<AbsoluteFill style={{opacity: vis}}>
-    <div style={{...card, left: 70, right: 70, top: 470, height: 300, padding: '22px 34px',
+    <div style={{...card, left: 70, right: 70, top: lerp(820, 470, clamp(moonK)), height: 320, padding: '22px 34px',
       ...pop(myth)}}>
       <div style={lab}>The usual guess</div>
       <div style={{display: 'flex', alignItems: 'center', gap: 30, marginTop: 18}}>
@@ -315,25 +315,31 @@ export const CTA: React.FC = () => {
   const sel = ramp(t, T.someone - 0.1, T.someone + 0.3);
   const sent = t > T.blueend + 0.35;
   const press = sent ? 1 - 0.06 * Math.exp(-(t - T.blueend - 0.35) * 8) : 1;
+  const endK = ramp(t, 56.3, 57.2);
+  const floatY = Math.sin((t - 56.3) * 1.5) * 11 * endK;
+  const endZoom = 1 + 0.025 * ramp(t, 56.3, 59.5);
   const people: [string, string, string][] = [['AK', '#64748B', 'Alex'],
     ['SK', '#3B82F6', 'Sky watcher'], ['SM', '#64748B', 'Sam'], ['JR', '#64748B', 'Jo']];
   return (<AbsoluteFill style={{opacity: vis}}>
     <div style={{position: 'absolute', left: 250, top: 470, width: 580, height: 1220,
       borderRadius: 70, background: '#0F1422', border: '4px solid #33415E',
-      boxShadow: '0 0 80px rgba(59,130,246,0.18)', overflow: 'hidden', ...pop(kP)}}>
+      boxShadow: '0 0 80px rgba(59,130,246,0.18)', overflow: 'hidden', ...pop(kP),
+      transform: `translateY(${(1 - kP) * 30 + floatY}px) scale(${(0.94 + 0.06 * kP) * endZoom})`}}>
       <div style={{position: 'absolute', left: 215, top: 22, width: 150, height: 34,
         borderRadius: 17, background: '#05070B'}} />
       <div style={{position: 'absolute', left: 40, top: 100, right: 40, height: 570,
         borderRadius: 30, background: 'linear-gradient(180deg,#1D4ED8,#38BDF8 62%,#BAE6FD)',
         border: '1.5px solid #263048', overflow: 'hidden'}}>
         <svg width={500} height={570} style={{position: 'absolute', inset: 0}}>
-          <circle cx={408} cy={96} r={70} fill="rgba(253,224,71,0.35)" />
+          <circle cx={408} cy={96} r={70 + 7 * Math.sin(t * 2) * endK} fill="rgba(253,224,71,0.35)" />
           <circle cx={408} cy={96} r={38} fill="#FDE047" />
           {Array.from({length: 14}, (_, i) => {
             const x = 36 + ((i * 173) % 420), y = 160 + ((i * 97) % 290);
+            const dx = Math.sin(t * 1.3 + i * 1.7) * 8 * endK;
+            const dy = Math.cos(t * 1.1 + i * 2.3) * 6 * endK;
             return (<g key={i} opacity={0.75}>
-              <circle cx={x - 6} cy={y} r={6} fill="#DBEAFE" />
-              <circle cx={x + 6} cy={y} r={6} fill="#BFDBFE" />
+              <circle cx={x - 6 + dx} cy={y + dy} r={6} fill="#DBEAFE" />
+              <circle cx={x + 6 + dx} cy={y + dy} r={6} fill="#BFDBFE" />
             </g>);
           })}
           <path d="M0,570 L0,492 Q140,442 270,486 Q400,526 500,486 L500,570 Z" fill="#12241C" />
@@ -367,7 +373,7 @@ export const CTA: React.FC = () => {
         <div style={{marginTop: 40, height: 96, borderRadius: 48,
           background: sent ? '#22C55E' : '#3B82F6', display: 'flex', alignItems: 'center',
           justifyContent: 'center', fontFamily: INTER, fontWeight: 800, fontSize: 38,
-          color: '#fff', transform: `scale(${press})`}}>{sent ? 'Sent ✓' : 'Send'}</div>
+          color: '#fff', transform: `scale(${press * (1 + 0.02 * Math.sin(t * 2.4) * endK)})`}}>{sent ? 'Sent ✓' : 'Send'}</div>
       </div>
     </div>
   </AbsoluteFill>);

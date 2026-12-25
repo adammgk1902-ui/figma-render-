@@ -18,13 +18,13 @@ const warp = (p0: number) => WARP(D0 + p0 * DUR);
 // anchor camera tracks: local point -> screen (540,1120)
 const CS: KF[] = [[0, 0.9], [S.spectrum[0] - 0.2, 0.9], [S.spectrum[0] + 0.7, 0.58],
   [S.zoom[0] - 0.2, 0.58], [S.zoom[0] + 0.15, 0.9], [D0 + 0.1, 2.6],
-  [D1, 2.4], [D1 + 0.8, 2.4], [S.proof[0] + 1.1, 0.58],
+  [D1, 2.4], [D1 + 0.55, 0.58],
   [S.sunset[0] - 0.2, 0.58], [S.sunset[0] + 0.7, 0.82], [S.moon[0], 0.82]];
 const CX: KF[] = [[0, 300], [S.spectrum[0] - 0.2, 300], [S.spectrum[0] + 0.7, 690],
   [S.zoom[0] - 0.2, 690], [S.zoom[0] + 0.15, 300], [D0 + 0.1, 300],
-  [S.proof[0] + 1.1, 690], [S.sunset[0] - 0.2, 690], [S.sunset[0] + 0.7, 300]];
+  [D1 + 0.55, 690], [S.sunset[0] - 0.2, 690], [S.sunset[0] + 0.7, 300]];
 const CY: KF[] = [[0, 700], [S.spectrum[0] + 0.7, 700], [D0 + 0.1, 520],
-  [D1, 500], [S.proof[0] + 1.1, 700], [S.sunset[0] + 0.7, 770]];
+  [D1, 500], [D1 + 0.55, 700], [S.sunset[0] + 0.7, 770]];
 
 export const Video: React.FC = () => {
   const t = useCurrentFrame() / 60;
@@ -33,9 +33,9 @@ export const Video: React.FC = () => {
   const anchorOp = Math.max(
     win(t, 0, S.zoom[1], 0.01, 0.35),
     win(t, S.zoom[0] - 0.1, D0 + 0.2, 0.3, 0.15),
-    win(t, D1, S.moon[0] + 0.1, 0.12, 0.4));
+    win(t, D1, T.catch + 0.15, 0.12, 0.5));
   const diveOp = win(t, D0 + 0.1, D1, 0.3, 0.12);
-  const inSunset = t > S.sunset[0] - 0.3 && t < S.moon[0] + 0.2;
+  const inSunset = t > S.sunset[0] - 0.3 && t < T.catch + 0.3;
   const atmo = {
     t, inv,
     blue: t < S.dive[0] ? ramp(t, T.blue1 - 0.2, T.blue1 + 1.2)
