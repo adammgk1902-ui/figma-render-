@@ -18,14 +18,14 @@ const warp = (p0: number) => WARP(D0 + p0 * DUR);
 // anchor camera: local 940x900, point (fx,fy) -> screen (540,1010)
 const CS: KF[] = [[0, 1.02], [S.numbers[0] - 0.2, 1.02], [S.numbers[0] + 0.7, 0.56],
   [S.zoom[0] - 0.2, 0.56], [S.zoom[0] + 0.2, 1.0], [D0 + 0.15, 2.3],
-  [D1, 2.1], [D1 + 0.55, 0.56],
+  [D1, 2.1], [D1 + 0.35, 0.56],
   [S.lake[0] - 0.2, 0.56], [S.lake[0] + 0.7, 0.94], [S.cta[0], 0.94]];
 const CX: KF[] = [[0, 470], [S.numbers[0] - 0.2, 470], [S.numbers[0] + 0.7, 940],
-  [S.zoom[0] - 0.2, 940], [S.zoom[0] + 0.2, 470], [D1 + 0.55, 940],
+  [S.zoom[0] - 0.2, 940], [S.zoom[0] + 0.2, 470], [D1 + 0.35, 940],
   [S.lake[0] - 0.2, 940], [S.lake[0] + 0.7, 470]];
 const CY: KF[] = [[0, 450], [S.numbers[0] - 0.2, 450], [S.numbers[0] + 0.7, 980],
   [S.zoom[0] - 0.2, 980], [S.zoom[0] + 0.2, 450], [D0 + 0.15, 250],
-  [D1, 260], [D1 + 0.55, 980], [S.lake[0] - 0.2, 980], [S.lake[0] + 0.7, 470]];
+  [D1, 260], [D1 + 0.35, 980], [S.lake[0] - 0.2, 980], [S.lake[0] + 0.7, 470]];
 
 export const Video: React.FC = () => {
   const t = useCurrentFrame() / 60;
@@ -34,7 +34,7 @@ export const Video: React.FC = () => {
   const anchorOp = Math.max(
     win(t, 0, S.zoom[1], 0.01, 0.35),
     win(t, S.zoom[0] - 0.1, D0 + 0.2, 0.3, 0.15),
-    win(t, D1, S.cta[0] + 0.2, 0.12, 0.5));
+    win(t, D1 + 0.16, S.cta[0] + 0.2, 0.3, 0.5));
   const diveOp = win(t, D0 + 0.1, D1, 0.3, 0.12);
   const inLake = t > S.lake[0] - 0.3 && t < S.cta[0] + 0.2;
   const lake = {

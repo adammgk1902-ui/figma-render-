@@ -16,7 +16,7 @@ const eout = (k: number) => 1 - Math.pow(1 - clamp(k), 3);
 
 export const sched = (p: number) => ({
   enter: ss(0.02, 0.2, p),
-  field: ss(0.05, 0.26, p),
+  field: ss(0.0, 0.13, p),
   crowd: ss(0.2, 0.4, p),
   freeze: ss(0.52, 0.84, p),
   gaps: ss(0.82, 0.92, p),
@@ -25,7 +25,7 @@ export const sched = (p: number) => ({
 
 type Key = {p: number; look: V3; dir: V3; dist: number; roll: number};
 const KEYS: Key[] = [
-  {p: 0.0, look: [0, 1.2, 0], dir: [0.3, 0.34, 1], dist: 44, roll: 0.05},
+  {p: 0.0, look: [0, 1.2, 0], dir: [0.3, 0.34, 1], dist: 31, roll: 0.05},
   {p: 0.2, look: [0, 0.5, 0], dir: [0.34, 0.2, 1], dist: 27, roll: 0.02},
   {p: 0.45, look: [0, 0.7, 0], dir: [0.4, 0.22, 1], dist: 22, roll: 0},
   {p: 0.7, look: [0, 0.85, 0], dir: [0.3, 0.18, 1], dist: 21, roll: 0},
@@ -228,8 +228,8 @@ const Slab: React.FC<{p: number; t: number}> = ({p, t}) => {
   return (<group>
     <mesh position={[0, 5.6 + s.enter * 3.4, 0]} rotation={[0.12, 0, 0.04]}>
       <boxGeometry args={[19, 0.85, 11]} />
-      <meshPhysicalMaterial color="#BAE6FD" roughness={0.18} clearcoat={0.9}
-        transparent opacity={0.5 * (1 - s.enter) + 0.05} depthWrite={false} />
+      <meshBasicMaterial color="#1D5C8A"
+        transparent opacity={0.34 * (1 - s.enter) + 0.03} depthWrite={false} />
     </mesh>
     <mesh position={[0, -6.4, 0]} rotation={[-Math.PI / 2, 0, 0]}>
       <circleGeometry args={[17, 48]} />

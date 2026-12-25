@@ -84,7 +84,7 @@ export const Numbers: React.FC = () => {
       <div style={{fontFamily: INTER, fontWeight: 800, fontSize: 104, color: '#FFFFFF',
         letterSpacing: -4, lineHeight: 1, marginTop: 16, fontVariantNumeric: 'tabular-nums'}}>
         {dens.toFixed(3)}</div>
-      <div style={{...lab, marginTop: 8, color: '#7DD3FC'}}>Ice · same molecules</div>
+      <div style={{...lab, marginTop: 8, color: '#7DD3FC'}}>Ice vs liquid water · same molecules</div>
       {bar('Ice', 0.917 * cnt, '#7DD3FC', '0.917')}
       {bar('Liquid water', wat, '#2563EB', '1.00')}
       <div style={{fontFamily: INTER, fontWeight: 500, fontSize: 24, color: '#AAB4CC',
