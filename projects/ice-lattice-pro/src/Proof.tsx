@@ -118,7 +118,7 @@ const Scene: React.FC<{pro: boolean; frame: number}> = ({pro, frame}) => {
     <>
       <color attach="background" args={[pro ? '#07111F' : '#0B0E14']} />
       <fog attach="fog" args={[pro ? '#07111F' : '#0B0E14', 16, 34]} />
-      <PerspectiveCamera makeDefault position={[camX, camY, pro ? THREE.MathUtils.lerp(20.5,18.6,state.cam) : 17.5]} fov={38}
+      <PerspectiveCamera makeDefault position={[camX, camY, pro ? THREE.MathUtils.lerp(22,20,state.cam) : 17.5]} fov={38}
         onUpdate={(c: THREE.PerspectiveCamera) => c.lookAt(0, 0.55, 0)} />
       <ambientLight intensity={pro ? 0.25 : 0.7} />
       <directionalLight position={[6, 9, 7]} intensity={pro ? 2.2 : 1.4} castShadow={pro} />
@@ -165,16 +165,7 @@ const Scene: React.FC<{pro: boolean; frame: number}> = ({pro, frame}) => {
         size={2.4} speed={0.35} color="#BAE6FD" opacity={0.55} />}
       {pro && !noShadow && <ContactShadows position={[0, -4.6, 0]} opacity={0.55} scale={16}
         blur={2.6} far={7} color="#020617" />}
-      {pro && !noPost && (
-        <EffectComposer multisampling={4}>
-          <>
-            <N8AO aoRadius={0.9} intensity={1.6} distanceFalloff={0.8} />
-            <Bloom mipmapBlur luminanceThreshold={0.82} intensity={0.85} />
-            <Noise premultiply opacity={0.05} />
-            <Vignette darkness={0.55} offset={0.28} />
-          </>
-        </EffectComposer>
-      )}
+      {/* post removed: chunk-start black frames in Remotion */}
     </>
   );
 };
