@@ -819,7 +819,7 @@ const S16Cta: React.FC = () => {
       <div style={{padding: '44px 40px'}}>
         <div style={{fontFamily: MONO, fontSize: 20, letterSpacing: 0, color: C.grey}}>شاركها</div>
         <div style={{fontWeight: 800, fontSize: 46, color: '#FFF', lineHeight: 1.2, marginTop: 16}}>
-          Karamat of the awliya</div>
+          كرامات أولياء الله</div>
         <div style={{marginTop: 34, height: 300, borderRadius: 24,
           background: 'radial-gradient(circle at 50% 42%, #FDE68A 0%, #B45309 38%, #16213A 78%)',
           display: 'flex', alignItems: 'center', justifyContent: 'center', direction: 'rtl'}}>
@@ -831,7 +831,7 @@ const S16Cta: React.FC = () => {
           background: sent > 0.5 ? C.green : C.blue, color: '#FFF', fontWeight: 800,
           fontSize: 40, display: 'flex', alignItems: 'center', justifyContent: 'center',
           transform: `scale(${1 + sent * 0.04})`}}>
-          {sent > 0.5 ? 'Sent ✓' : 'Send'}</div>
+          {sent > 0.5 ? 'تم الإرسال ✓' : 'أرسل'}</div>
       </div>
     </div>
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
