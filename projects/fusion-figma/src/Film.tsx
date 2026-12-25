@@ -218,8 +218,8 @@ const S1Heat: React.FC = () => {
   return (<Scene a={0} b={5.0} kind="zoom">
     <svg width={1080} height={1920} viewBox="0 0 1080 1920">
       <circle cx={540} cy={880} r={250 + heat * 40} fill="#F97316" opacity={0.14 + heat * 0.16} />
-      <circle cx={540} cy={880} r={185 + heat * 30} fill="#EA580C" opacity={0.85} />
-      <circle cx={540} cy={880} r={120 + heat * 22} fill="#FDBA74" />
+      <circle cx={540} cy={880} r={185 + heat * 30 + Math.sin(t * 6) * 9} fill="#EA580C" opacity={0.85} />
+      <circle cx={540} cy={880} r={120 + heat * 22 + Math.sin(t * 6 + 1) * 7} fill="#FDBA74" />
       <circle cx={540} cy={880} r={58 + heat * 14} fill="#FFF7ED" />
       {parts.map((p, i) => {
         const a = p.a + t * p.sp * (0.4 + heat * 2.4);
@@ -230,7 +230,7 @@ const S1Heat: React.FC = () => {
       {[-1, 0, 1].map((d, i) => (
         <g key={i}>
           <polygon points={`${540 + d * 240 - 42},1330 ${540 + d * 240 + 42},1330 ${540 + d * 130},1085`}
-            fill="#38BDF8" opacity={0.25 + heat * 0.55} />
+            fill="#38BDF8" opacity={0.25 + heat * 0.45 + Math.sin(t * 9 + i * 2) * 0.14} />
           <rect x={540 + d * 240 - 58} y={1330} width={116} height={54} rx={14}
             fill="#16213A" stroke="#3B82F6" strokeWidth={3} />
         </g>))}
@@ -246,7 +246,7 @@ const S1Heat: React.FC = () => {
       </g>
     </svg>
     <Pill x={540} y={545} k={pop(f, 1.0)} title="PLASMA" sub="HEATING UP" color={C.orange} />
-    <Card at={2.2} kicker="TEMPERATURE" y={1720}>
+    <Card at={2.2} kicker="TEMPERATURE" y={1650}>
       <Big color={C.amber} size={64}>{temp} million °C</Big>
     </Card>
   </Scene>);
@@ -383,7 +383,8 @@ const S6Threshold: React.FC = () => {
   return (<Scene a={20.3} b={24.9} kind="slide">
     <Gauge t={t} k={k} thresh={0.72} label="THRESHOLD" />
     {/* switch */}
-    <div style={{position: 'absolute', left: 340, top: 1010, width: 400, height: 190,
+    <div style={{position: 'absolute', left: 340, top: 1010 + Math.sin(t * 3.2) * 9, width: 400, height: 190,
+      boxShadow: flipped > 0.5 ? `0 0 ${34 + Math.sin(t * 7) * 16}px rgba(34,197,94,0.55)` : 'none',
       background: 'rgba(12,16,26,0.95)', border: `2px solid ${flipped > 0.5 ? C.green : '#263048'}`,
       borderRadius: 28, fontFamily: FONT}}>
       <div style={{position: 'absolute', left: lerp(24, 216, flipped), top: 24, width: 160, height: 142,
@@ -391,7 +392,7 @@ const S6Threshold: React.FC = () => {
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         color: '#FFF', fontWeight: 800, fontSize: 54}}>{flipped > 0.5 ? 'H' : 'L'}</div>
     </div>
-    <Pill x={540} y={1330} k={pop(f, 23.0)} title="EDGE GOES QUIET" sub="SUDDEN SWITCH" color={C.green} />
+    <Pill x={540} y={1330 + Math.sin(t * 3.2) * 9} k={pop(f, 23.0)} title="EDGE GOES QUIET" sub="SUDDEN SWITCH" color={C.green} />
     <Card at={21.2} kicker="PUSH PAST IT">
       <Big>Past the line, the edge <span style={{color: C.green}}>calms down.</span></Big>
     </Card>
