@@ -90,15 +90,15 @@ const Scene3D=()=>{const t=useT();const spin=t*.35;
   <mesh position={[0,.2,1.2]} rotation={[0,0,.78]}><boxGeometry args={[.28,6.4,.1]}/><meshBasicMaterial color={C.red}/></mesh>
   <mesh position={[0,.2,1.2]} rotation={[0,0,-.78]}><boxGeometry args={[.28,6.4,.1]}/><meshBasicMaterial color={C.red}/></mesh></group>}
  {/* deep ocean jet */}
- {win(t,9.4,17.5)>0&&<group scale={win(t,9.4,17.5)}><Wave t={t} h={1.1} w={12} foam={.6}/>
+ {win(t,9.4,17.2)>0&&<group scale={win(t,9.4,17.2)}><Wave t={t} h={1.1} w={12} foam={.6}/>
   <Model file="jet.glb" size={6} pos={[lerp(-2,2,ramp(t,10,16.8)),1.9,0]} rot={[0,-.5,.12]}/></group>}
  {/* dive: into wave face, depth column particles */}
  {win(t,17.5,21.2)>0&&<group scale={win(t,17.5,21.2)}><Wave t={t} h={6.5}/>
   {Array.from({length:26}).map((_,i)=><mesh key={i} position={[Math.sin(i*2.4)*3.4,2.6-i*.21,1.3+((t*1.4+i*.37)%1)]}><sphereGeometry args={[.09,12,12]}/><meshBasicMaterial color={i%3?C.cyan:C.amber}/></mesh>)}</group>}
  {/* shoaling car speed */}
- {win(t,21.2,26)>0&&<group scale={win(t,21.2,26)}><Wave t={t} h={3.6}/><Model file="sports-car.glb" size={6.8} pos={[lerp(-2.6,2.2,ramp(t,21.4,25.6)),-1.55,1.8]} rot={[0,-.45,0]}/></group>}
+ {win(t,21.2,26)>0&&<group scale={win(t,21.2,26)}><Wave t={t} h={3.6}/><Model file="sports-car.glb" size={5.6} pos={[lerp(-1.3,1.3,ramp(t,21.4,25.6)),-1.55,1.8]} rot={[0,-.45,0]}/></group>}
  {/* surge wall */}
- {win(t,26,31)>0&&<group scale={win(t,26,31)}><Wave t={t} h={6.8} foam={1.6}/><Model file="sports-car.glb" size={3.4} pos={[-2.4,-2,2]} rot={[.4,.6,.5]}/></group>}
+ {win(t,26,31)>0&&<group scale={win(t,26,31)}><Wave t={t} h={6.8} foam={1.6}/><Model file="sports-car.glb" size={3} pos={[-1.5,-1.9,1.6]} rot={[.4,.6,.5]}/></group>}
  {/* theory angled board */}
  {win(t,31,34.7)>0&&<group scale={win(t,31,34.7)}><Wave t={t} h={5.6}/><Model file="surfboard.glb" size={5} pos={[lerp(-2.4,2.4,ramp(t,31.2,34.4)),-.4,1.7]} rot={[-1.15,0,-.65]}/></group>}
  {/* reality debris car tumbling */}
@@ -114,10 +114,10 @@ const Scene3D=()=>{const t=useT();const spin=t*.35;
  {win(t,46.6,50.7)>0&&<group scale={win(t,46.6,50.7)}>
   <mesh position={[0,-1.9,0]} rotation={[0,0,.32]}><boxGeometry args={[11,.5,4]}/><meshStandardMaterial color="#1C2B22" roughness={.7}/></mesh>
   <Model file="surfboard.glb" size={3.8} pos={[-2.7,-2.1,1.6]} rot={[-1.5,0,.4]}/>
-  <group position={[1.6,.6,1]} rotation={[0,0,-.9]}><mesh><cylinderGeometry args={[.16,.16,3.4,16]}/><meshBasicMaterial color={C.green}/></mesh>
+  <group position={[.7,.4,1]} scale={.8} rotation={[0,0,-.9]}><mesh><cylinderGeometry args={[.16,.16,3.4,16]}/><meshBasicMaterial color={C.green}/></mesh>
   <mesh position={[0,2.1,0]}><coneGeometry args={[.55,1.1,20]}/><meshBasicMaterial color={C.green}/></mesh></group></group>}
  {/* share phone */}
- {win(t,50.7,60)>0&&<group scale={win(t,50.7,60)}><Model file="smartphone.glb" size={4.7} pos={[0,-.3,0]} rot={[0,Math.sin(t*.8)*.45,0]}/>
+ {win(t,50.7,60)>0&&<group scale={win(t,50.7,60)}><Model file="smartphone.glb" size={4.2} pos={[0,-.8,0]} rot={[0,Math.sin(t*.8)*.45,0]}/>
   <Model file="surfboard.glb" size={3.2} pos={[-2.9,-1.9,1.4]} rot={[-1.2,0,.5]}/></group>}
  </ThreeCanvas>};
 const Overlays=()=>{const t=useT();return <AbsoluteFill style={{pointerEvents:'none'}}>
