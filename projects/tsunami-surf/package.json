@@ -1,0 +1,28 @@
+{
+ "name": "pro-anim-proof",
+ "private": true,
+ "version": "1.0.0",
+ "dependencies": {
+  "@remotion/cli": "4.0.550",
+  "@remotion/renderer": "4.0.550",
+  "@remotion/three": "4.0.550",
+  "@react-three/fiber": "8.17.10",
+  "@react-three/drei": "9.122.0",
+  "@react-three/postprocessing": "2.19.1",
+  "postprocessing": "6.36.7",
+  "gsap": "3.13.0",
+  "maath": "0.10.8",
+  "react": "18.3.1",
+  "react-dom": "18.3.1",
+  "remotion": "4.0.550",
+  "three": "0.170.0"
+ },
+ "devDependencies": {
+  "@types/react": "18.3.3",
+  "@types/three": "0.170.0",
+  "typescript": "5.6.3"
+ },
+ "scripts": {
+  "preinstall": "sh download-models.sh"
+ }
+}
