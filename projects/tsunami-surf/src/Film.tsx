@@ -74,7 +74,7 @@ const Anchor=()=>{const t=useT();
    fill="url(#sea)" opacity={.92}/>
   {/* foam crest, pulses on surge word only */}
   <path d={`M400 ${surfY} Q520 ${surfY-30} 640 ${surfY+90}`} fill="none" stroke="#E8F7FF"
-   strokeWidth={10+14*react(t,26.47,1)} strokeLinecap="round" opacity={.95}/>
+   strokeWidth={10+14*Math.max(react(t,26.47,1),react(t,27.75,1),react(t,29.19,1))} strokeLinecap="round" opacity={.95}/>
   {/* seabed slope: deep left -> shore right */}
   <path d="M60 1560 L60 1490 Q520 1420 1020 1080 L1020 1560 Z" fill="url(#sand)"/>
   <path d="M60 1490 Q520 1420 1020 1080" fill="none" stroke="#4C7BD9" strokeWidth={4}/>
@@ -158,7 +158,7 @@ const Scene3D=()=>{const t=useT();
   <Model file="sports-car.glb" size={4.4} pos={[0,-.85,1.2]} rot={[0,-.5,0]}/></group></group>}
  {/* surge: same car, tilted once by the surge word, then still */}
  {win(t,26.2,31)>0&&<group scale={win(t,26.2,31)}>
-  <group rotation={[0,0,.22*ramp(t,26.47,27.6)]}>
+  <group rotation={[0,0,.22*ramp(t,26.47,27.6)+.05*react(t,28.45,.9)]}>
   <Model file="sports-car.glb" size={4.1} pos={[0,-.95,1.2]} rot={[0,-.5,0]}/></group></group>}
  {/* theory: board angles across face ON 'angled', holds the line */}
  {win(t,31,34.7)>0&&<group scale={win(t,31,34.7)*pop(33.57,.08)}><Ring t={t} at={31.97} color={C.green}/>
@@ -181,7 +181,7 @@ const Scene3D=()=>{const t=useT();
  {/* share: phone SHORT beat, back turned (no logo), then board returns for loop */}
  {win(t,50.7,52.5)>0&&<group scale={win(t,50.7,52.5)*pop(50.73,.1)}><Ring t={t} at={50.73}/>
   <Model file="smartphone.glb" size={3.6} pos={[0,-.75,0]} rot={[.1,2.85,0]}/></group>}
- {win(t,52.5,60)>0&&<group scale={win(t,52.5,60)*pop(54.89,.12)}><Ring t={t} at={54.89} color={C.green}/>
+ {win(t,52.5,60)>0&&<group scale={win(t,52.5,60)*(1+.12*react(t,54.89,.8)+.07*react(t,56.6,1.1)+.07*react(t,58.4,1.1))}><Ring t={t} at={54.89} color={C.green}/><Ring t={t} at={56.6} color={C.green}/><Ring t={t} at={58.4} color={C.green}/>
   <Model file="surfboard.glb" size={3.8} pos={[0,-1,1.3]} rot={[-1.15,0,.45]}/></group>}
  </ThreeCanvas>};
 const Overlays=()=>{const t=useT();
