@@ -1,11 +1,10 @@
 
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame, spring} from 'remotion';
-import {loadFont} from '@remotion/fonts';
-import {staticFile} from 'remotion';
 import gsap from 'gsap';
-loadFont({family:'Inter', url:staticFile('fonts/Inter-Bold.woff2'), weight:'500 900'});
-loadFont({family:'Amiri', url:staticFile('fonts/Amiri-Bold.woff2'), weight:'400 700'});
+import {loadFont as loadInter} from '@remotion/google-fonts/Inter';
+import {loadFont as loadAmiri} from '@remotion/google-fonts/Amiri';
+loadInter('normal',{weights:['700','800']}); loadAmiri('normal',{weights:['700']});
 
 // GSAP 3.13 (all plugins free): professional eases drive every motion, frame-pure via parseEase.
 const E = {
