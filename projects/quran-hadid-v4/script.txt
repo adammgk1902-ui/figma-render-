@@ -1,0 +1,49 @@
+SCRIPT INPUT — huashu-art-motion workflow
+Title: Al-Hadid 57:16-17
+Audio: master.wav (Adam's recitation, 42.34s, use as-is, no time-stretch)
+Format: vertical 1080x1920, 60fps
+Captions: Arabic in figma blue selection box + English under, phrase-synced
+Banned hero objects: heart, book, plant/sprout, clock, cards, counters
+No depiction of Allah or prophets. No faces. No emojis. No progress bar.
+
+[0.24-3.24]
+AR: أَلَمْ يَأْنِ لِلَّذِينَ آمَنُوا
+EN: Has the time not come for those who have believed
+
+[3.24-7.32]
+AR: أَن تَخْشَعَ قُلُوبُهُمْ لِذِكْرِ اللَّهِ
+EN: that their hearts should become humbly submissive at the remembrance of Allah
+
+[7.32-10.64]
+AR: وَمَا نَزَلَ مِنَ الْحَقِّ
+EN: and what has come down of the truth?
+
+[10.64-16.00]
+AR: وَلَا يَكُونُوا كَالَّذِينَ أُوتُوا الْكِتَابَ مِن قَبْلُ
+EN: And let them not be like those who were given the Scripture before
+
+[16.00-20.82]
+AR: فَطَالَ عَلَيْهِمُ الْأَمَدُ فَقَسَتْ قُلُوبُهُمْ
+EN: a long period passed over them, so their hearts hardened
+
+[20.82-26.06]
+AR: وَكَثِيرٌ مِّنْهُمْ فَاسِقُونَ
+EN: and many of them are defiantly disobedient
+
+[26.06-31.96]
+AR: اعْلَمُوا أَنَّ اللَّهَ يُحْيِي الْأَرْضَ بَعْدَ مَوْتِهَا
+EN: Know that Allah gives life to the earth after its lifelessness
+
+[31.96-37.10]
+AR: قَدْ بَيَّنَّا لَكُمُ الْآيَاتِ
+EN: We have made clear to you the signs
+
+[37.10-42.33]
+AR: لَعَلَّكُمْ تَعْقِلُونَ
+EN: perhaps you will understand
+
+Sources: Arabic Tanzil Uthmani; English Sahih International.
+Instruction to tool: generate all objects and animation from this script
+per SKILL.md process — style lock, shot table, one concrete world
+throughout, environment transformation carries meaning, camera per
+director rules. Muse operates the tool only.
