@@ -1,11 +1,11 @@
 
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame, spring} from 'remotion';
-import {loadFont as loadInter} from '@remotion/google-fonts/Inter';
-import {loadFont as loadAmiri} from '@remotion/google-fonts/Amiri';
+import {loadFont} from '@remotion/fonts';
+import {staticFile} from 'remotion';
 import gsap from 'gsap';
-loadInter('normal', {weights: ['500', '700', '800']});
-loadAmiri('normal', {weights: ['400', '700']});
+loadFont({family:'Inter', url:staticFile('fonts/Inter-Bold.woff2'), weight:'500 900'});
+loadFont({family:'Amiri', url:staticFile('fonts/Amiri-Bold.woff2'), weight:'400 700'});
 
 // GSAP 3.13 (all plugins free): professional eases drive every motion, frame-pure via parseEase.
 const E = {
@@ -154,7 +154,7 @@ export const Video:React.FC=()=>{
  const ph=PHRASES[idx], local=clamp((t-ph.s)/(ph.e-ph.s));
  const pop=spring({frame:f-Math.round(ph.s*60),fps:60,config:{damping:17,stiffness:150,mass:0.75}});
  const pulse=Math.sin(t*3.4)*0.016+Math.sin(t*6.8)*0.006;
- const cam=seg(0,1,local,E.sine); // slow push-in every phrase
+ const CAM=[0.06,0,-0.05,-0.02,0.07,-0.06,0.05,-0.01,-0.07]; const PAN=[0,0,0,-46,0,0,0,38,0]; const cam=CAM[idx]*seg(0,1,local,E.sine); const pan=PAN[idx]*seg(0,1,local,E.sine);
  const fadeIn=seg(0,0.07,local), fadeOut=1-seg(0.965,1,local);
 
  const scene=()=>{
@@ -307,22 +307,17 @@ export const Video:React.FC=()=>{
      <Heart x={408} y={1065} s={1.18} glow={k} pulse={pulse} crack={0.85} heal={k}/>
      <Sprout x={726} y={1268} grow={k} s={1.22} roots/>
      <path d="M470 1236 C560 1306 640 1318 712 1284" fill="none" stroke={GOLD} strokeWidth={5} strokeDasharray="4 14" strokeLinecap="round" opacity={k}/>
-     <rect x={228} y={1506} width={624} height={112} rx={26} fill="rgba(10,14,24,.95)" stroke={BLUE} strokeWidth={2.5} opacity={k}/>
-     <text x={540} y={1578} fill="#F5F7FB" fontFamily="Inter" fontSize={46} fontWeight={800} textAnchor="middle">AL-HADID 57 : 16–17</text>
-    </g>;}
+         </g>;}
   }
  };
 
  return (
-  <AbsoluteFill style={{background:'#070B13',fontFamily:'Inter, sans-serif',overflow:'hidden'}}>
-   <div style={{position:'absolute',inset:0,background:'radial-gradient(980px 760px at 50% 56%, rgba(43,92,180,.20), transparent 66%), radial-gradient(760px 520px at 50% 16%, rgba(245,199,107,.11), transparent 62%), linear-gradient(180deg,#0A1120 0%,#070B13 55%,#05080F 100%)'}}/>
+  <AbsoluteFill style={{background:'#0C1A14',fontFamily:'Inter, sans-serif',overflow:'hidden'}}>
+   <div style={{position:'absolute',inset:0,background:'radial-gradient(980px 760px at 50% 56%, rgba(245,199,107,.13), transparent 66%), radial-gradient(760px 520px at 50% 16%, rgba(52,211,153,.08), transparent 62%), linear-gradient(180deg,#10231A 0%,#0C1A14 55%,#08120D 100%)'}}/>
    <svg width={1080} height={1920} style={{position:'absolute',inset:0}}>
      <Atmosphere t={t} warm={idx===1||idx===6||idx===8?1:0} cam={cam}/>
    </svg>
-   <div style={{position:'absolute',top:92,left:70,right:70,display:'flex',justifyContent:'space-between',color:GREY,fontSize:24,letterSpacing:3,fontWeight:700}}>
-    <span><span style={{color:BLUE}}>■</span> SURAH AL-HADID</span><span>57 : 16–17</span>
-   </div>
-   <div style={{position:'absolute',top:158,left:56,right:56,textAlign:'center',transform:`translateY(${(1-pop)*24}px)`,opacity:clamp(pop*1.4)}}>
+      <div style={{position:'absolute',top:96,left:56,right:56,textAlign:'center',transform:`translateY(${(1-pop)*24}px)`,opacity:clamp(pop*1.4)}}>
     <div style={{display:'inline-block',position:'relative',border:`3px solid ${BLUE}`,background:'rgba(59,130,246,.15)',borderRadius:14,padding:'16px 34px 22px',maxWidth:968,boxShadow:'0 18px 60px rgba(0,0,0,.45)'}}>
      {[[0,0],[1,0],[0,1],[1,1]].map(([a,b],i)=><div key={i} style={{position:'absolute',[a?'right':'left']:-8,[b?'bottom':'top']:-8,width:15,height:15,background:'#fff',border:`3px solid ${BLUE}`}}/>)}
      <div dir="rtl" style={{fontFamily:'Amiri, serif',fontSize:ph.ar.length>42?54:66,lineHeight:1.55,color:'#F7F9FD',fontWeight:700,textShadow:'0 2px 18px rgba(0,0,0,.5)'}}>{ph.ar}</div>
@@ -331,7 +326,7 @@ export const Video:React.FC=()=>{
     <div style={{marginTop:14,color:CYAN,fontSize:23,letterSpacing:4,fontWeight:800}}>{ph.label}</div>
    </div>
    <svg width={1080} height={1920} style={{position:'absolute',inset:0,opacity:clamp(fadeIn*1.6)*clamp(fadeOut*3+0.25),
-     transform:`translateY(${(1-pop)*36+64-cam*26}px) scale(${1.10+cam*0.055})`,transformOrigin:'540px 1100px'}}>
+     transform:`translate(${pan}px,${(1-pop)*36+64}px) scale(${1.16+cam})`,transformOrigin:'540px 1100px'}}>
      {scene()}
    </svg>
    {/* film grain */}
@@ -339,10 +334,7 @@ export const Video:React.FC=()=>{
      <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed={Math.floor(t*24)%97}/></filter>
      <rect width={1080} height={1920} filter="url(#grain)"/>
    </svg>
-   <div style={{position:'absolute',bottom:74,left:70,right:70,display:'flex',justifyContent:'space-between',color:'#5F6B82',fontSize:21,letterSpacing:2,fontWeight:600}}>
-    <span>ILLUSTRATION</span><span>EN: SAHIH INTERNATIONAL</span>
-   </div>
-   <div style={{position:'absolute',inset:0,boxShadow:'inset 0 0 300px rgba(0,0,0,.82)',pointerEvents:'none'}}/>
+      <div style={{position:'absolute',inset:0,boxShadow:'inset 0 0 300px rgba(0,0,0,.82)',pointerEvents:'none'}}/>
   </AbsoluteFill>
  );
 };
